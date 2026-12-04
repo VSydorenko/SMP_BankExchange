@@ -1,6 +1,6 @@
 # ADR-0020: Клієнти SMB переходять на нову платформу одним кроком
 
-Status: accepted 2026-11-24
+Status: superseded 2026-12-05 by ADR-0021
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-10-12-smb-import-platform-design.md` §3 D19 (перемикання — окремий крок)
 
