@@ -173,6 +173,7 @@
 			<Document>ПлатежноеПоручение</Document>
 			<Document>ПоступлениеНаСчет</Document>
 			<Document>РасходСоСчета</Document>
+			<DocumentJournal>ДокументыПоБанку</DocumentJournal>
 			<Enum>ДействияСКонтрагентомПриЗагрузкеИзКлиентБанка</Enum>
 			<Enum>СМП_РезультатыОбменаСБанком</Enum>
 			<Enum>СостоянияВерсийЭД</Enum>
