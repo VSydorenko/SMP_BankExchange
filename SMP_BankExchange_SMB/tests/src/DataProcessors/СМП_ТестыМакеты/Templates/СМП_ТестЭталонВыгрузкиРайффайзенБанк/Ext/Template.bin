@@ -1,0 +1,34 @@
+Content-Type=doc/ua_payment
+
+DATE_DOC=05.10.2026
+NUM_DOC=12
+AMOUNT=1234567.50
+CLN_NAME=СМП_ТЕСТ_Организация
+CLN_OKPO=90000001
+CLN_ACCOUNT=UA159999910000026000000000001
+CLN_BANK_NAME=СМП_ТЕСТ_Банк организации
+CLN_BANK_MFO=999991
+RCPT_NAME=СМП_ТЕСТ_Контрагент
+RCPT_OKPO=90000002
+RCPT_ACCOUNT=UA229999920000026000000000002
+RCPT_BANK_NAME=СМП_ТЕСТ_Банк контрагента
+RCPT_BANK_MFO=999992
+PAYMENT_DETAILS=Оплата за товар 12
+
+Content-Type=doc/ua_payment
+
+DATE_DOC=03.02.2027
+NUM_DOC=13
+AMOUNT=100.00
+CLN_NAME=ТОВ «Київ» іїєґ ' " = Є
+CLN_OKPO=01234567
+CLN_ACCOUNT=00026007233566
+CLN_BANK_NAME=Банк Банк Банк Банк Банк Банк Банк Банк Банк 
+CLN_BANK_MFO=044525
+RCPT_NAME=Контрагент Контрагент Контрагент Контраг
+RCPT_OKPO=0123456789
+RCPT_ACCOUNT=UA159999910000026000000000099
+RCPT_BANK_NAME=Банк, де = і ґ
+RCPT_BANK_MFO=5
+PAYMENT_DETAILS=Оплата за рахунок 5 ПДВ 20  тест довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге довге д
+

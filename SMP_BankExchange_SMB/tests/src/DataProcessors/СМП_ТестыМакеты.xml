@@ -89,6 +89,9 @@
 			<Template>СМП_ТестОтветыПУМБRun1</Template>
 			<Template>СМП_ТестЭталоныПУМБСинт</Template>
 			<Template>СМП_ТестЭталоныПУМБRun1</Template>
+			<Template>СМП_ТестЭталонВыгрузкиБанкВосток</Template>
+			<Template>СМП_ТестЭталонВыгрузкиРайффайзенБанк</Template>
+			<Template>СМП_ТестЭталонВыгрузкиСенсБанк</Template>
 		</ChildObjects>
 	</DataProcessor>
 </MetaDataObject>
