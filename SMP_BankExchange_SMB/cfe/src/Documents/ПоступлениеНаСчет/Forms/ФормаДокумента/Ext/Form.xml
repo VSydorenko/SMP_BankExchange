@@ -331,9 +331,6 @@
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
-	<Events>
-		<Event name="OnOpen" callType="After">СМП_ПриОткрытииПосле</Event>
-	</Events>
 	<ChildItems>
 		<UsualGroup name="Шапка" id="145">
 			<ToolTip>
@@ -425,9 +422,6 @@
 									<QuickChoice>true</QuickChoice>
 									<ContextMenu name="БанковскийСчетКонтекстноеМеню" id="1286"/>
 									<ExtendedTooltip name="БанковскийСчетExtendedTooltip" id="1287"/>
-									<Events>
-										<Event name="OnChange" callType="After">СМП_БанковскийСчетПриИзмененииПосле</Event>
-									</Events>
 								</InputField>
 								<LabelDecoration name="ОстатокДенежныхСредств" id="1288">
 									<AutoMaxWidth>false</AutoMaxWidth>
@@ -3600,11 +3594,6 @@
 												<CommandName>0</CommandName>
 												<ExtendedTooltip name="РасшифровкаПлатежаОтАгентаЗагрузкаИзФайлаРасчетыСАгентомРасширеннаяПодсказка" id="2261"/>
 											</Button>
-											<Button name="РасшифровкаПлатежаОтАгентаПолучитьДанныеСНовопей" id="2367">
-												<Type>CommandBarButton</Type>
-												<CommandName>Form.Command.ПолучитьДанныеСНовопей</CommandName>
-												<ExtendedTooltip name="РасшифровкаПлатежаОтАгентаПолучитьДанныеСНовопейРасширеннаяПодсказка" id="2368"/>
-											</Button>
 										</ChildItems>
 									</AutoCommandBar>
 									<ExtendedTooltip name="РасшифровкаПлатежаОтАгентаРасширеннаяПодсказка" id="1936"/>
@@ -4840,27 +4829,6 @@
 			</dcsset:item>
 		</ConditionalAppearance>
 	</Attributes>
-	<Commands>
-		<Command name="ПолучитьДанныеСНовопей" id="1000000">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Получить данные с Новапей</v8:content>
-				</v8:item>
-				<v8:item>
-					<v8:lang>uk</v8:lang>
-					<v8:content>Отримати дані з Новапей</v8:content>
-				</v8:item>
-			</Title>
-			<ToolTip>
-				<v8:item>
-					<v8:lang>uk</v8:lang>
-					<v8:content>Получить данные с новопей</v8:content>
-				</v8:item>
-			</ToolTip>
-			<Action callType="After">СМП_ПолучитьДанныеСНовопейПосле</Action>
-		</Command>
-	</Commands>
 	<BaseForm version="2.20">
 		<CommandSet>
 			<ExcludedCommand>Delete</ExcludedCommand>
