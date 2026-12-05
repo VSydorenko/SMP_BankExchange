@@ -25,11 +25,9 @@
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_РаботаСБанкамиПриватБанк</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_РаботаСБанкамиМОНОБанк</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.СМП_НомерПоследнейТранзакции</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Enum.ДействияСКонтрагентомПриЗагрузкеИзКлиентБанка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.ИзменитьНастройки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.ОбновлениеВнешнихКомпонентССайта</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ИсторияРаботыСКлиентомБанка</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ИсторияЗначенийРеквизитовПриЗагрузкеИзКлиентаБанка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.КлиентБанкЗаголовокВыгрузка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.КлиентБанкЗаголовокЗагрузка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбменСБанком</xr:Item>

@@ -159,7 +159,6 @@
 			<Document>ПоступлениеНаСчет</Document>
 			<Document>РасходСоСчета</Document>
 			<DocumentJournal>ДокументыПоБанку</DocumentJournal>
-			<Enum>ДействияСКонтрагентомПриЗагрузкеИзКлиентБанка</Enum>
 			<Enum>СМП_РезультатыОбменаСБанком</Enum>
 			<Enum>СМП_ПоддерживаемыеИнтеграцииСБанками</Enum>
 			<Enum>СпособыЗачетаИРаспределенияПлатежей</Enum>
@@ -174,7 +173,6 @@
 			<DataProcessor>СМП_ОбменСБанком</DataProcessor>
 			<DataProcessor>БанкИКасса</DataProcessor>
 			<DataProcessor>СМП_ТранспортHTTP</DataProcessor>
-			<InformationRegister>ИсторияЗначенийРеквизитовПриЗагрузкеИзКлиентаБанка</InformationRegister>
 			<InformationRegister>ИсторияРаботыСКлиентомБанка</InformationRegister>
 			<InformationRegister>СМП_ДанныеАутентификации</InformationRegister>
 			<InformationRegister>СМП_НомерПоследнейТранзакции</InformationRegister>

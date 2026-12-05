@@ -25,9 +25,6 @@
 		</Properties>
 		<ChildObjects>
 			<Subsystem>ОбщиеОбъекты</Subsystem>
-			<Subsystem>МОНОБанк</Subsystem>
-			<Subsystem>ПриватБанк</Subsystem>
-			<Subsystem>ПУМБ</Subsystem>
 			<Subsystem>ОбработкиОбслуживания</Subsystem>
 		</ChildObjects>
 	</Subsystem>
