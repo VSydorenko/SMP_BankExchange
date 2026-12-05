@@ -63,17 +63,6 @@
 		</right>
 	</object>
 	<object>
-		<name>DataProcessor.СМП_КлиентБанк</name>
-		<right>
-			<name>Use</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>InformationRegister.СМП_ДанныеАутентификации</name>
 		<right>
 			<name>Read</name>

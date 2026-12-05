@@ -20,17 +20,6 @@
 			<Explanation/>
 			<Picture/>
 			<Content>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_АкордБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_ОТП</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_ОщадБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_Пивденный</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_ПроКредитБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_РайффайзенБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_Сбербанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_СенсБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_УкрГазБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_УкрСибБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбработкаВыпискиБанка_УниверсалБанк</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

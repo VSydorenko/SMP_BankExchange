@@ -24,26 +24,16 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Enum.СМП_ПоддерживаемыеИнтеграцииСБанками</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_РаботаСБанкамиПриватБанк</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_РаботаСБанкамиМОНОБанк</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_РаботаСБанкамиСервер</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">ScheduledJob.СМП_ОбменСБанкамиAPI</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.СМП_НомерПоследнейТранзакции</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ОбменСБанками</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ОбменСБанкамиКлиент</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ОбменСБанкамиКлиентСервер</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ОбменСБанкамиПереопределяемый</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ЭлектронноеВзаимодействиеКлиентПереопределяемый</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Enum.ДействияСКонтрагентомПриЗагрузкеИзКлиентБанка</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Enum.СостоянияВерсийЭД</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.ИзменитьНастройки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.ОбновлениеВнешнихКомпонентССайта</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ИсторияРаботыСКлиентомБанка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ИсторияЗначенийРеквизитовПриЗагрузкеИзКлиентаБанка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.КлиентБанкЗаголовокВыгрузка</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.КлиентБанкЗаголовокЗагрузка</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_КлиентБанк</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ОбменСБанком</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_BankExchange</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.КоннекторHTTP_BankExchange</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

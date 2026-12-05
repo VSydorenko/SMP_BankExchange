@@ -20,7 +20,6 @@
 			<Explanation/>
 			<Picture/>
 			<Content>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_РаботаСБанкамиМонобанкAPIСервер</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

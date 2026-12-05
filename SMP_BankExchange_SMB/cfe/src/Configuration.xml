@@ -112,11 +112,6 @@
 			<Role>ДобавлениеИзменениеБанковскихСчетов</Role>
 			<Role>ИспользованиеБанкаИКассы</Role>
 			<Role>ПолныеПрава</Role>
-			<CommonModule>КоннекторHTTP_BankExchange</CommonModule>
-			<CommonModule>ОбменСБанками</CommonModule>
-			<CommonModule>ОбменСБанкамиКлиент</CommonModule>
-			<CommonModule>ОбменСБанкамиКлиентСервер</CommonModule>
-			<CommonModule>ОбменСБанкамиПереопределяемый</CommonModule>
 			<CommonModule>СМП_ВыгрузкаПлатежей</CommonModule>
 			<CommonModule>СМП_ВыпискаБанка</CommonModule>
 			<CommonModule>СМП_ЗаписьДокументовБанка</CommonModule>
@@ -138,18 +133,8 @@
 			<CommonModule>СМП_ЧитательВыпискиСенсБанк_CSV</CommonModule>
 			<CommonModule>СМП_ЧитательВыпискиУкрГазБанк_CSV</CommonModule>
 			<CommonModule>СМП_ЧтениеВыписокОбщее</CommonModule>
-			<CommonModule>ЭлектронноеВзаимодействиеКлиентПереопределяемый</CommonModule>
-			<CommonModule>СМП_ГенерацияTOTPСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиNovaPayAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиМонобанкAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиМонобанкЮрAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиПриватБанкAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиПУМБAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиСервер</CommonModule>
-			<CommonModule>КлиентБанкВызовСервера</CommonModule>
 			<CommonModule>УправлениеНебольшойФирмойКлиент</CommonModule>
 			<XDTOPackage>NovaPay</XDTOPackage>
-			<ScheduledJob>СМП_ОбменСБанкамиAPI</ScheduledJob>
 			<ScheduledJob>СМП_РегламентОбменаСБанком</ScheduledJob>
 			<Catalog>Пользователи</Catalog>
 			<Catalog>СМП_УчетныеЗаписиБанков</Catalog>
@@ -176,7 +161,6 @@
 			<DocumentJournal>ДокументыПоБанку</DocumentJournal>
 			<Enum>ДействияСКонтрагентомПриЗагрузкеИзКлиентБанка</Enum>
 			<Enum>СМП_РезультатыОбменаСБанком</Enum>
-			<Enum>СостоянияВерсийЭД</Enum>
 			<Enum>СМП_ПоддерживаемыеИнтеграцииСБанками</Enum>
 			<Enum>СпособыЗачетаИРаспределенияПлатежей</Enum>
 			<Enum>ВариантыДетализацииИтоговБанкИКасса</Enum>
@@ -187,21 +171,7 @@
 			<Enum>ВидыОперацийПоступлениеНаСчет</Enum>
 			<Enum>ВидыОперацийРасходСоСчета</Enum>
 			<Enum>ВидыОперацийЭквайринга</Enum>
-			<DataProcessor>СМП_КлиентБанк</DataProcessor>
 			<DataProcessor>СМП_ОбменСБанком</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_АкордБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_БанкВосток</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_КредоБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_ОТП</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_ОщадБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_Пивденный</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_ПроКредитБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_РайффайзенБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_Сбербанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_СенсБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_УкрГазБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_УкрСибБанк</DataProcessor>
-			<DataProcessor>СМП_ОбработкаВыпискиБанка_УниверсалБанк</DataProcessor>
 			<DataProcessor>БанкИКасса</DataProcessor>
 			<DataProcessor>СМП_ТранспортHTTP</DataProcessor>
 			<InformationRegister>ИсторияЗначенийРеквизитовПриЗагрузкеИзКлиентаБанка</InformationRegister>
