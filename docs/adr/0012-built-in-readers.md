@@ -1,6 +1,6 @@
 # ADR-0012: Вбудовані читачі — модуль на формат, реєстр у коді, еталон — стара обробка
 
-Status: accepted 2026-10-13
+Status: superseded by ADR-0023
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-10-12-smb-import-platform-design.md` §3 D30; `docs/architecture/readers.md`
 
