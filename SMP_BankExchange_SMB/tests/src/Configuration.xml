@@ -93,14 +93,11 @@
 			<CommonModule>СМП_ТестыРаспознаванияШаг5</CommonModule>
 			<CommonModule>СМП_ТестыФорматаiFOBS_CSV</CommonModule>
 			<CommonModule>СМП_ТестыФорматаiFOBS_XML</CommonModule>
-			<CommonModule>СМП_ТестыФорматаВыгрузкиiFOBS_TXT</CommonModule>
-			<CommonModule>СМП_ТестыФорматаВыгрузкиСенсБанк_DBF</CommonModule>
 			<CommonModule>СМП_ТестыФорматаОТП_DAT</CommonModule>
 			<CommonModule>СМП_ТестыФорматаОщадБанк_DBF</CommonModule>
 			<CommonModule>СМП_ТестыФорматаСенсБанк_CSV</CommonModule>
 			<CommonModule>СМП_ТестыФорматаУкрГазБанк_CSV</CommonModule>
 			<CommonModule>СМП_ТестыЧитателейВыписок</CommonModule>
-			<CommonModule>СМП_ТестыЭталонаВыгрузки</CommonModule>
 			<DataProcessor>СМП_ТестКоннектор</DataProcessor>
 			<DataProcessor>СМП_ТестКоннекторРазмерСтраницы</DataProcessor>
 			<DataProcessor>СМП_ТестКоннекторРазмерСтраницыПриват</DataProcessor>
