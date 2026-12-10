@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Оракул, режим «за назвою»: незалежні читачі форматів банківських виписок -> список Op.
+"""Оракул, лінія «за назвою»: незалежні читачі форматів банківських виписок -> список Op.
 Колонки CSV/XLS/DBF/XML знаходяться за назвою (CSV/XLS — за заголовком, норм. через norm_name).
-Це не емуляція старої обробки (її розкладки за номерами колонок — у legacy.py), а друга, незалежна
-лінія розбору: збіг двох ліній доводить, що розкладка прочитала саме те поле, яке названо.
+Це не розкладка за номерами колонок (вона в legacy.py), а друга, незалежна лінія розбору: збіг двох ліній
+доводить, що розкладка прочитала саме те поле, яке названо.
 Жоден читач не друкує значення полів.
 """
 import re
@@ -12,7 +12,7 @@ from collections import Counter
 from datetime import date
 from decimal import Decimal
 
-from .util import (DBF_PRODUCT, Op, cur_norm, q2, norm_name, parse_amount, parse_date, read_csv_rows, read_dbf,
+from .util import (Op, cur_norm, q2, norm_name, parse_amount, parse_date, read_csv_rows, read_dbf,
                    read_text_lines)
 from .biff import xls_table
 
@@ -224,7 +224,7 @@ def read_ukrgaz(src):
     bal = {'in': set(), 'out': set(), 'dbsum': set(), 'crsum': set()}
     for n, r in enumerate(rows, 2):
         o = Op(fmt='ukrgaz', src_row=n)
-        o.date, _ = parse_date(_s(_g(r, idx, 'op_date')))
+        o.date, o.time = parse_date(_s(_g(r, idx, 'op_date')))
         o.doc_date, _ = parse_date(_s(_g(r, idx, 'doc_date')))
         o.doc_no = _s(_g(r, idx, 'doc_no'))
         o.amount = parse_amount(_g(r, idx, 'amount'))
@@ -318,10 +318,9 @@ def read_otp_dat(src):
 # 4. DBF
 # =====================================================================
 def _read_dbf_named(src):
-    """Розбір «за назвою» представляє ПРОДУКТ: контейнер ЗаписиDBF (модель 'product': NUL -> апостроф, справа
-    лише пробіли, фізична нумерація) і далі те, що робить модуль формату зі значеннями (.strip() — СокрЛП).
-    Старій обробці відповідає legacy.py (модель 'legacy')."""
-    fields, recs, dm = read_dbf(src, model=DBF_PRODUCT)
+    """Контейнер ЗаписиDBF продукту (NUL -> апостроф, справа лише пробіли, фізична нумерація) і далі те, що робить
+    модуль формату зі значеннями (.strip() — СокрЛП). Той самий контейнер читає й лінія «за розкладкою»."""
+    fields, recs, dm = read_dbf(src)
     recs = [{k: v.strip() for k, v in r.items()} for r in recs]
     return fields, recs, dm
 
@@ -334,7 +333,7 @@ def read_dbf_oschad(src):
     for n, r0 in enumerate(recs, 1):
         r = low(r0)
         o = Op(fmt='dbf:oschad', src_row=dm['numbers'][n - 1])
-        o.date, _ = parse_date(r.get('dt'))
+        o.date, o.time = parse_date(r.get('dt'))
         o.doc_no = r.get('ndoc', '')
         o.amount = parse_amount(r.get('summa'))
         o.direction = {'0': 'out', '1': 'in'}.get(r.get('dk', '').strip())

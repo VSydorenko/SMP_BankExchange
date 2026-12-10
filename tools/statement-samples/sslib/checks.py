@@ -306,8 +306,10 @@ def _named_ops(sample, data):
 
 
 def _purpose_conform(a, b):
+    # NUL читається як апостроф і може розрізати слово-ключ категорії: категорія визначається без апострофів
+    cat = lambda t: gen.category(t.replace("'", ''))
     return (a.strip() == '') == (b.strip() == '') and a.count(';') == b.count(';') and \
-        gen.category(a) == gen.category(b) and a.count('"') == b.count('"')
+        cat(a) == cat(b) and a.count('"') == b.count('"')
 
 
 def _cmp_named(sample, raw_ops, anon_ops, fakes):
@@ -350,7 +352,7 @@ def _cmp_legacy(sample, raw_rows, anon_rows, fakes):
         if a.status != 'ok':
             continue
         r1, r2 = a.r, b.r
-        for f in ('num', 'date', 'amount', 'dir', 'cur', 'branch'):
+        for f in ('num', 'date', 'doc_date', 'amount', 'dir', 'cur', 'branch'):
             cnt['keep'] += 1
             if r1.get(f) != r2.get(f):
                 bad['keep:' + f] += 1
@@ -366,7 +368,7 @@ def _cmp_legacy(sample, raw_rows, anon_rows, fakes):
                 elif v1 == '' and v2 == '':
                     continue
                 elif role == NAME and sample.get('layout') == 'otp':
-                    # відома особливість: стара обробка читає ім'я зі зсувом від межі поля -> порівнюється довжина
+                    # відома особливість: розкладка ОТП читає ім'я зі зсувом від межі поля -> порівнюється довжина
                     cnt['weak'] += 1
                     if len(v1) != len(v2) or v1 == v2:
                         bad[side + ':' + role + ':weak'] += 1
@@ -388,11 +390,10 @@ def check_c(sample, spec, raw_cmp, anon, fakes):
     res['named'] = d
     ok &= k
     if sample.get('layout'):
-        for mode in ('expected',):
-            d, k = _cmp_legacy(sample, legacy.emulate(raw_cmp, sample['layout'], mode),
-                               legacy.emulate(anon, sample['layout'], mode), fakes)
-            res['legacy_' + mode] = d
-            ok &= k
+        d, k = _cmp_legacy(sample, legacy.emulate(raw_cmp, sample['layout']),
+                           legacy.emulate(anon, sample['layout']), fakes)
+        res['legacy'] = d
+        ok &= k
     res['ok'] = bool(ok)
     return res
 

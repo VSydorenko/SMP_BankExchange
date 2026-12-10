@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Самоперевірка оракула на сирих зразках (крок 1): розкладки старих обробок проти розбору «за назвою»,
+"""Самоперевірка оракула на сирих зразках (крок 1): розкладки за номерами колонок проти розбору «за назвою»,
 перехресні звірки ОТП, масштаб SUMMA. Друкує лише кількості. Код виходу 1, якщо розбіжність із
 очікуваними числами `40-oracle.md` (EXPECT)."""
 import os
@@ -45,7 +45,7 @@ def run_layouts(D, log):
         labels = sel(D)
         S, F, T, ak, npairs = Counter(), Counter(), Counter(), 0, 0
         for l in labels:
-            emu = legacy.emulate(_data(D, l), lay, 'old')
+            emu = legacy.emulate(_data(D, l), lay)
             st, fld, tot, a, n, kf = legacy.compare(emu, D[l]['ops'])
             S += st; F += fld; T += tot; ak += a; npairs += n
         rows = sum(S.values())
@@ -158,7 +158,7 @@ def run(root, log=print):
     D = corpus.load_all(root)
     log('файлів у корпусі: %d' % len(D))
     bad = run_counts(D, log)
-    log('--- розкладки старих обробок проти розбору за назвою ---')
+    log('--- розкладки за номерами колонок проти розбору за назвою ---')
     bad += run_layouts(D, log)
     log('--- перехресні звірки ---')
     bad += run_crosschecks(D, root, log)

@@ -11,6 +11,7 @@ python-stdnum до відповідних модулів."""
 import os
 import random
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -18,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from stdnum import iban as sn_iban
 from stdnum.ua import edrpou as sn_edrpou, rntrc as sn_rntrc
 
-from sslib import checks, containers, gen, legacy
+from sslib import checks, containers, etalon, gen, legacy, selfcheck
 from sslib.util import split_csv_quoted
 
 # Опубліковані приклади (джерела в коментарях): IBAN registry (SWIFT): приклади для UA, GB, DE.
@@ -93,31 +94,29 @@ class GeneratorsAgainstIndependentValidator(unittest.TestCase):
                 self.assertEqual(p, p.lower())                    # жодного слова з великої літери
 
 
-class CsvAndDeviations(unittest.TestCase):
+class CsvAndReadingRules(unittest.TestCase):
     def test_quote_splitting_case_kinds(self):
         f = split_csv_quoted('a;"b;c";"d ""e"" f";')
         self.assertEqual([v for _, v, _ in f], ['a', 'b;c', 'd "e" f', ''])
         self.assertEqual([q for _, _, q in f], [False, True, True, False])
-        self.assertEqual(legacy.dev1_split_quoted('x;"p;q";y'), ['x', 'p;q', 'y'])
+        self.assertEqual(legacy.split_quoted('x;"p;q";y'), ['x', 'p;q', 'y'])
 
-    def test_deviation_2_unparsed_values(self):
+    def test_unparsed_values(self):
         with self.assertRaises(legacy.BadValue):
-            legacy.dev2_amount('1 234,56')
+            legacy.amount_value('1 234,56')
         with self.assertRaises(legacy.BadValue):
-            legacy.dev2_date('32.13.2020')
-        self.assertEqual(legacy.dev2_currency('UAH'), '980')
-        self.assertEqual(legacy.dev2_currency(''), '')
+            legacy.date_value('32.13.2020')
+        self.assertEqual(legacy.currency_code('UAH'), '980')
+        self.assertEqual(legacy.currency_code(''), '')
         with self.assertRaises(legacy.BadValue):
-            legacy.dev2_currency('XXX')
-        self.assertEqual(legacy.dev2_sens_fop_currency('322313'), '')
+            legacy.currency_code('XXX')
 
-    def test_old_mode_zero_amount_vs_expected_error(self):
+    def test_unparsed_amount_is_error_not_zero(self):
         row = ['12345675', '322313', 'UA213223130000026007233566001', 'UAH', '15.03.2024 10:30', '', '300528', 'Bank',
                'UA573052800000026009467410469', '32855961', 'Name', '77', '15.03.2024', '', 'x', 'text', '']
         row[14] = 'abc'
-        self.assertEqual(legacy.lay_A(list(row), False)['amount'], 0)   # стара обробка: 0
         with self.assertRaises(legacy.BadValue):
-            legacy.lay_A(list(row), True)                               # очікуване: помилка значення
+            legacy.lay_A(list(row))
 
 
 HEADER = ('ЄДРПОУ;МФО;Рахунок;Валюта;Дата операції;Код операції;МФО банка;Назва банка;Рахунок кореспондента;'
@@ -213,6 +212,72 @@ class ChecksCanFail(unittest.TestCase):
         # сирий код контрагента лишився -> розбір «замінене» бачить, що значення не вигадане
         r = checks.check_c(SPEC, SPEC, self.raw, self.raw, self.f)
         self.assertFalse(r['ok'])
+
+
+def etalon_ops(text):
+    """Секція [Операции] еталона -> список {назва колонки: значення}."""
+    lines = text.split('\n')
+    i = lines.index('[Операции]')
+    head = lines[i + 1].split('\t')
+    rows = []
+    for l in lines[i + 2:]:
+        if l.startswith('['):
+            break
+        rows.append(dict(zip(head, l.split('\t'))))
+    return rows
+
+
+# Вигаданий зразок для контролю: секунди й валюта задані тут руками, незалежно від правил розкладки.
+CONTROL_A = ('\r\n'.join([HEADER, ';'.join([
+    '12345675', '322313', 'UA213223130000026007233566001', 'USD', '15.03.2024 10:30:47', '', '300528', 'Test Bank',
+    'UA573052800000026009467410469', '32855961', 'Name', '77', '14.03.2024', '200.50', '', 'text', '1.00'])]) + '\r\n')
+CONTROL_FOP = ('\r\n'.join(['h;' * 16 + 'h', ';'.join([
+    '15.03.2024', '32855961', 'x', '322313', 'UA213223130000026007233566001', 'EUR', '300528', 'x',
+    'UA573052800000026009467410469', '41234563', 'Name', '78', '14.03.2024 09:15:20', '0', '300.00', 'text', ''])]) + '\r\n')
+
+
+class EtalonControlCanFail(unittest.TestCase):
+    """Контроль, що вміє падати: еталон з секундами й валютою з файлу; з порушеним правилом еталон розходиться."""
+
+    def build(self, layout, data):
+        return etalon_ops(etalon.build(dict(id='T', container='csv', layout=layout, accepted=True), data.encode('cp1251')))
+
+    def test_etalon_diverges_when_seconds_or_currency_rule_is_broken(self):
+        want_a = {'Валюта': '840', 'ДатаОперации': '2024-03-15T10:30:47', 'ДатаДокумента': '2024-03-14'}
+        want_fop = {'Валюта': '978', 'ДатаОперации': '2024-03-15T00:00:00', 'ДатаДокумента': '2024-03-14'}
+        for layout, data, want in (('A', CONTROL_A, want_a), ('sens', CONTROL_FOP, want_fop)):
+            ops = self.build(layout, data)
+            self.assertEqual(len(ops), 1)
+            self.assertEqual({k: ops[0][k] for k in want}, want)           # правило дає значення з файлу
+
+        def broken(lay):
+            def lay2(f):
+                r = lay(f)
+                r['date'] = r['date'].replace(second=0)                    # секунди відкинуто (стара помилка)
+                r['cur'] = ''                                              # валюта не читається з колонки
+                return r
+            return lay2
+
+        saved = dict(legacy.LAYOUTS)
+        try:
+            for layout, data, want in (('A', CONTROL_A, want_a), ('sens', CONTROL_FOP, want_fop)):
+                fn, kind, name = saved[layout]
+                legacy.LAYOUTS[layout] = (broken(fn), kind, name)
+                got = {k: v for k, v in self.build(layout, data)[0].items() if k in want}
+                self.assertNotEqual(got, want)
+        finally:
+            legacy.LAYOUTS.clear()
+            legacy.LAYOUTS.update(saved)
+
+
+class SelfcheckOnEmptyCorpus(unittest.TestCase):
+    def test_selfcheck_on_empty_corpus_does_not_return_zero(self):
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                bad = selfcheck.run(d, log=lambda s: None)
+            except Exception:
+                return                  # впала — це і є «не повертає 0»
+            self.assertNotEqual(bad, 0)
 
 
 if __name__ == '__main__':
