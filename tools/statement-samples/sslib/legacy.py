@@ -244,7 +244,8 @@ def lay_sens(f):
     if len(sl(f[0])) > 10:       # «Юр. особа»: Альфа 19 колонок
         r['branch'] = 'tov'
         r['num'] = sl(f[10])
-        d = sl(f[14])
+        # дата операції — колонка «Дата проведення» (9) + «Час проведення» (13); дата документа — окремо, колонка 14
+        d = sl(f[9])
         r['date'] = date_value(mid(d, 1, 2) + '.' + mid(d, 4, 2) + '.' + mid(d, 7, 4) + ' ' + sl(f[13]), d)
         r['doc_date'] = doc_day(f[14])
         r['amount'] = amount_value(sl(f[11]).replace('.', ',').replace(' ', ''))
@@ -276,18 +277,21 @@ def lay_sens(f):
 
 def lay_otp(l):
     r = {}
-    r['num'] = sl(mid(l, 132, 11))
+    # межі полів — як у лінії «за назвою» (named.OTP_NEW; позиції з одиниці): номер документа 134 (35) без знака виду
+    # документа (132-133), валюта 169 (3), найменування 184 (140) і 324 (140), МФО платника 1 (9), коди 949 (35) і 984 (35),
+    # сума 116 (16), призначення 464 (420)
+    r['num'] = sl(mid(l, 134, 35))
     ds = mid(l, 1190, 2) + '.' + mid(l, 1188, 2) + '.20' + mid(l, 1186, 2)
     r['date'] = date_value(ds, mid(l, 1186, 6))
     dd = sl(mid(l, 172, 6))                      # дата документа: ггммдд
     r['doc_date'] = doc_day(mid(dd, 5, 2) + '.' + mid(dd, 3, 2) + '.20' + mid(dd, 1, 2) if dd else '', dd)
-    r['amount'] = amount_value(mid(l, 117, 16)) / 100
+    r['amount'] = amount_value(mid(l, 116, 16)) / 100
     # «1» -> надходження (за коментарем в коді — «исходящий», але сума йде в «Поступило»)
     r['dir'] = 'in' if sl(mid(l, 115, 1)) == '1' else 'out'
-    r['payer'] = (sl(mid(l, 29, 29)), sl(mid(l, 976, 14)), sl(mid(l, 0, 10)), sl(mid(l, 185, 138)))
-    r['recv'] = (sl(mid(l, 86, 29)), sl(mid(l, 1005, 14)), sl(mid(l, 58, 9)), sl(mid(l, 324, 138)))
-    r['cur'] = None                              # розкладка валюти не читає: порожня (= валюта рахунку)
-    r['purpose'] = sl(mid(l, 464, 500))
+    r['payer'] = (sl(mid(l, 29, 29)), sl(mid(l, 949, 35)), sl(mid(l, 1, 9)), sl(mid(l, 184, 140)))
+    r['recv'] = (sl(mid(l, 86, 29)), sl(mid(l, 984, 35)), sl(mid(l, 58, 9)), sl(mid(l, 324, 140)))
+    r['cur'] = currency_code(sl(mid(l, 169, 3)))     # валюта з файлу: числовий код ISO 4217 або порожня
+    r['purpose'] = sl(mid(l, 464, 420))
     return r
 
 
@@ -312,6 +316,7 @@ def lay_oschad(d):
         r['recv'], r['payer'] = own, cp
     r['cur'] = currency_code(sl(d.get('val')))
     r['purpose'] = (d.get('nazn') or '').strip()
+    r['op_id'] = sl(d.get('uetr'))                # 17-польовий файл: uetr — ідентифікатор операції; у 16-польовому поля немає
     return r
 
 
@@ -319,8 +324,10 @@ def lay_pivd(a):
     r = {}
     r['num'] = a.get('DOCUMENTNO', '')
     dd = a.get('DOCUMENTDATE', '')
-    ds = mid(dd, 7, 2) + '.' + mid(dd, 5, 2) + '.' + mid(dd, 1, 4) + ' ' + mid(a.get('BOOKEDDATE', ''), 10, 8)
-    r['date'] = date_value(ds.strip(), dd)
+    # дата операції — день і час BOOKEDDATE (ррррммддTчч:мм:сс); дата документа — DOCUMENTDATE, окремо
+    bk = a.get('BOOKEDDATE', '')
+    ds = mid(bk, 7, 2) + '.' + mid(bk, 5, 2) + '.' + mid(bk, 1, 4) + ' ' + mid(bk, 10, 8)
+    r['date'] = date_value(ds.strip(), bk)
     r['doc_date'] = doc_day(mid(dd, 7, 2) + '.' + mid(dd, 5, 2) + '.' + mid(dd, 1, 4) if sl(dd) else '', dd)
     r['amount'] = amount_value(a.get('SUMMA', '')) / 100
     out = a.get('OPERATIONID') == '0'
@@ -398,7 +405,7 @@ def emulate(data, layout, skip_first=True):
 # Ключові поля: час дати операції (до секунди), валюта (де розкладка її читає) і дата документа звіряються
 # з тим, що лінія «за назвою» читає з колонки файлу за назвою.
 KEY_FIELDS = ('номер', 'дата(=операції)', 'час(до секунди)', 'сума', 'напрям', 'рах.платника', 'рах.одержувача',
-              'валюта', 'дата(=документа)')
+              'валюта', 'дата(=документа)', 'ідентифікатор операції')
 
 
 def compare(emu, ops):
@@ -447,6 +454,8 @@ def compare(emu, ops):
         }
         if r.get('cur') is not None:
             checks['валюта'] = cur_norm(r['cur']) == o.currency
+        if r.get('op_id') is not None:        # лише там, де розкладка читає ідентифікатор операції (Ощад: uetr)
+            checks['ідентифікатор операції'] = ws(r['op_id']) == ws(o.bank_id)
         if o.direction == 'out' and len(r['recv']) > 3:
             checks['назва контрагента'] = ws(r['recv'][3]) == ws(o.cp_name)
             checks['назва контрагента (ігн. лапки)'] = ws(r['recv'][3]).replace('"', '') == ws(o.cp_name).replace('"', '')

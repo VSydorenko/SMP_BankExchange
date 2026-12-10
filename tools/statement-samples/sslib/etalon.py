@@ -5,9 +5,10 @@
 from . import corpus, legacy, named
 from .legacy import foreign_accounts
 
-VERSION = 1
+VERSION = 2
 COLUMNS = ['ПорядковыйНомер', 'НомерСчета', 'Валюта', 'ДатаОперации', 'ДатаДокумента', 'НомерДокумента', 'Сумма', 'Направление',
-           'КонтрагентНаименование', 'КонтрагентНомерСчета', 'КонтрагентКод', 'КонтрагентМФО', 'НазначениеПлатежа']
+           'КонтрагентНаименование', 'КонтрагентНомерСчета', 'КонтрагентКод', 'КонтрагентМФО', 'НазначениеПлатежа',
+           'ИдентификаторОперации']
 DIAG_COLUMNS = ['Уровень', 'ПорядковыйНомер', 'Что', 'СырьеЗначение']
 
 
@@ -44,7 +45,7 @@ def rows_to_ops(rows):
         ops.append([x.n, own[0], r.get('cur') or '', r['date'].strftime('%Y-%m-%dT%H:%M:%S'),
                     r['doc_date'].strftime('%Y-%m-%d') if r['doc_date'] else '', r['num'],
                     _amount(r['amount']), 'Списано' if out else 'Поступило', cp_name, cp[0], cp[1], cp[2],
-                    r['purpose']])
+                    r['purpose'], r.get('op_id') or ''])
     return ops, diag
 
 
