@@ -208,7 +208,7 @@ def split_csv_quoted(line, delim=';'):
 
 
 def read_csv_rows(path_or_bytes, enc=ENC, delim=';'):
-    """-> (header, rows, meta). Рядки розбираються за RFC 4180 (відступ 1: лапки знімаються)."""
+    """-> (header, rows, meta). Рядки розбираються за RFC 4180 (лапки знімаються)."""
     lines, nul = read_text_lines(path_or_bytes, enc)
     meta = {'nul': nul, 'trail_extra': 0, 'short': 0, 'long': 0}
     lines = [l for l in lines if l.strip() != '']
