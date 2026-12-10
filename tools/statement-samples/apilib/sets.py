@@ -76,6 +76,11 @@ def run1_sets(bank, anon_root, kind='run1', suffix='', reset=True):
             et = json.load(f)
         if et['bank'] != bank:
             continue
+        if 'ОтклоненыПлатформой' not in et['expected']:
+            # еталон без поля (знеособлений до появи поля): тест бере порожній набір, тож оракул мусить справді нічого не відкидати
+            rejected = etalon.platform_rejected(et['expected']['Операции'])
+            if rejected:
+                raise ValueError('еталон %s без поля ОтклоненыПлатформой, а оракул відкидає рядки %s: перерахувати еталони (`etalons`)' % (fn, rejected))
         rec = R.Recording.from_dir(os.path.join(anon_root, 'readings', bank, ident))
         reason = readings.measurement_exclusion(ident) or readings.replay_exclusion(bank, rec, et['parameters'])
         if reason:
