@@ -129,17 +129,6 @@ def cmd_etalons(a):
     return 0
 
 
-def cmd_epf_list(a):
-    names = sorted(n for n in os.listdir(a.epf_src)
-                   if os.path.isdir(os.path.join(a.epf_src, n)) and not any(x in n for x in (a.exclude or [])))
-    text = '\n'.join(names) + '\n'
-    if a.out:
-        with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(text)
-    print('обробок у переліку: %d' % len(names))
-    return 0
-
-
 def cmd_guard(a):
     """Сторож перед комітом: збіги лексем мапи у файлах (код виходу 1, якщо є) + контроль, що пошук уміє падати."""
     import subprocess
@@ -189,11 +178,6 @@ def main(argv):
     p = sub.add_parser('etalons', help='еталони (текст очікуваних операцій) зі знеособлених файлів')
     common(p)
     p.set_defaults(f=cmd_etalons)
-    p = sub.add_parser('epf-list', help='перелік обробок epf/src (для матриці задачі 11)')
-    p.add_argument('--epf-src', required=True)
-    p.add_argument('--exclude', nargs='*', default=['Сбербанк'])
-    p.add_argument('--out')
-    p.set_defaults(f=cmd_epf_list)
     p = sub.add_parser('guard', help='сторож перед комітом: лексеми мапи у файлах; ненульовий код при збігах')
     p.add_argument('--raw', required=True)
     p.add_argument('--files', nargs='*')
