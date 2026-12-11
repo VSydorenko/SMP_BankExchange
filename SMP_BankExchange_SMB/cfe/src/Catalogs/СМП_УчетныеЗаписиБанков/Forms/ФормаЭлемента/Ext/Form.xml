@@ -392,11 +392,6 @@
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
-						<InputField name="ИдентификаторСтрокиРеестра" id="155">
-							<DataPath>Объект.ИдентификаторСтрокиРеестра</DataPath>
-							<ContextMenu name="ИдентификаторСтрокиРеестраКонтекстноеМеню" id="156"/>
-							<ExtendedTooltip name="ИдентификаторСтрокиРеестраРасширеннаяПодсказка" id="157"/>
-						</InputField>
 						<InputField name="Ответственный" id="158">
 							<DataPath>Объект.Ответственный</DataPath>
 							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="159"/>
