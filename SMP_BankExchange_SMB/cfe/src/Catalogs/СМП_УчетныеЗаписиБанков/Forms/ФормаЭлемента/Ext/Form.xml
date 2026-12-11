@@ -299,43 +299,24 @@
 									<ContextMenu name="ПарольКонтекстноеМеню" id="115"/>
 									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="116"/>
 								</InputField>
-								<UsualGroup name="ГруппаБанкМоно" id="106">
-									<Title>
+								<LabelDecoration name="ДекорацияПодсказкаУчетныхДанных" id="196">
+									<Hyperlink>true</Hyperlink>
+									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Банк МОНО</v8:content>
+											<v8:content>Где взять учетные данные</v8:content>
 										</v8:item>
 										<v8:item>
 											<v8:lang>uk</v8:lang>
-											<v8:content>Банк МОНО</v8:content>
+											<v8:content>Де взяти облікові дані</v8:content>
 										</v8:item>
 									</Title>
-									<Group>Vertical</Group>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаБанкМоноРасширеннаяПодсказка" id="107"/>
-									<ChildItems>
-										<LabelDecoration name="ДекорацияПолучитьТокенМоно" id="87">
-											<Title formatted="false">
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Получить токен для Monobank</v8:content>
-												</v8:item>
-												<v8:item>
-													<v8:lang>uk</v8:lang>
-													<v8:content>Отримати токен для Monobank</v8:content>
-												</v8:item>
-											</Title>
-											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-											<Hyperlink>true</Hyperlink>
-											<ContextMenu name="ДекорацияПолучитьТокенМоноКонтекстноеМеню" id="88"/>
-											<ExtendedTooltip name="ДекорацияПолучитьТокенМоноРасширеннаяПодсказка" id="89"/>
-											<Events>
-												<Event name="Click">ДекорацияПолучитьТокенМоноНажатие</Event>
-											</Events>
-										</LabelDecoration>
-									</ChildItems>
-								</UsualGroup>
+									<ContextMenu name="ДекорацияПодсказкаУчетныхДанныхКонтекстноеМеню" id="197"/>
+									<ExtendedTooltip name="ДекорацияПодсказкаУчетныхДанныхРасширеннаяПодсказка" id="198"/>
+									<Events>
+										<Event name="Click">ДекорацияПодсказкаУчетныхДанныхНажатие</Event>
+									</Events>
+								</LabelDecoration>
 								<UsualGroup name="ГруппаОбменНовойПлатформой" id="164">
 									<Title>
 										<v8:item>
@@ -449,22 +430,6 @@
 							</Picture>
 							<ContextMenu name="ДекорацияРаботаСБанкамиПриватБанкАРІКонтекстноеМеню" id="55"/>
 							<ExtendedTooltip name="ДекорацияРаботаСБанкамиПриватБанкАРІРасширеннаяПодсказка" id="56"/>
-						</PictureDecoration>
-						<PictureDecoration name="ДекорацияРаботаСБанкамиМОНОБанкАРІ" id="60">
-							<Width>7</Width>
-							<MaxWidth>20</MaxWidth>
-							<Height>3</Height>
-							<MaxHeight>20</MaxHeight>
-							<HorizontalStretch>false</HorizontalStretch>
-							<VerticalStretch>false</VerticalStretch>
-							<GroupHorizontalAlign>Left</GroupHorizontalAlign>
-							<PictureSize>Proportionally</PictureSize>
-							<Picture>
-								<xr:Ref>CommonPicture.СМП_РаботаСБанкамиМОНОБанк</xr:Ref>
-								<xr:LoadTransparent>true</xr:LoadTransparent>
-							</Picture>
-							<ContextMenu name="ДекорацияРаботаСБанкамиМОНОБанкАРІКонтекстноеМеню" id="61"/>
-							<ExtendedTooltip name="ДекорацияРаботаСБанкамиМОНОБанкАРІРасширеннаяПодсказка" id="62"/>
 						</PictureDecoration>
 					</ChildItems>
 				</UsualGroup>
