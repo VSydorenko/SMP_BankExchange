@@ -107,120 +107,169 @@
 							<ContextMenu name="БанковскийСчетКонтекстноеМеню" id="11"/>
 							<ExtendedTooltip name="БанковскийСчетРасширеннаяПодсказка" id="12"/>
 						</InputField>
-						<InputField name="Банк" id="13">
-							<DataPath>Объект.Банк</DataPath>
-							<EditMode>EnterOnInput</EditMode>
-							<ContextMenu name="БанкКонтекстноеМеню" id="14"/>
-							<ExtendedTooltip name="БанкРасширеннаяПодсказка" id="15"/>
-							<Events>
-								<Event name="OnChange">БанкПриИзменении</Event>
-								<Event name="ChoiceProcessing">БанкОбработкаВыбора</Event>
-							</Events>
-						</InputField>
-						<InputField name="ПодключаемаяОбработка" id="57">
-							<DataPath>Объект.ПодключаемаяОбработка</DataPath>
+						<UsualGroup name="ГруппаНастройкиЗагрузкиСчета" id="192">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Обработка</v8:content>
+									<v8:content>Настройки загрузки счета</v8:content>
 								</v8:item>
 								<v8:item>
 									<v8:lang>uk</v8:lang>
-									<v8:content>Обробка</v8:content>
+									<v8:content>Налаштування завантаження рахунку</v8:content>
 								</v8:item>
 							</Title>
-							<AutoMarkIncomplete>true</AutoMarkIncomplete>
-							<InputHint>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Внешняя подключаемая обработка</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Зовнішня обробка, що підключається</v8:content>
-								</v8:item>
-							</InputHint>
-							<ContextMenu name="ПодключаемаяОбработкаКонтекстноеМеню" id="58"/>
-							<ExtendedTooltip name="ПодключаемаяОбработкаРасширеннаяПодсказка" id="59"/>
-						</InputField>
-						<UsualGroup name="ГруппаБанкПумб" id="90">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Банк ПУМБ</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Банк ПУМБ</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Банк ПУМБ</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Банк ПУМБ</v8:content>
-								</v8:item>
-							</ToolTip>
 							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаБанкПумбРасширеннаяПодсказка" id="91"/>
+							<Representation>GroupBox</Representation>
+							<ExtendedTooltip name="ГруппаНастройкиЗагрузкиСчетаРасширеннаяПодсказка" id="193"/>
 							<ChildItems>
-								<InputField name="ИД1" id="100">
-									<DataPath>Объект.ИД</DataPath>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="ИД1КонтекстноеМеню" id="101"/>
-									<ExtendedTooltip name="ИД1РасширеннаяПодсказка" id="102"/>
+								<UsualGroup name="ГруппаСозданиеНовыхКонтрагентов" id="63">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа создание новых контрагентов</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа создание новых контрагентов</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаСозданиеНовыхКонтрагентовРасширеннаяПодсказка" id="64"/>
+									<ChildItems>
+										<CheckBoxField name="СоздатьНовогоКонтрагентаПриЗагрузкеВыписки" id="34">
+											<DataPath>Объект.СоздатьНовогоКонтрагентаПриЗагрузкеВыписки</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиКонтекстноеМеню" id="35"/>
+											<ExtendedTooltip name="СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиРасширеннаяПодсказка" id="36"/>
+											<Events>
+												<Event name="OnChange">СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<InputField name="ГруппаДоступаДляНовыхКонтрагентов" id="49">
+											<DataPath>Объект.ГруппаДоступаДляНовыхКонтрагентов</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа доступа</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>uk</v8:lang>
+													<v8:content>Група доступу</v8:content>
+												</v8:item>
+											</Title>
+											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+											<ChoiceFoldersAndItems>Folders</ChoiceFoldersAndItems>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>для новых контрагентов</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>uk</v8:lang>
+													<v8:content>для нових контрагентів</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ГруппаДоступаДляНовыхКонтрагентовКонтекстноеМеню" id="50"/>
+											<ExtendedTooltip name="ГруппаДоступаДляНовыхКонтрагентовРасширеннаяПодсказка" id="51"/>
+										</InputField>
+										<InputField name="ГлубинаПоискаДокументовМесяцев" id="152">
+											<DataPath>Объект.ГлубинаПоискаДокументовМесяцев</DataPath>
+											<ToolTipRepresentation>Button</ToolTipRepresentation>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>12 по умолчанию</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>uk</v8:lang>
+													<v8:content>12 за замовчуванням</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ГлубинаПоискаДокументовМесяцевКонтекстноеМеню" id="153"/>
+											<ExtendedTooltip name="ГлубинаПоискаДокументовМесяцевРасширеннаяПодсказка" id="154">
+												<Title formatted="false">
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Как далеко назад от даты операции искать заказы и счета на оплату по номеру в назначении платежа. Пусто - 12 месяцев. Документов расчетов не касается.</v8:content>
+													</v8:item>
+													<v8:item>
+														<v8:lang>uk</v8:lang>
+														<v8:content>Як далеко назад від дати операції шукати замовлення та рахунки на оплату за номером у призначенні платежу. Порожньо - 12 місяців. Документів розрахунків не стосується.</v8:content>
+													</v8:item>
+												</Title>
+											</ExtendedTooltip>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="Ответственный" id="158">
+									<DataPath>Объект.Ответственный</DataPath>
+									<ContextMenu name="ОтветственныйКонтекстноеМеню" id="159"/>
+									<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="160"/>
 								</InputField>
-								<InputField name="Токен1" id="103">
-									<DataPath>Объект.Токен</DataPath>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="Токен1КонтекстноеМеню" id="104"/>
-									<ExtendedTooltip name="Токен1РасширеннаяПодсказка" id="105"/>
-								</InputField>
-								<InputField name="Логин" id="111">
-									<DataPath>Объект.Логин</DataPath>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="ЛогинКонтекстноеМеню" id="112"/>
-									<ExtendedTooltip name="ЛогинРасширеннаяПодсказка" id="113"/>
-								</InputField>
-								<InputField name="Пароль" id="114">
-									<DataPath>Объект.Пароль</DataPath>
-									<AutoMarkIncomplete>true</AutoMarkIncomplete>
-									<ContextMenu name="ПарольКонтекстноеМеню" id="115"/>
-									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="116"/>
+								<InputField name="КонтрагентБанка" id="161">
+									<DataPath>Объект.КонтрагентБанка</DataPath>
+									<ContextMenu name="КонтрагентБанкаКонтекстноеМеню" id="162"/>
+									<ExtendedTooltip name="КонтрагентБанкаРасширеннаяПодсказка" id="163"/>
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
-						<UsualGroup name="ГруппаБанкПриват" id="98">
+						<UsualGroup name="ГруппаПодключениеAPI" id="194">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Банк ПриватБанк</v8:content>
+									<v8:content>Подключение к API</v8:content>
 								</v8:item>
 								<v8:item>
 									<v8:lang>uk</v8:lang>
-									<v8:content>Банк ПриватБанк</v8:content>
+									<v8:content>Підключення до API</v8:content>
 								</v8:item>
 							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Банк ПриватБанк</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Банк ПриватБанк</v8:content>
-								</v8:item>
-							</ToolTip>
 							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаБанкПриватРасширеннаяПодсказка" id="99"/>
+							<Representation>GroupBox</Representation>
+							<ExtendedTooltip name="ГруппаПодключениеAPIРасширеннаяПодсказка" id="195"/>
 							<ChildItems>
+								<InputField name="Банк" id="13">
+									<DataPath>Объект.Банк</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="БанкКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="БанкРасширеннаяПодсказка" id="15"/>
+									<Events>
+										<Event name="OnChange">БанкПриИзменении</Event>
+										<Event name="ChoiceProcessing">БанкОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ПодключаемаяОбработка" id="57">
+									<DataPath>Объект.ПодключаемаяОбработка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Обработка</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>uk</v8:lang>
+											<v8:content>Обробка</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<InputHint>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Внешняя подключаемая обработка</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>uk</v8:lang>
+											<v8:content>Зовнішня обробка, що підключається</v8:content>
+										</v8:item>
+									</InputHint>
+									<ContextMenu name="ПодключаемаяОбработкаКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="ПодключаемаяОбработкаРасширеннаяПодсказка" id="59"/>
+								</InputField>
 								<InputField name="ИД" id="16">
 									<DataPath>Объект.ИД</DataPath>
 									<EditMode>EnterOnInput</EditMode>
@@ -239,247 +288,135 @@
 									<ContextMenu name="ТокенКонтекстноеМеню" id="20"/>
 									<ExtendedTooltip name="ТокенРасширеннаяПодсказка" id="21"/>
 								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаБанкМоно" id="106">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Банк МОНО</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Банк МОНО</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаБанкМоноРасширеннаяПодсказка" id="107"/>
-							<ChildItems>
-								<LabelDecoration name="ДекорацияПолучитьТокенМоно" id="87">
-									<Title formatted="false">
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Получить токен для Monobank</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>uk</v8:lang>
-											<v8:content>Отримати токен для Monobank</v8:content>
-										</v8:item>
-									</Title>
-									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-									<Hyperlink>true</Hyperlink>
-									<ContextMenu name="ДекорацияПолучитьТокенМоноКонтекстноеМеню" id="88"/>
-									<ExtendedTooltip name="ДекорацияПолучитьТокенМоноРасширеннаяПодсказка" id="89"/>
-									<Events>
-										<Event name="Click">ДекорацияПолучитьТокенМоноНажатие</Event>
-									</Events>
-								</LabelDecoration>
-								<UsualGroup name="ГруппаМоноВебХук" id="85">
+								<InputField name="Логин" id="111">
+									<DataPath>Объект.Логин</DataPath>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="ЛогинКонтекстноеМеню" id="112"/>
+									<ExtendedTooltip name="ЛогинРасширеннаяПодсказка" id="113"/>
+								</InputField>
+								<InputField name="Пароль" id="114">
+									<DataPath>Объект.Пароль</DataPath>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="ПарольКонтекстноеМеню" id="115"/>
+									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="116"/>
+								</InputField>
+								<UsualGroup name="ГруппаБанкМоно" id="106">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Группа моно веб хук</v8:content>
+											<v8:content>Банк МОНО</v8:content>
+										</v8:item>
+										<v8:item>
+											<v8:lang>uk</v8:lang>
+											<v8:content>Банк МОНО</v8:content>
 										</v8:item>
 									</Title>
-									<ToolTip>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Группа моно веб хук</v8:content>
-										</v8:item>
-									</ToolTip>
 									<Group>Vertical</Group>
 									<Representation>None</Representation>
 									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ГруппаМоноВебХукРасширеннаяПодсказка" id="86"/>
+									<ExtendedTooltip name="ГруппаБанкМоноРасширеннаяПодсказка" id="107"/>
 									<ChildItems>
-										<InputField name="Токен2" id="108">
-											<DataPath>Объект.Токен</DataPath>
-											<TitleLocation>Left</TitleLocation>
-											<Height>2</Height>
-											<MultiLine>true</MultiLine>
-											<AutoMarkIncomplete>true</AutoMarkIncomplete>
-											<ContextMenu name="Токен2КонтекстноеМеню" id="109"/>
-											<ExtendedTooltip name="Токен2РасширеннаяПодсказка" id="110"/>
-										</InputField>
+										<LabelDecoration name="ДекорацияПолучитьТокенМоно" id="87">
+											<Title formatted="false">
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Получить токен для Monobank</v8:content>
+												</v8:item>
+												<v8:item>
+													<v8:lang>uk</v8:lang>
+													<v8:content>Отримати токен для Monobank</v8:content>
+												</v8:item>
+											</Title>
+											<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+											<Hyperlink>true</Hyperlink>
+											<ContextMenu name="ДекорацияПолучитьТокенМоноКонтекстноеМеню" id="88"/>
+											<ExtendedTooltip name="ДекорацияПолучитьТокенМоноРасширеннаяПодсказка" id="89"/>
+											<Events>
+												<Event name="Click">ДекорацияПолучитьТокенМоноНажатие</Event>
+											</Events>
+										</LabelDecoration>
 									</ChildItems>
 								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ГруппаСозданиеНовыхКонтрагентов" id="63">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа создание новых контрагентов</v8:content>
-								</v8:item>
-							</Title>
-							<ToolTip>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Группа создание новых контрагентов</v8:content>
-								</v8:item>
-							</ToolTip>
-							<Group>Vertical</Group>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ГруппаСозданиеНовыхКонтрагентовРасширеннаяПодсказка" id="64"/>
-							<ChildItems>
-								<CheckBoxField name="СоздатьНовогоКонтрагентаПриЗагрузкеВыписки" id="34">
-									<DataPath>Объект.СоздатьНовогоКонтрагентаПриЗагрузкеВыписки</DataPath>
-									<TitleLocation>Right</TitleLocation>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<CheckBoxType>Auto</CheckBoxType>
-									<ContextMenu name="СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиКонтекстноеМеню" id="35"/>
-									<ExtendedTooltip name="СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиРасширеннаяПодсказка" id="36"/>
-									<Events>
-										<Event name="OnChange">СоздатьНовогоКонтрагентаПриЗагрузкеВыпискиПриИзменении</Event>
-									</Events>
-								</CheckBoxField>
-								<InputField name="ГруппаДоступаДляНовыхКонтрагентов" id="49">
-									<DataPath>Объект.ГруппаДоступаДляНовыхКонтрагентов</DataPath>
+								<UsualGroup name="ГруппаОбменНовойПлатформой" id="164">
 									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Группа доступа</v8:content>
+											<v8:content>Обмен новой платформой</v8:content>
 										</v8:item>
 										<v8:item>
 											<v8:lang>uk</v8:lang>
-											<v8:content>Група доступу</v8:content>
+											<v8:content>Обмін новою платформою</v8:content>
 										</v8:item>
 									</Title>
-									<GroupHorizontalAlign>Right</GroupHorizontalAlign>
-									<ChoiceFoldersAndItems>Folders</ChoiceFoldersAndItems>
-									<InputHint>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>для новых контрагентов</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>uk</v8:lang>
-											<v8:content>для нових контрагентів</v8:content>
-										</v8:item>
-									</InputHint>
-									<ContextMenu name="ГруппаДоступаДляНовыхКонтрагентовКонтекстноеМеню" id="50"/>
-									<ExtendedTooltip name="ГруппаДоступаДляНовыхКонтрагентовРасширеннаяПодсказка" id="51"/>
-								</InputField>
-								<InputField name="ГлубинаПоискаДокументовМесяцев" id="152">
-									<DataPath>Объект.ГлубинаПоискаДокументовМесяцев</DataPath>
-									<ToolTipRepresentation>Button</ToolTipRepresentation>
-									<InputHint>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>12 по умолчанию</v8:content>
-										</v8:item>
-										<v8:item>
-											<v8:lang>uk</v8:lang>
-											<v8:content>12 за замовчуванням</v8:content>
-										</v8:item>
-									</InputHint>
-									<ContextMenu name="ГлубинаПоискаДокументовМесяцевКонтекстноеМеню" id="153"/>
-									<ExtendedTooltip name="ГлубинаПоискаДокументовМесяцевРасширеннаяПодсказка" id="154">
-										<Title formatted="false">
-											<v8:item>
-												<v8:lang>ru</v8:lang>
-												<v8:content>Как далеко назад от даты операции искать заказы и счета на оплату по номеру в назначении платежа. Пусто - 12 месяцев. Документов расчетов не касается.</v8:content>
-											</v8:item>
-											<v8:item>
-												<v8:lang>uk</v8:lang>
-												<v8:content>Як далеко назад від дати операції шукати замовлення та рахунки на оплату за номером у призначенні платежу. Порожньо - 12 місяців. Документів розрахунків не стосується.</v8:content>
-											</v8:item>
-										</Title>
-									</ExtendedTooltip>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<InputField name="Ответственный" id="158">
-							<DataPath>Объект.Ответственный</DataPath>
-							<ContextMenu name="ОтветственныйКонтекстноеМеню" id="159"/>
-							<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="160"/>
-						</InputField>
-						<InputField name="КонтрагентБанка" id="161">
-							<DataPath>Объект.КонтрагентБанка</DataPath>
-							<ContextMenu name="КонтрагентБанкаКонтекстноеМеню" id="162"/>
-							<ExtendedTooltip name="КонтрагентБанкаРасширеннаяПодсказка" id="163"/>
-						</InputField>
-						<UsualGroup name="ГруппаОбменНовойПлатформой" id="164">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Обмен новой платформой</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Обмін новою платформою</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Representation>WeakSeparation</Representation>
-							<ExtendedTooltip name="ГруппаОбменНовойПлатформойРасширеннаяПодсказка" id="165"/>
-							<ChildItems>
-								<InputField name="СостояниеОбмена" id="166">
-									<DataPath>СостояниеОбмена</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<TitleLocation>None</TitleLocation>
-									<MultiLine>true</MultiLine>
-									<Height>3</Height>
-									<ContextMenu name="СостояниеОбменаКонтекстноеМеню" id="167"/>
-									<ExtendedTooltip name="СостояниеОбменаРасширеннаяПодсказка" id="168"/>
-								</InputField>
-								<Button name="ОбменНовойПлатформойСейчас" id="169">
-									<CommandName>Form.Command.ОбменНовойПлатформойСейчас</CommandName>
-									<ExtendedTooltip name="ОбменНовойПлатформойСейчасРасширеннаяПодсказка" id="170"/>
-								</Button>
-								<Table name="НедочитанныеДни" id="171">
-									<Representation>List</Representation>
-									<DataPath>НедочитанныеДни</DataPath>
-									<ReadOnly>true</ReadOnly>
-									<CommandBarLocation>None</CommandBarLocation>
-									<RowFilter xsi:nil="true"/>
-									<ContextMenu name="НедочитанныеДниКонтекстноеМеню" id="172"/>
-									<AutoCommandBar name="НедочитанныеДниКоманднаяПанель" id="173"/>
-									<ExtendedTooltip name="НедочитанныеДниРасширеннаяПодсказка" id="174"/>
-									<SearchStringAddition name="НедочитанныеДниСтрокаПоиска" id="175">
-										<AdditionSource>
-											<Item>НедочитанныеДни</Item>
-											<Type>SearchStringRepresentation</Type>
-										</AdditionSource>
-										<ContextMenu name="НедочитанныеДниСтрокаПоискаКонтекстноеМеню" id="176"/>
-										<ExtendedTooltip name="НедочитанныеДниСтрокаПоискаРасширеннаяПодсказка" id="177"/>
-									</SearchStringAddition>
-									<ViewStatusAddition name="НедочитанныеДниСостояниеПросмотра" id="178">
-										<AdditionSource>
-											<Item>НедочитанныеДни</Item>
-											<Type>ViewStatusRepresentation</Type>
-										</AdditionSource>
-										<ContextMenu name="НедочитанныеДниСостояниеПросмотраКонтекстноеМеню" id="179"/>
-										<ExtendedTooltip name="НедочитанныеДниСостояниеПросмотраРасширеннаяПодсказка" id="180"/>
-									</ViewStatusAddition>
-									<SearchControlAddition name="НедочитанныеДниУправлениеПоиском" id="181">
-										<AdditionSource>
-											<Item>НедочитанныеДни</Item>
-											<Type>SearchControl</Type>
-										</AdditionSource>
-										<ContextMenu name="НедочитанныеДниУправлениеПоискомКонтекстноеМеню" id="182"/>
-										<ExtendedTooltip name="НедочитанныеДниУправлениеПоискомРасширеннаяПодсказка" id="183"/>
-									</SearchControlAddition>
+									<Group>Vertical</Group>
+									<Representation>WeakSeparation</Representation>
+									<ExtendedTooltip name="ГруппаОбменНовойПлатформойРасширеннаяПодсказка" id="165"/>
 									<ChildItems>
-										<LabelField name="НедочитанныеДниДень" id="186">
-											<DataPath>НедочитанныеДни.День</DataPath>
-											<ContextMenu name="НедочитанныеДниДеньКонтекстноеМеню" id="187"/>
-											<ExtendedTooltip name="НедочитанныеДниДеньРасширеннаяПодсказка" id="188"/>
-										</LabelField>
-										<LabelField name="НедочитанныеДниТекст" id="189">
-											<DataPath>НедочитанныеДни.Текст</DataPath>
-											<ContextMenu name="НедочитанныеДниТекстКонтекстноеМеню" id="190"/>
-											<ExtendedTooltip name="НедочитанныеДниТекстРасширеннаяПодсказка" id="191"/>
-										</LabelField>
+										<InputField name="СостояниеОбмена" id="166">
+											<DataPath>СостояниеОбмена</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<TitleLocation>None</TitleLocation>
+											<MultiLine>true</MultiLine>
+											<Height>3</Height>
+											<ContextMenu name="СостояниеОбменаКонтекстноеМеню" id="167"/>
+											<ExtendedTooltip name="СостояниеОбменаРасширеннаяПодсказка" id="168"/>
+										</InputField>
+										<Button name="ОбменНовойПлатформойСейчас" id="169">
+											<CommandName>Form.Command.ОбменНовойПлатформойСейчас</CommandName>
+											<ExtendedTooltip name="ОбменНовойПлатформойСейчасРасширеннаяПодсказка" id="170"/>
+										</Button>
+										<Table name="НедочитанныеДни" id="171">
+											<Representation>List</Representation>
+											<DataPath>НедочитанныеДни</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<CommandBarLocation>None</CommandBarLocation>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="НедочитанныеДниКонтекстноеМеню" id="172"/>
+											<AutoCommandBar name="НедочитанныеДниКоманднаяПанель" id="173"/>
+											<ExtendedTooltip name="НедочитанныеДниРасширеннаяПодсказка" id="174"/>
+											<SearchStringAddition name="НедочитанныеДниСтрокаПоиска" id="175">
+												<AdditionSource>
+													<Item>НедочитанныеДни</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НедочитанныеДниСтрокаПоискаКонтекстноеМеню" id="176"/>
+												<ExtendedTooltip name="НедочитанныеДниСтрокаПоискаРасширеннаяПодсказка" id="177"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="НедочитанныеДниСостояниеПросмотра" id="178">
+												<AdditionSource>
+													<Item>НедочитанныеДни</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="НедочитанныеДниСостояниеПросмотраКонтекстноеМеню" id="179"/>
+												<ExtendedTooltip name="НедочитанныеДниСостояниеПросмотраРасширеннаяПодсказка" id="180"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="НедочитанныеДниУправлениеПоиском" id="181">
+												<AdditionSource>
+													<Item>НедочитанныеДни</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="НедочитанныеДниУправлениеПоискомКонтекстноеМеню" id="182"/>
+												<ExtendedTooltip name="НедочитанныеДниУправлениеПоискомРасширеннаяПодсказка" id="183"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="НедочитанныеДниДень" id="186">
+													<DataPath>НедочитанныеДни.День</DataPath>
+													<ContextMenu name="НедочитанныеДниДеньКонтекстноеМеню" id="187"/>
+													<ExtendedTooltip name="НедочитанныеДниДеньРасширеннаяПодсказка" id="188"/>
+												</LabelField>
+												<LabelField name="НедочитанныеДниТекст" id="189">
+													<DataPath>НедочитанныеДни.Текст</DataPath>
+													<ContextMenu name="НедочитанныеДниТекстКонтекстноеМеню" id="190"/>
+													<ExtendedTooltip name="НедочитанныеДниТекстРасширеннаяПодсказка" id="191"/>
+												</LabelField>
+											</ChildItems>
+										</Table>
+										<Button name="ДобаДовантажена" id="184">
+											<CommandName>Form.Command.ДобаДовантажена</CommandName>
+											<ExtendedTooltip name="ДобаДовантаженаРасширеннаяПодсказка" id="185"/>
+										</Button>
 									</ChildItems>
-								</Table>
-								<Button name="ДобаДовантажена" id="184">
-									<CommandName>Form.Command.ДобаДовантажена</CommandName>
-									<ExtendedTooltip name="ДобаДовантаженаРасширеннаяПодсказка" id="185"/>
-								</Button>
+								</UsualGroup>
 							</ChildItems>
 						</UsualGroup>
 					</ChildItems>

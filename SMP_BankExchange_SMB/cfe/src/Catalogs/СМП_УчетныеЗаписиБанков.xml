@@ -417,11 +417,11 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Банк</v8:content>
+							<v8:content>Подключение к банку (API)</v8:content>
 						</v8:item>
 						<v8:item>
 							<v8:lang>uk</v8:lang>
-							<v8:content>Банк</v8:content>
+							<v8:content>Підключення до банку (API)</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -440,7 +440,7 @@
 					<MaxValue xsi:nil="true"/>
 					<FillFromFillingValue>false</FillFromFillingValue>
 					<FillValue xsi:type="xr:DesignTimeRef">Enum.СМП_ПоддерживаемыеИнтеграцииСБанками.EmptyRef</FillValue>
-					<FillChecking>ShowError</FillChecking>
+					<FillChecking>DontCheck</FillChecking>
 					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
 					<ChoiceParameterLinks/>
 					<ChoiceParameters/>
