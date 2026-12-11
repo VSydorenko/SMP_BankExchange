@@ -121,10 +121,10 @@
 			<CommonModule>СМП_КоннекторБанкаПриватБанк</CommonModule>
 			<CommonModule>СМП_КоннекторБанкаПУМБ</CommonModule>
 			<CommonModule>СМП_КоннекторыБанковОбщее</CommonModule>
-			<CommonModule>СМП_ОбменСБанкомКонвейер</CommonModule>
 			<CommonModule>СМП_ПланЗагрузки</CommonModule>
 			<CommonModule>СМП_ПланЗагрузкиПовтИсп</CommonModule>
 			<CommonModule>СМП_РаспознаваниеОпераций</CommonModule>
+			<CommonModule>СМП_РегламентВыписок</CommonModule>
 			<CommonModule>СМП_ТранспортHTTPСервер</CommonModule>
 			<CommonModule>СМП_ФорматыФайлов</CommonModule>
 			<CommonModule>СМП_ЧитателиВыписок</CommonModule>
