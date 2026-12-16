@@ -1,6 +1,6 @@
 # ADR-0008: Один конвеєр для регламенту й інтерактиву; кожна операція — документ
 
-Status: accepted 2026-10-12
+Status: accepted 2026-10-12; amended by ADR-0025 (причина — у коментарі документа; спірний документ не пробує провестися)
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-10-12-smb-import-platform-design.md` §3 D3, D4, D20, D32
 
