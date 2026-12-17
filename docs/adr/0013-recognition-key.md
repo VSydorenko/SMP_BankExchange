@@ -1,6 +1,6 @@
 # ADR-0013: Ключ впізнавання — ідентифікатор операції банку, інакше складений ключ із правильно прочитаних полів
 
-Status: accepted 2026-11-04; rewritten 2026-12-10 (owner: без сумісності зі старою обробкою)
+Status: superseded by ADR-0026 (2026-12-17)
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-10-12-smb-import-platform-design.md` §3 D17; `docs/superpowers/specs/2026-12-09-smb-import-platform-refactoring-design.md` §5.1
 
