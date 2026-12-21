@@ -391,21 +391,22 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<CheckBoxField name="ДляВсех" id="51">
+		<CheckBoxField name="ДляВсех" id="63">
 			<DataPath>ДляВсех</DataPath>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Применить ко всем строкам с тем же кодом и счетом контрагента</v8:content>
+					<v8:content>Применить ко всем строкам с тем же кодом контрагента (счет и его банк - только с тем же номером счета)</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Застосувати до всіх рядків з тим самим кодом і рахунком контрагента</v8:content>
+					<v8:content>Застосувати до всіх рядків з тим самим кодом контрагента (рахунок і його банк - лише з тим самим номером рахунку)</v8:content>
 				</v8:item>
 			</Title>
+			<TitleLocation>Auto</TitleLocation>
 			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="ДляВсехКонтекстноеМеню" id="52"/>
-			<ExtendedTooltip name="ДляВсехРасширеннаяПодсказка" id="53"/>
+			<ContextMenu name="ДляВсехКонтекстноеМеню" id="64"/>
+			<ExtendedTooltip name="ДляВсехРасширеннаяПодсказка" id="65"/>
 		</CheckBoxField>
 		<LabelDecoration name="Пояснение" id="54">
 			<TextColor>web:Gray</TextColor>
