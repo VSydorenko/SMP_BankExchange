@@ -1106,7 +1106,7 @@ PUMB_DEVIATIONS = {
     'pumb3': 'непроведені й скасовані -- Предупреждение, у Операции лише PROCESSED; запит без фільтра станів; межа довіри не пізніша за першу неостаточну',
     'pumb4': 'повернення -- до виміру (а: окремий документ свого напряму, б: рядок Ошибка); без виміру нічого не вгадується',
     'pumb5': "призначення не обрізається; від'ємна чи нульова сума -- діагностика, не операція",
-    'pumb6': 'ідентифікатор операції -- docId (виміряно: присутній 595 із 595, id майже завжди null); порожній docId -- Ошибка bad-identifier; стабільність -- run2',
+    'pumb6': 'ідентифікатор операції -- docId (виміряно: присутній 595 із 595, id майже завжди null); порожній docId -- Ошибка bad-identifier; стабільність -- run2; номер документа -- поле number (номер платіжки), порожній -- порожній, docId у номер не підставляється',
     'pumb7': 'усі дати -- київський час з явним поясом; формат operationDate -- гіпотеза, інший формат -- відмова',
     'pumb8': 'без пагінації (Р4): запит за весь період, відповідь на порозі ділить період навпіл до доби (D36 п. 11); запит з pagingRequest оракул відхиляє явно',
     'pumb9': 'тип документа: рух коштів -- лише UAH і CUR_ADV (білий список); відомі «не рух» (STM, CUR, CUR_C, CUR_S) -- не операція і без Предупреждение; будь-який інший тип (зокрема порожній) -- відмова всього читання, «дія людини»; попередник вантажив усе, що віддав банк',
@@ -1187,14 +1187,15 @@ def pumb5_purpose(out, disabled, text):
 
 def pumb6_identifier(out, disabled, doc):
     """Ідентифікатор: `docId` (виміряно, run1b: присутній 595 із 595 входжень; `id` -- null у 593, непорожній у 2 і != `docId`, тож основним не є). Порожній `docId` (null, відсутній, '')
-    -> порожній ідентифікатор -> `rule_identifier_length` дає Ошибка bad-identifier. Стабільність між прогонами -- run2. -> (НомерДокумента, ИдентификаторОперации);
-    вимкнено -- попередник СМП_ИДТранзакцииБанка не писав: ідентифікатор операції порожній."""
-    num = C.to_str(doc.get('docId'))
+    -> порожній ідентифікатор -> `rule_identifier_length` дає Ошибка bad-identifier. Стабільність між прогонами -- run2. Номер документа -- поле `number` (номер платіжки),
+    порожній -- порожній. -> (НомерДокумента, ИдентификаторОперации);
+    вимкнено -- попередник: у номері docId, СМП_ИДТранзакцииБанка не писав (ідентифікатор операції порожній)."""
+    doc_id = C.to_str(doc.get('docId'))
     if 'pumb6' in disabled:
-        return num, ''
-    if num:
+        return doc_id, ''
+    if doc_id:
         out.applied.add('pumb6')
-    return num, num
+    return C.to_str(doc.get('number')), doc_id
 
 
 def pumb7_local_time(text):
@@ -1440,16 +1441,17 @@ def _pumb_doc(out, p, disabled, n, r, mine, acc_ccy, window):
         out.applied.add('pumb9')
         return
     number, ident = pumb6_identifier(out, disabled, r)
-    if pumb3_state(out, disabled, n, C.to_str(r.get('state')), moment, number) != 'emit':
+    doc_id = C.to_str(r.get('docId'))
+    if pumb3_state(out, disabled, n, C.to_str(r.get('state')), moment, doc_id) != 'emit':
         return
-    pumb4_returns(out, disabled, n, r, number)
+    pumb4_returns(out, disabled, n, r, doc_id)
     if 'pumb6' not in disabled and rule_identifier_length(out, n, ident):
         return
     snd, rcv = C.to_str(r.get('senderIBAN')), C.to_str(r.get('correspondentIBAN'))
     side = pumb1_account_side(p.account, mine, r)
     if side is None:
         if not snd and not rcv:
-            rule_no_iban(out, n, number)                         # IBAN обох сторін немає й номер рахунку не збігся: чий це рух, не встановити
+            rule_no_iban(out, n, doc_id)                         # IBAN обох сторін немає й номер рахунку не збігся: чий це рух, не встановити
             return
         if 'pumb1' in disabled:
             side = 'out' if r.get('direction') == 'OUTBOUND' else 'in'     # попередник рахунок не звіряв: усе, що банк віддав, -- наше
@@ -1459,15 +1461,15 @@ def _pumb_doc(out, p, disabled, n, r, mine, acc_ccy, window):
             return
     outgoing = side == 'out'
     own = p.account
-    if pumb_direction_conflict(out, n, r, outgoing, number):
+    if pumb_direction_conflict(out, n, r, outgoing, doc_id):
         return
     doc_ccy = C.numeric_currency(C.to_str(r.get('currencyCode')))
     if doc_ccy is None:                                                 # літерний код поза довідником ISO: ніколи не гривня (D4b)
-        out.diag('Ошибка', n, 'unknown-currency', None, Ид=number, Код=C.to_str(r.get('currencyCode')))
+        out.diag('Ошибка', n, 'unknown-currency', None, Ид=doc_id, Код=C.to_str(r.get('currencyCode')))
         return
-    if pumb1_foreign_currency(out, disabled, n, doc_ccy, C.numeric_currency(acc_ccy), number):
+    if pumb1_foreign_currency(out, disabled, n, doc_ccy, C.numeric_currency(acc_ccy), doc_id):
         return
-    amount = pumb5_amount(out, disabled, n, r.get('amount'), number)
+    amount = pumb5_amount(out, disabled, n, r.get('amount'), doc_id)
     if amount is None:
         return
     purpose = pumb5_purpose(out, disabled, C.to_str(r.get('description')))
