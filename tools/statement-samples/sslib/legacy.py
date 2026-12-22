@@ -292,6 +292,7 @@ def lay_otp(l):
     r['recv'] = (sl(mid(l, 86, 29)), sl(mid(l, 984, 35)), sl(mid(l, 58, 9)), sl(mid(l, 324, 140)))
     r['cur'] = currency_code(sl(mid(l, 169, 3)))     # валюта з файлу: числовий код ISO 4217 або порожня
     r['purpose'] = sl(mid(l, 464, 420))
+    r['op_id'] = sl(mid(l, 1019, 9))             # номер операції банку
     return r
 
 
@@ -340,6 +341,7 @@ def lay_pivd(a):
         r['recv'], r['payer'] = own, cp
     r['cur'] = currency_code(a.get('CURRENCYID', ''))
     r['purpose'] = (a.get('PLATPURPOSE', '') or '').replace('\n', ' ').strip()
+    r['op_id'] = sl(a.get('DOCUMENTBRANCHID'))    # номер операції банку; атрибута немає - порожньо
     return r
 
 
@@ -465,7 +467,7 @@ def compare(emu, ops):
         }
         if r.get('cur') is not None:
             checks['валюта'] = cur_norm(r['cur']) == o.currency
-        if r.get('op_id') is not None:        # лише там, де розкладка читає ідентифікатор операції (Ощад: uetr)
+        if r.get('op_id') is not None:        # лише там, де розкладка читає ідентифікатор операції
             checks['ідентифікатор операції'] = ws(r['op_id']) == ws(o.bank_id)
         if o.direction == 'out' and len(r['recv']) > 3:
             checks['назва контрагента'] = ws(r['recv'][3]) == ws(o.cp_name)

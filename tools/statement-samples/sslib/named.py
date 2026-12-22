@@ -418,7 +418,7 @@ def read_xml_rowdata(src, scale=Decimal(100)):
         o.cp_name, o.cp_bank = a.get('CORRCONTRAGENTSNAME', ''), a.get('CORRBANKNAME', '')
         o.purpose = (a.get('PLATPURPOSE', '') or '').replace('\n', ' ').strip()
         o.currency = cur_norm(a.get('CURRSYMBOLCODE') or a.get('CURRENCYID', ''))
-        o.bank_id = a.get('DATAVERSION', '')
+        o.bank_id = a.get('DOCUMENTBRANCHID', '')
         o.op_code = a.get('DOCUMENTTYPEID', '')
         if o.date is None or o.amount is None or o.direction is None:
             meta['fail']['row'] += 1
