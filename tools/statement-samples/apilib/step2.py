@@ -760,7 +760,12 @@ class Diff:
         mp = self.mp
         r = {'НомерСчета': mp.acc, 'КонтрагентНомерСчета': mp.acc, 'КонтрагентКод': mp.code,
              'КонтрагентНаименование': mp.name, 'ИдентификаторОперации': mp.ident, 'Ид': mp.ident}
-        r['НомерДокумента'] = mp.ident if self.bank != 'privat' else mp.text         # Привата: NUM_DOC (KEEP) зачищається від значень ролей ID / ACC (тією ж заміною з мапи)
+        if self.bank == 'privat':
+            r['НомерДокумента'] = mp.text                                            # Привата: NUM_DOC (KEEP) зачищається від значень ролей ID / ACC (тією ж заміною з мапи)
+        elif self.bank == 'pumb':                                                    # number: суто цифровий -- KEEP (той самий), з літерою -- роль ID (`schema.DOC_NUMBER_FIELDS`)
+            r['НомерДокумента'] = lambda v: mp.ident(v) if any(c.isalpha() for c in v) else v
+        else:
+            r['НомерДокумента'] = mp.ident
         return r
 
     def cmp(self, a, b, path):
