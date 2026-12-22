@@ -812,10 +812,12 @@ def _privat_items(out, items, p, disabled):
             rule_unknown_direction(out, n, C.to_str(tran), ident_for_diag)
             continue
         try:
-            amount = abs(C.number(d.get('SUM')))
+            amount, amount_text = abs(C.number(d.get('SUM'))), ''
         except ValueError:
-            out.diag('Ошибка', n, 'bad-amount', None, Ид=ident_for_diag)
-            continue
+            amount, amount_text = 0, unparsed_amount(d.get('SUM'))
+            if not amount_text:
+                out.diag('Ошибка', n, 'bad-amount', None, Ид=ident_for_diag)
+                continue
         ccy_text = C.to_str(d.get('CCY'))
         code = dev6_currency(ccy_text, disabled, p) if ccy_text else ''
         if ccy_text and code is None:
@@ -835,6 +837,8 @@ def _privat_items(out, items, p, disabled):
             'КонтрагентНомерСчета': C.to_str(d.get('AUT_CNTR_ACC')), 'КонтрагентКод': C.to_str(d.get('AUT_CNTR_CRF')),
             'КонтрагентМФО': C.to_str(d.get('AUT_CNTR_MFO')),
             'НазначениеПлатежа': dev5_purpose(C.trim(C.to_str(d.get('OSND'))), disabled, mono=False)})
+        if amount_text:
+            out.ops[-1]['НеразобраннаяСумма'] = amount_text
         if p.privat_id and 'dev7' not in disabled:
             out.applied.add('dev7')
 
@@ -1162,18 +1166,28 @@ def pumb4_returns(out, disabled, n, doc, ident):
     return 'emit'
 
 
+def unparsed_amount(raw):
+    """Контрактне правило D28 (не відступ): банк передав суму, а розібрати її не вдалося -- операція йде в конверт із сумою 0 і текстом банку в `НеразобраннаяСумма`; приймає її чи
+    відкидає платформа. Суми немає (null, поля немає, порожній текст) -> '' (Ошибка `bad-amount`)."""
+    return C.trim(C.to_str(raw))
+
+
 def pumb5_amount(out, disabled, n, raw, ident):
-    """Сума документа: від'ємна, нульова чи нерозбірна -- Ошибка `bad-amount`, не операція (D28). Вимкнено -- попередник брав модуль (КБ). -> Decimal | None."""
+    """Сума документа: від'ємна, нульова чи відсутня -- Ошибка `bad-amount`, не операція (D28); нерозібрана -- нуль і текст банку (`unparsed_amount`). Вимкнено -- попередник брав
+    модуль (КБ). -> (Decimal | None, текст нерозібраної суми)."""
     try:
         amount = C.number(raw)
     except ValueError:
+        text = unparsed_amount(raw)
+        if text:
+            return 0, text
         out.diag('Ошибка', n, 'bad-amount', None, Ид=ident)
-        return None
+        return None, ''
     if amount <= 0 and 'pumb5' not in disabled:
         out.diag('Ошибка', n, 'bad-amount', 'pumb5', Ид=ident)
         out.applied.add('pumb5')
-        return None
-    return abs(amount)
+        return None, ''
+    return abs(amount), ''
 
 
 def pumb5_purpose(out, disabled, text):
@@ -1469,7 +1483,7 @@ def _pumb_doc(out, p, disabled, n, r, mine, acc_ccy, window):
         return
     if pumb1_foreign_currency(out, disabled, n, doc_ccy, C.numeric_currency(acc_ccy), doc_id):
         return
-    amount = pumb5_amount(out, disabled, n, r.get('amount'), doc_id)
+    amount, amount_text = pumb5_amount(out, disabled, n, r.get('amount'), doc_id)
     if amount is None:
         return
     purpose = pumb5_purpose(out, disabled, C.to_str(r.get('description')))
@@ -1480,6 +1494,8 @@ def _pumb_doc(out, p, disabled, n, r, mine, acc_ccy, window):
         'ИдентификаторОперации': ident, 'КонтрагентНаименование': C.to_str(r.get(cside + 'Name')),
         'КонтрагентНомерСчета': rcv if outgoing else snd, 'КонтрагентКод': C.to_str(r.get(cside + 'TaxId')),
         'КонтрагентМФО': C.to_str(r.get(cside + 'BankMfo')), 'НазначениеПлатежа': purpose})
+    if amount_text:
+        out.ops[-1]['НеразобраннаяСумма'] = amount_text
 
 
 def _mono_currency(v):

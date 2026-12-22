@@ -223,7 +223,7 @@ def _scenarios(refused):
                     pdoc(g, own, 8, when=at(16), drop=('senderIBAN', 'correspondentIBAN'))]))                     # Р-д: без IBAN обох сторін -- Ошибка no-iban
 
     # ---- сума (D28), ідентифікатор (D28), призначення
-    s, r = new('СинтПУМБСумма', "ПУМБ: від'ємна, нульова й нерозбірна сума -- Ошибка bad-amount, не операція", [5])
+    s, r = new('СинтПУМБСумма', "ПУМБ: від'ємна й нульова сума -- Ошибка bad-amount, не операція; нерозібрана -- операція з сумою 0 і текстом банку", [5])
     done(s, r.full([pdoc(g, own, 1, when=at(9), amount='100.00'), pdoc(g, own, 2, when=at(10), amount='-250.00'), pdoc(g, own, 3, when=at(11), amount='0.00'),
                     pdoc(g, own, 4, when=at(12), amount='abc')]))
     s, r = new('СинтПУМБДлинныйИд', 'ПУМБ: ідентифікатор (docId) 50 символів -- приймається, 51 і порожній -- Ошибка bad-identifier (docId як рядок -- гіпотеза; перевіряє межу D28)', [5])
