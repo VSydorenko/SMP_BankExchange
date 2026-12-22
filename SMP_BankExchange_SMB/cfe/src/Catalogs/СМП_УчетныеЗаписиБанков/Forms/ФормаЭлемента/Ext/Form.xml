@@ -280,9 +280,6 @@
 									<DataPath>Объект.Токен</DataPath>
 									<TitleLocation>Left</TitleLocation>
 									<EditMode>EnterOnInput</EditMode>
-									<Height>3</Height>
-									<MaxHeight>7</MaxHeight>
-									<MultiLine>true</MultiLine>
 									<AutoMarkIncomplete>true</AutoMarkIncomplete>
 									<ContextMenu name="ТокенКонтекстноеМеню" id="20"/>
 									<ExtendedTooltip name="ТокенРасширеннаяПодсказка" id="21"/>
