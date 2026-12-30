@@ -130,6 +130,7 @@
 			<CommonModule>СМП_ФорматыФайлов</CommonModule>
 			<CommonModule>СМП_ЧитателиВыписок</CommonModule>
 			<CommonModule>СМП_ЧтениеВыписокОбщее</CommonModule>
+			<CommonModule>СМПВБ_MuninMCP</CommonModule>
 			<CommonModule>УправлениеНебольшойФирмойКлиент</CommonModule>
 			<XDTOPackage>NovaPay</XDTOPackage>
 			<ScheduledJob>СМП_РегламентОбменаСБанком</ScheduledJob>
