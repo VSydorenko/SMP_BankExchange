@@ -19,6 +19,16 @@
 				<CommandName>Form.Command.Сохранить</CommandName>
 				<ExtendedTooltip name="ФормаСохранитьРасширеннаяПодсказка" id="1002"/>
 			</Button>
+			<Button name="ФормаСоздатьДокумент" id="1071">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоздатьДокумент</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьДокументРасширеннаяПодсказка" id="1072"/>
+			</Button>
+			<Button name="ФормаСоздатьПравило" id="1073">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СоздатьПравило</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьПравилоРасширеннаяПодсказка" id="1074"/>
+			</Button>
 			<Button name="ФормаЗакрыть" id="1003">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.StandardCommand.Close</CommandName>
@@ -1166,6 +1176,52 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СоздатьДоговорСейчас</Action>
+		</Command>
+		<Command name="СоздатьДокумент" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать документ</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Створити документ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить реквизиты и записать документ этой строки.</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Зберегти реквізити і записати документ цього рядка.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьДокумент</Action>
+		</Command>
+		<Command name="СоздатьПравило" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать правило</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Створити правило</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить реквизиты и открыть новое правило по назначению платежа, заполненное из строки.</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Зберегти реквізити і відкрити нове правило за призначенням платежу, заповнене з рядка.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьПравило</Action>
 		</Command>
 	</Commands>
 	<Parameters>
