@@ -127,16 +127,16 @@
 Функция СловаТемы()
 
 	Слова = Новый Массив;
-	Слова.Добавить("bank statement");
-	Слова.Добавить("client bank");
+	Слова.Добавить("bank");
+	Слова.Добавить("statement");
 	Слова.Добавить("payment");
-	Слова.Добавить("payment purpose");
-	Слова.Добавить("cash flow item");
+	Слова.Добавить("purpose");
+	Слова.Добавить("template");
+	Слова.Добавить("cashflow");
 	Слова.Добавить("counterparty");
-	Слова.Добавить("unposted document");
+	Слова.Добавить("unposted");
+	Слова.Добавить("repost");
 	Слова.Добавить("retry");
-	Слова.Добавить("выписка банка");
-	Слова.Добавить("виписка банку");
 
 	Возврат Слова;
 
@@ -201,7 +201,7 @@
 	Строки.Добавить("");
 	Строки.Добавить("Counterparties");
 	Строки.Добавить("The counterparty of an operation is found only by its ЄДРПОУ or РНОКПП code, never by name or bank "
-		+ "account (transfers between own accounts, employees, bank fees and counterparties taken from a payment order or "
+		+ "account (transfers between own accounts or between your organizations, employees, bank fees and counterparties taken from a payment order or "
 		+ "from a document found by its number are resolved otherwise). If several counterparties have the same code, "
 		+ "none is chosen: remove the duplicate. A code absent from the database creates a new counterparty.");
 
