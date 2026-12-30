@@ -224,10 +224,10 @@
 								<CommandName>Form.Command.СнятьВсе</CommandName>
 								<ExtendedTooltip name="ПланПроекцияСнятьВсеРасширеннаяПодсказка" id="46"/>
 							</Button>
-							<Button name="ПланПроекцияСнятьСПредупреждениями" id="47">
+							<Button name="ПланПроекцияСнятьСПроблемных" id="47">
 								<Type>CommandBarButton</Type>
-								<CommandName>Form.Command.СнятьСПредупреждениями</CommandName>
-								<ExtendedTooltip name="ПланПроекцияСнятьСПредупреждениямиРасширеннаяПодсказка" id="48"/>
+								<CommandName>Form.Command.СнятьСПроблемных</CommandName>
+								<ExtendedTooltip name="ПланПроекцияСнятьСПроблемныхРасширеннаяПодсказка" id="48"/>
 							</Button>
 							<Button name="ПланПроекцияОткрытьСтрокуПлана" id="49">
 								<Type>CommandBarButton</Type>
@@ -292,25 +292,6 @@
 							<ExtendedTooltip name="ПланПроекцияЗагружатьРасширеннаяПодсказка" id="54"/>
 							<Events>
 								<Event name="OnChange">ПланПроекцияЗагружатьПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<CheckBoxField name="ПланПроекцияПерезаписать" id="55">
-							<DataPath>ПланПроекция.Перезаписать</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Перезаписать</v8:content>
-								</v8:item>
-								<v8:item>
-									<v8:lang>uk</v8:lang>
-									<v8:content>Перезаписати</v8:content>
-								</v8:item>
-							</Title>
-							<CheckBoxType>Auto</CheckBoxType>
-							<ContextMenu name="ПланПроекцияПерезаписатьКонтекстноеМеню" id="56"/>
-							<ExtendedTooltip name="ПланПроекцияПерезаписатьРасширеннаяПодсказка" id="57"/>
-							<Events>
-								<Event name="OnChange">ПланПроекцияПерезаписатьПриИзменении</Event>
 							</Events>
 						</CheckBoxField>
 						<InputField name="ПланПроекцияПорядковыйНомер" id="58">
@@ -1001,17 +982,7 @@
 						<v8:Type>xs:boolean</v8:Type>
 					</Type>
 				</Column>
-				<Column name="ЗагружатьДоступно" id="2">
-					<Type>
-						<v8:Type>xs:boolean</v8:Type>
-					</Type>
-				</Column>
-				<Column name="Перезаписать" id="3">
-					<Type>
-						<v8:Type>xs:boolean</v8:Type>
-					</Type>
-				</Column>
-				<Column name="ПерезаписатьДоступно" id="4">
+				<Column name="ОтметкаДоступна" id="2">
 					<Type>
 						<v8:Type>xs:boolean</v8:Type>
 					</Type>
@@ -1409,7 +1380,11 @@
 				</dcsset:selection>
 				<dcsset:filter>
 					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.Перезаписать</dcsset:left>
+						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.ЗагруженныйДокумент</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.Загружать</dcsset:left>
 						<dcsset:comparisonType>Equal</dcsset:comparisonType>
 						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
 					</dcsset:item>
@@ -1452,27 +1427,7 @@
 				</dcsset:selection>
 				<dcsset:filter>
 					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.ЗагружатьДоступно</dcsset:left>
-						<dcsset:comparisonType>Equal</dcsset:comparisonType>
-						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
-					</dcsset:item>
-				</dcsset:filter>
-				<dcsset:appearance>
-					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-						<dcscor:parameter>Доступность</dcscor:parameter>
-						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
-					</dcscor:item>
-				</dcsset:appearance>
-			</dcsset:item>
-			<dcsset:item>
-				<dcsset:selection>
-					<dcsset:item>
-						<dcsset:field>ПланПроекцияПерезаписать</dcsset:field>
-					</dcsset:item>
-				</dcsset:selection>
-				<dcsset:filter>
-					<dcsset:item xsi:type="dcsset:FilterItemComparison">
-						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.ПерезаписатьДоступно</dcsset:left>
+						<dcsset:left xsi:type="dcscor:Field">ПланПроекция.ОтметкаДоступна</dcsset:left>
 						<dcsset:comparisonType>Equal</dcsset:comparisonType>
 						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
 					</dcsset:item>
@@ -1584,11 +1539,11 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Отметить все строки, которые можно загрузить. Перезапись не отмечается.</v8:content>
+					<v8:content>Отметить все строки. Отметка на уже загруженной строке означает перезапись документа.</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Відмітити всі рядки, які можна завантажити. Перезапис не відмічається.</v8:content>
+					<v8:content>Відмітити всі рядки. Позначка на вже завантаженому рядку означає перезапис документа.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОтметитьВсе</Action>
@@ -1597,47 +1552,47 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Снять все</v8:content>
+					<v8:content>Снять отметку со всех</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Зняти все</v8:content>
+					<v8:content>Зняти позначку з усіх</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Снять отметку «Загружать» со всех строк.</v8:content>
+					<v8:content>Снять отметку со всех строк.</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Зняти відмітку «Завантажувати» з усіх рядків.</v8:content>
+					<v8:content>Зняти позначку з усіх рядків.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>СнятьВсе</Action>
 		</Command>
-		<Command name="СнятьСПредупреждениями" id="5">
+		<Command name="СнятьСПроблемных" id="5">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Снять с предупреждениями</v8:content>
+					<v8:content>Снять отметку с проблемных</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Зняти з попередженнями</v8:content>
+					<v8:content>Зняти позначку з проблемних</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Снять отметку «Загружать» со строк, у которых есть предупреждения.</v8:content>
+					<v8:content>Снять отметку со строк, документ которых не проведется.</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Зняти відмітку «Завантажувати» з рядків, у яких є попередження.</v8:content>
+					<v8:content>Зняти позначку з рядків, документ яких не проведеться.</v8:content>
 				</v8:item>
 			</ToolTip>
-			<Action>СнятьСПредупреждениями</Action>
+			<Action>СнятьСПроблемных</Action>
 		</Command>
 		<Command name="ОткрытьСтрокуПлана" id="6">
 			<Title>
@@ -1722,11 +1677,11 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Записать в базу выбранные строки: новые с отметкой «Загружать» и найденные с отметкой «Перезаписать». Перед перезаписью будет предупреждение.</v8:content>
+					<v8:content>Записать в базу отмеченные строки. Документы уже загруженных строк перезаписываются, перед этим будет вопрос.</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>uk</v8:lang>
-					<v8:content>Записати в базу вибрані рядки: нові з позначкою «Завантажувати» і знайдені з позначкою «Перезаписати». Перед перезаписом буде попередження.</v8:content>
+					<v8:content>Записати в базу відмічені рядки. Документи вже завантажених рядків перезаписуються, перед цим буде запитання.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ЗагрузитьВыбранныеСтроки</Action>
