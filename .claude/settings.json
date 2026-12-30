@@ -42,38 +42,10 @@
       "mcp__plugin_unica_unica__unica_apply"
     ],
     "ask": [
-      "Bash(git push --force:*)",
-      "PowerShell(git push --force:*)",
-      "Bash(git push -f:*)",
-      "PowerShell(git push -f:*)",
-      "Bash(git push --force-with-lease:*)",
-      "PowerShell(git push --force-with-lease:*)",
-      "Bash(git push origin main:*)",
-      "PowerShell(git push origin main:*)",
-      "Bash(git push origin --delete:*)",
-      "PowerShell(git push origin --delete:*)",
-      "Bash(git reset --hard:*)",
-      "PowerShell(git reset --hard:*)",
-      "Bash(git rebase:*)",
-      "PowerShell(git rebase:*)",
-      "Bash(git filter-branch:*)",
-      "PowerShell(git filter-branch:*)",
-      "Bash(git commit --amend:*)",
-      "PowerShell(git commit --amend:*)",
-      "Bash(gh release:*)",
-      "PowerShell(gh release:*)",
       "Bash(gh repo:*)",
       "PowerShell(gh repo:*)"
     ],
     "deny": [
-      "Bash(git checkout --:*)",
-      "PowerShell(git checkout --:*)",
-      "Bash(git restore:*)",
-      "PowerShell(git restore:*)",
-      "Bash(git stash:*)",
-      "PowerShell(git stash:*)",
-      "Bash(git clean:*)",
-      "PowerShell(git clean:*)",
       "Bash(gitsync:*)",
       "Bash(oscript:*)"
     ]
