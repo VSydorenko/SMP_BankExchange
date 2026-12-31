@@ -1,6 +1,7 @@
 # ADR-0031: Ядро однакове в кожній редакції, відмінності — у модулях адаптації
 
 Status: proposed 2026-12-31
+Amends: ADR-0022 (облікова частина — не вся своя: її правила стають ядром)
 Decided by: architect (метод — вказівка власника 2026-12-31)
 Spec: `docs/superpowers/specs/2026-12-31-editions-acc-design.md` §3
 
