@@ -32,6 +32,9 @@ workspaces:
         storage:
           path: 'R:\СховищаРозширень_1С\СМП_BankExchange_BP'
           user: gitbot
+      # Тести YaXUnit: окреме розширення, у постачання не йде; пишуть агент і люди
+      SMP_BankExchange_ACC_Tests:
+        truth: git
 
   # УНФ, російська версія
   - path: SMP_BankExchange_SMBru

@@ -11,3 +11,7 @@ source-set:
   - name: SMP_BankExchange_ACC
     type: EXTENSION
     path: 'cfe/src'
+  # Тестовий контур YaXUnit: окреме розширення, у постачання не йде. module передавати без префікса `CommonModule.`.
+  - name: SMP_BankExchange_ACC_Tests
+    type: EXTENSION
+    path: 'tests/src'
