@@ -1,0 +1,96 @@
+{
+  "source": "сховище СМП_BankExchange_BP, версія 44, розширення 1.0.3.13; дерево SMP_BankExchange_ACC/cfe/src",
+  "excluded": ["ScheduledJob.СМП_ОбменСБанкамиAPI — зникає навмисно (спека, розділ 6)", "DataProcessor.КлиентБанк — реквізити обробки в базі не зберігаються"],
+  "objects": [
+    {
+      "kind": "Catalog",
+      "uuid": "4937ffc8-8bba-4385-b185-fbf12433bec7",
+      "name": "ДоговорыКонтрагентов",
+      "extends": "b9e5871f-258c-4beb-bed7-481bf362ae45",
+      "members": [
+        { "kind": "Attribute", "uuid": "ac5d498c-e8b9-4185-b30c-11b45068433f", "name": "СМП_СрокДействия", "type": ["DateQualifiers.DateFractions=Date", "xs:dateTime"] },
+        { "kind": "Attribute", "uuid": "ea380402-d622-4eae-9000-6b99cf537689", "name": "СМП_Недействителен", "type": ["xs:boolean"] }
+      ]
+    },
+    {
+      "kind": "Catalog",
+      "uuid": "f46e68ed-2cf3-4a36-b231-d7243e7876e8",
+      "name": "СМП_СоответствияНазначенийИРеквизитовПлатежа",
+      "properties": {
+        "CodeLength": "5",
+        "CodeType": "String",
+        "CodeAllowedLength": "Variable",
+        "DescriptionLength": "0"
+      },
+      "members": [
+        { "kind": "Attribute", "uuid": "b7765331-e042-4119-8152-cc566ad19224", "name": "ВидОперацииПоступленияНаСчет", "type": ["EnumRef.ВидыОперацийПоступлениеДенежныхСредств"] },
+        { "kind": "Attribute", "uuid": "a0573ba4-19f0-4131-b2b5-b11a3604b7dc", "name": "ВидОперацииРасходаСоСчета", "type": ["EnumRef.ВидыОперацийСписаниеДенежныхСредств"] },
+        { "kind": "Attribute", "uuid": "0ed3173d-19c2-44e5-9a20-9568db1800cb", "name": "Организация", "type": ["CatalogRef.Организации"] },
+        { "kind": "Attribute", "uuid": "4071369f-7922-4676-8cc4-b1bdc6fc5e2a", "name": "СтатьяДДС", "type": ["CatalogRef.СтатьиДвиженияДенежныхСредств"] },
+        { "kind": "Attribute", "uuid": "68c22bed-df06-44bc-aa36-342bb8f67267", "name": "СубконтоДт1Хранилище", "type": ["v8:ValueStorage"] },
+        { "kind": "Attribute", "uuid": "8448d36c-f7a4-471e-8356-22e8d47d7978", "name": "СубконтоДт2Хранилище", "type": ["v8:ValueStorage"] },
+        { "kind": "Attribute", "uuid": "31bfead3-9d7d-487f-8c88-3813c9e0549d", "name": "СубконтоДт3Хранилище", "type": ["v8:ValueStorage"] },
+        { "kind": "Attribute", "uuid": "70bceaf0-6aa7-4233-a844-f005b3a30520", "name": "СчетУчетаРасчетовСКонтрагентом", "type": ["ChartOfAccountsRef.Хозрасчетный"] },
+        { "kind": "Attribute", "uuid": "8f66ff89-61f9-408a-b9ab-a5fe86c6f295", "name": "ФразаДляПоискаВНазначенииПлатежа", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=0", "xs:string"] }
+      ]
+    },
+    {
+      "kind": "Catalog",
+      "uuid": "bcf47cac-c1e8-4d10-a0fd-8b35b5ff7db4",
+      "name": "СМП_УчетныеЗаписиБанков",
+      "properties": {
+        "CodeLength": "9",
+        "CodeType": "String",
+        "CodeAllowedLength": "Variable",
+        "DescriptionLength": "100"
+      },
+      "members": [
+        { "kind": "Attribute", "uuid": "5d050c23-6673-4eb0-b82b-f3952e430b58", "name": "Банк", "type": ["EnumRef#d1a633db-016a-4ebc-a2c4-2c1e0c422a8f"] },
+        { "kind": "Attribute", "uuid": "0d113c5d-12b0-477f-af01-970414a46b9e", "name": "БанковскийСчет", "type": ["CatalogRef.БанковскиеСчета"] },
+        { "kind": "Attribute", "uuid": "92eda87b-1d73-453b-b313-cf6703f2d824", "name": "ВедениеВзаиморасчетов", "type": ["EnumRef.ВедениеВзаиморасчетовПоДоговорам"] },
+        { "kind": "Attribute", "uuid": "fd408eb0-b19e-4e57-b398-c76a65f0b9de", "name": "ГруппаДляНовыхКонтрагентов", "type": ["CatalogRef.Контрагенты"] },
+        { "kind": "Attribute", "uuid": "be0351cd-4f4d-4cc5-8268-ebdd21a43cc7", "name": "ГруппаДоступаДляНовыхКонтрагентов", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=10", "xs:string"] },
+        { "kind": "Attribute", "uuid": "519ee728-c50b-4c1e-94e3-e284b62dfbc1", "name": "ИД", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=100", "xs:string"] },
+        { "kind": "Attribute", "uuid": "853473dc-6380-46d4-b3a9-b5b9bb439b18", "name": "ИдентификаторРегламентногоЗадания", "type": ["v8:UUID"] },
+        { "kind": "Attribute", "uuid": "d8eefb1e-ae62-4d80-ac45-8dd7d07838e9", "name": "ИспользоватьРегламентноеЗадание", "type": ["xs:boolean"] },
+        { "kind": "Attribute", "uuid": "56d90c36-4966-4c76-8b04-ab0eb7b14c20", "name": "Организация", "type": ["CatalogRef.Организации"] },
+        { "kind": "Attribute", "uuid": "7f2dc593-2b4d-411d-96f5-7384c0189fcf", "name": "ПодключаемаяОбработка", "type": ["CatalogRef.ДополнительныеОтчетыИОбработки"] },
+        { "kind": "Attribute", "uuid": "01a0ab3e-d170-48cd-934f-01075dd0368e", "name": "РасширениеФайлаИмпорта", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=10", "xs:string"] },
+        { "kind": "Attribute", "uuid": "2b5cb7b3-8acc-4e4b-b009-47960d68c7a2", "name": "РасширениеФайлаЭкспорта", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=10", "xs:string"] },
+        { "kind": "Attribute", "uuid": "e272b37b-4649-4793-a010-b136afa62d06", "name": "СтатьяДДСПоступлениеНаРасчетныйСчет", "type": ["CatalogRef.СтатьиДвиженияДенежныхСредств"] },
+        { "kind": "Attribute", "uuid": "e42d72e4-b719-4861-9cb2-3932e822cedd", "name": "СтатьяДДССписаниеСРасчетногоСчета", "type": ["CatalogRef.СтатьиДвиженияДенежныхСредств"] },
+        { "kind": "Attribute", "uuid": "8f22c6ab-07ab-4c38-b4e4-ed42ef2945e4", "name": "Токен", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=0", "xs:string"] },
+        { "kind": "Attribute", "uuid": "43fb2e6e-52cf-46a5-a1fa-9ee69dd6eaaf", "name": "ФайлВыгрузки", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=0", "xs:string"] },
+        { "kind": "Attribute", "uuid": "d117a9d1-b77f-4ece-a09a-9598d1390c5b", "name": "ФайлЗагрузки", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=0", "xs:string"] },
+        { "kind": "Attribute", "uuid": "d1760392-c7b4-42f8-bdea-0a06c7791869", "name": "Логин", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=250", "xs:string"] },
+        { "kind": "Attribute", "uuid": "24fb48e7-d143-4920-86ce-b99c7ffbb47f", "name": "Пароль", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=250", "xs:string"] },
+        { "kind": "Attribute", "uuid": "59939aab-6265-4908-99f2-c7bb67c98681", "name": "РасписаниеРегламентногоЗадания", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=0", "xs:string"] }
+      ]
+    },
+    {
+      "kind": "Enum",
+      "uuid": "d1a633db-016a-4ebc-a2c4-2c1e0c422a8f",
+      "name": "СМП_ПоддерживаемыеИнтеграцииСБанками",
+      "members": [
+        { "kind": "EnumValue", "uuid": "fe323534-644a-4ead-b7a7-bec445c71e01", "name": "МОНОБанк" },
+        { "kind": "EnumValue", "uuid": "014ea5e4-4878-4c3d-b295-c335a45f7f66", "name": "ПодключаемаяОбработка" },
+        { "kind": "EnumValue", "uuid": "965d66e5-5506-4acb-8bdd-58c2a0393365", "name": "ПриватБанк" },
+        { "kind": "EnumValue", "uuid": "aab4fc1e-2d6d-4132-8577-6cb580946a4c", "name": "ПУМБ" }
+      ]
+    },
+    {
+      "kind": "InformationRegister",
+      "uuid": "75270d18-f4fc-47bd-94d1-47a8dcfa2cc3",
+      "name": "СМП_НомерПоследнейТранзакции",
+      "properties": {
+        "InformationRegisterPeriodicity": "Nonperiodical",
+        "WriteMode": "Independent"
+      },
+      "members": [
+        { "kind": "Resource", "uuid": "afe017c9-9fa6-48df-a664-2254a75d56fc", "name": "ИДТранзакции", "type": ["StringQualifiers.AllowedLength=Variable", "StringQualifiers.Length=20", "xs:string"] },
+        { "kind": "Resource", "uuid": "d7abc36a-a2ed-439c-bcc0-5e74abc2f4e7", "name": "ДатаТранзакции", "type": ["DateQualifiers.DateFractions=Date", "xs:dateTime"] },
+        { "kind": "Dimension", "uuid": "988edd2b-5bc8-45de-b60f-f11f7c359c66", "name": "БанковскийСчет", "type": ["CatalogRef.БанковскиеСчета"] }
+      ]
+    }
+  ]
+}
