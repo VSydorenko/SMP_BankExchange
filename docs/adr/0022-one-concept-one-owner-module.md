@@ -1,6 +1,6 @@
 # ADR-0022: Одне поняття — один модуль-власник, залежності в один бік, один вхід для всіх викликачів
 
-Status: accepted 2026-12-10
+Status: accepted 2026-12-10; amended by ADR-0031
 Decided by: owner (архітектор запропонував за ревізією платформи 2026-12-09)
 Spec: `docs/superpowers/specs/2026-12-09-smb-import-platform-refactoring-design.md` §4, §5
 

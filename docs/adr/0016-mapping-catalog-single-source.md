@@ -1,6 +1,6 @@
 # ADR-0016: Довідник відповідностей — єдине джерело правил за текстом; історія вибору прибрана
 
-Status: accepted 2026-10-12
+Status: accepted 2026-10-12; для бухгалтерії — ADR-0034
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-10-12-smb-import-platform-design.md` §3 D11, D24; `docs/architecture/recognition.md`
 
