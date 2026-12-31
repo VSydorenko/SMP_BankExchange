@@ -1,6 +1,6 @@
 # ADR-0033: У бухгалтерії виписка сама підтверджує заздалегідь створене списання
 
-Status: accepted 2026-12-31
+Status: accepted 2026-12-31; amended by ADR-0035 (відмова проведення, закритий період)
 Decided by: owner
 Spec: `docs/superpowers/specs/2026-12-31-editions-acc-design.md` §5
 
