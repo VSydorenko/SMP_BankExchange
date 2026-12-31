@@ -812,6 +812,9 @@
 		+ "expired (snapshotNotFound), make a new dry run.");
 	Строки.Добавить("snapshot.incompleteReason says that some rows of the bank response were rejected and will get no "
 		+ "document: report them to the user.");
+
+	Строки.Добавить("It may also give the number of reading warnings: some bank operations may be missing from the "
+		+ "statement (not yet booked, another currency). Ask the user to check them in the statement loading form.");
 	Строки.Добавить("");
 	Строки.Добавить("Payment purpose templates");
 	Строки.Добавить("They are the catalog Справочник.СоответствияНазначенийПлатежаИРеквизитовПлатежа. A template matches when "
