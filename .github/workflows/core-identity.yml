@@ -23,7 +23,8 @@ jobs:
       - name: Ідентичність ядра
         shell: pwsh
         run: |
-          $editions = 'SMP_BankExchange_SMB/cfe/src,SMP_BankExchange_SMB/cfe/src'
+          [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $editions ='SMP_BankExchange_SMB/cfe/src,SMP_BankExchange_SMB/cfe/src'
           $output = & pwsh -NoProfile -File tools/core-identity/check-core-identity.ps1 -List tools/core-identity/core.txt -Editions $editions
           $code = $LASTEXITCODE
           $output | Write-Output
