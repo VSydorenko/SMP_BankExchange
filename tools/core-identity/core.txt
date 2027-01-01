@@ -69,6 +69,7 @@ bytes XDTOPackages/NovaPay.xml
 bytes Enums/СМП_РезультатыОбменаСБанком/Ext/ManagerModule.bsl
 bytes InformationRegisters/СМП_СостояниеОбменаСБанком/Ext/RecordSetModule.bsl
 bytes DataProcessors/СМП_ТранспортHTTP/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТранспортHTTP/Ext/ObjectModule.bsl
 bytes XDTOPackages/NovaPay/Ext/Package.bin
 
 # ---- Довідник облікових записів: файл об'єкта в редакції свій (склад і типи реквізитів), UUID — спільні.
