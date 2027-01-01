@@ -1,0 +1,99 @@
+# Перелік ідентичності: ядро, спільне для редакцій, і частини адаптації й довідника, чиї UUID мають збігатися.
+# Формат і перевірки — у check-core-identity.ps1. Шляхи — відносно cfe/src редакції, через «/».
+# Модулі з рядків `bytes …​.bsl` сканує check-core-references.ps1. Модуль, що ще ділиться, стоїть у not-core.txt;
+# коли його поділено, його рядок `bytes` переноситься сюди.
+
+# ---- Загальні модулі ядра
+uuid CommonModules/СМП_Банки.xml
+bytes CommonModules/СМП_Банки.xml
+bytes CommonModules/СМП_Банки/Ext/Module.bsl
+uuid CommonModules/СМП_ВыпискаБанка.xml
+bytes CommonModules/СМП_ВыпискаБанка.xml
+bytes CommonModules/СМП_ВыпискаБанка/Ext/Module.bsl
+uuid CommonModules/СМП_ВыпискиБанков.xml
+bytes CommonModules/СМП_ВыпискиБанков.xml
+uuid CommonModules/СМП_ЗаписьДокументовБанка.xml
+bytes CommonModules/СМП_ЗаписьДокументовБанка.xml
+uuid CommonModules/СМП_КоннекторБанкаМонобанк.xml
+bytes CommonModules/СМП_КоннекторБанкаМонобанк.xml
+bytes CommonModules/СМП_КоннекторБанкаМонобанк/Ext/Module.bsl
+uuid CommonModules/СМП_КоннекторБанкаМонобанкЮр.xml
+bytes CommonModules/СМП_КоннекторБанкаМонобанкЮр.xml
+bytes CommonModules/СМП_КоннекторБанкаМонобанкЮр/Ext/Module.bsl
+uuid CommonModules/СМП_КоннекторБанкаПУМБ.xml
+bytes CommonModules/СМП_КоннекторБанкаПУМБ.xml
+bytes CommonModules/СМП_КоннекторБанкаПУМБ/Ext/Module.bsl
+uuid CommonModules/СМП_КоннекторБанкаПриватБанк.xml
+bytes CommonModules/СМП_КоннекторБанкаПриватБанк.xml
+bytes CommonModules/СМП_КоннекторБанкаПриватБанк/Ext/Module.bsl
+uuid CommonModules/СМП_КоннекторыБанковОбщее.xml
+bytes CommonModules/СМП_КоннекторыБанковОбщее.xml
+bytes CommonModules/СМП_КоннекторыБанковОбщее/Ext/Module.bsl
+uuid CommonModules/СМП_ПланЗагрузки.xml
+bytes CommonModules/СМП_ПланЗагрузки.xml
+uuid CommonModules/СМП_РаспознаваниеОпераций.xml
+bytes CommonModules/СМП_РаспознаваниеОпераций.xml
+uuid CommonModules/СМП_РегламентВыписок.xml
+bytes CommonModules/СМП_РегламентВыписок.xml
+bytes CommonModules/СМП_РегламентВыписок/Ext/Module.bsl
+uuid CommonModules/СМП_ТранспортHTTPСервер.xml
+bytes CommonModules/СМП_ТранспортHTTPСервер.xml
+bytes CommonModules/СМП_ТранспортHTTPСервер/Ext/Module.bsl
+uuid CommonModules/СМП_ФорматыФайлов.xml
+bytes CommonModules/СМП_ФорматыФайлов.xml
+bytes CommonModules/СМП_ФорматыФайлов/Ext/Module.bsl
+uuid CommonModules/СМП_ЧитателиВыписок.xml
+bytes CommonModules/СМП_ЧитателиВыписок.xml
+bytes CommonModules/СМП_ЧитателиВыписок/Ext/Module.bsl
+uuid CommonModules/СМП_ЧтениеВыписокОбщее.xml
+bytes CommonModules/СМП_ЧтениеВыписокОбщее.xml
+bytes CommonModules/СМП_ЧтениеВыписокОбщее/Ext/Module.bsl
+
+# ---- Переліки, регістри, транспорт, регламентне завдання, пакет XDTO
+uuid Enums/СМП_ПоддерживаемыеИнтеграцииСБанками.xml
+bytes Enums/СМП_ПоддерживаемыеИнтеграцииСБанками.xml
+uuid Enums/СМП_РезультатыОбменаСБанком.xml
+bytes Enums/СМП_РезультатыОбменаСБанком.xml
+uuid InformationRegisters/СМП_ДанныеАутентификации.xml
+bytes InformationRegisters/СМП_ДанныеАутентификации.xml
+uuid InformationRegisters/СМП_НомерПоследнейТранзакции.xml
+bytes InformationRegisters/СМП_НомерПоследнейТранзакции.xml
+uuid InformationRegisters/СМП_СостояниеОбменаСБанком.xml
+bytes InformationRegisters/СМП_СостояниеОбменаСБанком.xml
+uuid DataProcessors/СМП_ТранспортHTTP.xml
+bytes DataProcessors/СМП_ТранспортHTTP.xml
+uuid ScheduledJobs/СМП_РегламентОбменаСБанком.xml
+bytes ScheduledJobs/СМП_РегламентОбменаСБанком.xml
+uuid XDTOPackages/NovaPay.xml
+bytes XDTOPackages/NovaPay.xml
+bytes Enums/СМП_РезультатыОбменаСБанком/Ext/ManagerModule.bsl
+bytes InformationRegisters/СМП_СостояниеОбменаСБанком/Ext/RecordSetModule.bsl
+bytes DataProcessors/СМП_ТранспортHTTP/Ext/ManagerModule.bsl
+bytes XDTOPackages/NovaPay/Ext/Package.bin
+
+# XML регістру історії перелічує форми, а форми в кожної редакції свої, тож тут лише UUID і модуль.
+uuid InformationRegisters/ИсторияРаботыСКлиентомБанка.xml
+bytes InformationRegisters/ИсторияРаботыСКлиентомБанка/Ext/ManagerModule.bsl
+
+# ---- Довідник облікових записів: файл об'єкта в редакції свій (склад і типи реквізитів), UUID — спільні.
+uuid Catalogs/СМП_УчетныеЗаписиБанков.xml
+child Catalogs/СМП_УчетныеЗаписиБанков.xml АдресДляWebHook
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Банк
+child Catalogs/СМП_УчетныеЗаписиБанков.xml БанковскийСчет
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ГлубинаПоискаДокументовМесяцев
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ГруппаДоступаДляНовыхКонтрагентов
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ИД
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ИдентификаторРегламентногоЗадания
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ИспользоватьРегламентныеЗадания
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Логин
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Организация
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Пароль
+child Catalogs/СМП_УчетныеЗаписиБанков.xml ПодключаемаяОбработка
+child Catalogs/СМП_УчетныеЗаписиБанков.xml СоздатьНовогоКонтрагентаПриЗагрузкеВыписки
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Токен
+child Catalogs/СМП_УчетныеЗаписиБанков.xml Ответственный
+child Catalogs/СМП_УчетныеЗаписиБанков.xml КонтрагентБанка
+bytes Catalogs/СМП_УчетныеЗаписиБанков/Ext/ManagerModule.bsl
+
+# ---- Адаптація: вміст свій, UUID спільний.
+uuid CommonModules/СМП_ПланЗагрузкиПовтИсп.xml
