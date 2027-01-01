@@ -1,7 +1,7 @@
 #Requires -Version 7
 <#
 Контролі гейтів редакції бухгалтерії (check-acc-identity.ps1 і Test-DataComposition.ps1): кожен мусить уміти впасти.
-Кожен випадок бере свіжу копію вихідників ACC і переліку відкладеного в тимчасовій теці, дістає на ній 0, робить одну
+Кожен випадок бере свіжу копію вихідників ACC і переліків (відкладене, «не копіюється») у тимчасовій теці, дістає на ній 0, робить одну
 зміну й мусить дістати 1 з єдиним червоним рядком, що називає саме це порушення.
 
 Запуск: pwsh -NoProfile -File test-acc-gates.ps1
@@ -16,7 +16,11 @@ $identity = Join-Path $PSScriptRoot 'check-acc-identity.ps1'
 $data = Join-Path $PSScriptRoot '../acc-data-composition/Test-DataComposition.ps1'
 $pendingList = Join-Path $PSScriptRoot 'acc-pending.txt'
 $origin = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/cfe/src')).ProviderPath
+$testsOrigin = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/tests/src')).ProviderPath
+$skipList = Join-Path $PSScriptRoot 'acc-tests-skip.txt'
 $module = 'CommonModules/СМП_Банки/Ext/Module.bsl'
+$testModule = 'CommonModules/СМП_ТестыВызовПродукта/Ext/Module.bsl'
+$skipped = 'CommonModule.СМП_ТестыКонвейера'
 $line = "bytes $module"
 $deferred = "$line | E-0: контроль"
 $catalog = 'Catalog.СМП_УчетныеЗаписиБанков'
@@ -28,7 +32,8 @@ function Invoke-Gate([string]$Gate, [string]$Dir) {
     $out = if ($Gate -eq 'data') {
         & pwsh -NoProfile -File $data -Tree "$Dir/src" 2>&1
     } else {
-        & pwsh -NoProfile -File $identity -Target "$Dir/src" -Pending "$Dir/pending.txt" 2>&1
+        & pwsh -NoProfile -File $identity -Target "$Dir/src" -Pending "$Dir/pending.txt" -TestsTarget "$Dir/tests" `
+            -TestsSkip "$Dir/skip.txt" 2>&1
     }
     @{ Code = $LASTEXITCODE; Lines = @($out | ForEach-Object { "$_" }) }
 }
@@ -97,6 +102,13 @@ $cases = @(
     @{ Name = '(7) перевірок не стільки'; Red = '(7) виконано перевірок'
         Setup = { param($d) Set-Deferred $d }
         Mutate = { param($d) Add-Pending $d $deferred } }
+    @{ Name = 'копія тестів: інший байт'; Red = "(2) байт чи UUID інший: DIFF bytes     $testModule"
+        Mutate = { param($d) [System.IO.File]::AppendAllText("$d/tests/$testModule", ' ', $Utf8) } }
+    @{ Name = '(8) об''єкт SMB поза обома переліками'; Red = "ні серед копій тестів, ні в «не копіюється» з причиною: $skipped"
+        Mutate = { param($d)
+            $path = "$d/skip.txt"
+            $rest = @([System.IO.File]::ReadAllLines($path, $Utf8) | Where-Object { -not $_.StartsWith("$skipped ") })
+            [System.IO.File]::WriteAllLines($path, [string[]]$rest, $Utf8) } }
 
     @{ Gate = 'data'; Name = 'склад: інший UUID'; Red = "$catalog.Логин: інший UUID"
         Mutate = { param($d) Edit-Attribute $d 'Логин' { param($a) $a.uuid = '00000000-0000-0000-0000-000000000000' } } }
@@ -146,6 +158,8 @@ try {
         [void][System.IO.Directory]::CreateDirectory("$dir/src")
         Copy-Item -Path (Join-Path $origin '*') -Destination "$dir/src" -Recurse
         Copy-Item -LiteralPath $pendingList -Destination "$dir/pending.txt"
+        Copy-Item -LiteralPath $testsOrigin -Destination "$dir/tests" -Recurse
+        Copy-Item -LiteralPath $skipList -Destination "$dir/skip.txt"
         if ($case.Setup) { & $case.Setup $dir }
         $before = Invoke-Gate $case.Gate $dir
         & $case.Mutate $dir

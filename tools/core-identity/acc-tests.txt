@@ -1,0 +1,222 @@
+# Копії тестів читання SMB у тестовому розширенні бухгалтерії: кожен файл скопійованого об'єкта.
+# Формат і перевірки — у check-core-identity.ps1; шляхи — відносно tests/src редакції, через «/».
+# Кореневий об'єкт поза цим переліком названо в acc-tests-skip.txt з причиною (правило (8) check-acc-identity.ps1).
+
+uuid CommonModules/СМП_ТестЗаписиAPI.xml
+bytes CommonModules/СМП_ТестЗаписиAPI.xml
+bytes CommonModules/СМП_ТестЗаписиAPI/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыВызовПродукта.xml
+bytes CommonModules/СМП_ТестыВызовПродукта.xml
+bytes CommonModules/СМП_ТестыВызовПродукта/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыКоннектораМонобанк.xml
+bytes CommonModules/СМП_ТестыКоннектораМонобанк.xml
+bytes CommonModules/СМП_ТестыКоннектораМонобанк/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыКоннектораМонобанкЮр.xml
+bytes CommonModules/СМП_ТестыКоннектораМонобанкЮр.xml
+bytes CommonModules/СМП_ТестыКоннектораМонобанкЮр/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыКоннектораПриватБанк.xml
+bytes CommonModules/СМП_ТестыКоннектораПриватБанк.xml
+bytes CommonModules/СМП_ТестыКоннектораПриватБанк/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыКоннектораПУМБ.xml
+bytes CommonModules/СМП_ТестыКоннектораПУМБ.xml
+bytes CommonModules/СМП_ТестыКоннектораПУМБ/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыКонтрактаВыписки.xml
+bytes CommonModules/СМП_ТестыКонтрактаВыписки.xml
+bytes CommonModules/СМП_ТестыКонтрактаВыписки/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыМатрицыРаспознавания.xml
+bytes CommonModules/СМП_ТестыМатрицыРаспознавания.xml
+bytes CommonModules/СМП_ТестыМатрицыРаспознавания/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыПозднееСвязывание.xml
+bytes CommonModules/СМП_ТестыПозднееСвязывание.xml
+bytes CommonModules/СМП_ТестыПозднееСвязывание/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаiFOBS_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаiFOBS_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаiFOBS_CSV/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаiFOBS_XML.xml
+bytes CommonModules/СМП_ТестыФорматаiFOBS_XML.xml
+bytes CommonModules/СМП_ТестыФорматаiFOBS_XML/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаОТП_DAT.xml
+bytes CommonModules/СМП_ТестыФорматаОТП_DAT.xml
+bytes CommonModules/СМП_ТестыФорматаОТП_DAT/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаОщадБанк_DBF.xml
+bytes CommonModules/СМП_ТестыФорматаОщадБанк_DBF.xml
+bytes CommonModules/СМП_ТестыФорматаОщадБанк_DBF/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаСенсБанк_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаСенсБанк_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаСенсБанк_CSV/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыФорматаУкрГазБанк_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаУкрГазБанк_CSV.xml
+bytes CommonModules/СМП_ТестыФорматаУкрГазБанк_CSV/Ext/Module.bsl
+
+uuid CommonModules/СМП_ТестыЧитателейВыписок.xml
+bytes CommonModules/СМП_ТестыЧитателейВыписок.xml
+bytes CommonModules/СМП_ТестыЧитателейВыписок/Ext/Module.bsl
+
+uuid DataProcessors/СМП_ТестКоннекторРазмерСтраницы.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницы.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницы/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницы/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестКоннекторРазмерСтраницыПриват.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыПриват.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыПриват/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыПриват/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестКоннекторРазмерСтраницыФОП.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыФОП.xml
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыФОП/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестКоннекторРазмерСтраницыФОП/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестТранспортВоспроизведение.xml
+bytes DataProcessors/СМП_ТестТранспортВоспроизведение.xml
+bytes DataProcessors/СМП_ТестТранспортВоспроизведение/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестТранспортВоспроизведение/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестЧитатель.xml
+bytes DataProcessors/СМП_ТестЧитатель.xml
+bytes DataProcessors/СМП_ТестЧитатель/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестЧитатель/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестЧитательБезОписания.xml
+bytes DataProcessors/СМП_ТестЧитательБезОписания.xml
+bytes DataProcessors/СМП_ТестЧитательБезОписания/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестЧитательБезОписания/Ext/ObjectModule.bsl
+
+uuid DataProcessors/СМП_ТестыМакеты.xml
+bytes DataProcessors/СМП_ТестыМакеты.xml
+bytes DataProcessors/СМП_ТестыМакеты/Ext/ManagerModule.bsl
+bytes DataProcessors/СМП_ТестыМакеты/Ext/ObjectModule.bsl
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVАваль.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVАваль/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVАкорд.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVАкорд/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVВосток.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVВосток/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVПроКредит.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVПроКредит/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVСенсТОВ.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVСенсТОВ/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVСенсФОП.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVСенсФОП/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУкрГаз.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУкрГаз/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУкрСиб.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУкрСиб/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУниверсалNUL.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаCSVУниверсалNUL/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDATОТП1191.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDATОТП1191/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDATОТП660.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDATОТП660/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОТП.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОТП/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОТПДоба.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОТПДоба/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОщад16.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОщад16/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОщад17.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаDBFОщад17/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXLSСенсТОВ.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXLSСенсТОВ/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXMLОТПДоба.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXMLОТПДоба/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXMLПивденный.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестВыпискаXMLПивденный/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПRun1/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПRun3/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноФОПСинт/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрRun1/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрRun3/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыМоноЮрСинт/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПУМБRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПУМБRun1/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПУМБСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПУМБСинт/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватRun1/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватRun3/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестОтветыПриватСинт/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЧитательВнешний.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЧитательВнешний/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЧитательСтарый.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЧитательСтарый/Ext/Template.bin
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVАваль.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVАваль/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVАкорд.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVАкорд/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVВосток.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVВосток/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVПроКредит.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVПроКредит/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVСенсТОВ.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVСенсТОВ/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVСенсФОП.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVСенсФОП/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУкрГаз.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУкрГаз/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУкрСиб.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУкрСиб/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУниверсалNUL.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонCSVУниверсалNUL/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDATОТП1191.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDATОТП1191/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDATОТП660.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDATОТП660/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОТП.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОТП/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОТПДоба.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОТПДоба/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОщад16.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОщад16/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОщад17.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонDBFОщад17/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXLSСенсТОВ.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXLSСенсТОВ/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXMLОТПДоба.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXMLОТПДоба/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXMLПивденный.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталонXMLПивденный/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПRun1/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПRun3/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноФОПСинт/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрRun1/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрRun3/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныМоноЮрСинт/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПУМБRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПУМБRun1/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПУМБСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПУМБСинт/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватRun1.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватRun1/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватRun3.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватRun3/Ext/Template.txt
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватСинт.xml
+bytes DataProcessors/СМП_ТестыМакеты/Templates/СМП_ТестЭталоныПриватСинт/Ext/Template.txt

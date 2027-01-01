@@ -2,7 +2,8 @@
 <#
 Ідентичність спільного ядра пари редакцій: SMB (джерело) і ACC (копія). Саме порівняння робить незмінений
 check-core-identity.ps1; тут — дійсний перелік (core.txt мінус явно відкладене) і правила, що не дають перевірці мовчки
-нічого не перевірити.
+нічого не перевірити. Той самий порядок стереже копії тестів читання (acc-tests.txt, дерева tests/src), правила (1),
+(2), (6), (7), і перелік «не копіюється» (acc-tests-skip.txt: `<Вид>.<Ім'я> | причина`), правило (8).
 
 Рядок відкладеного (-Pending): `<дослівний рядок переліку> | <назва блоку>: <причина>`; порожні рядки й рядки з #
 пропускаються.
@@ -14,15 +15,19 @@ check-core-identity.ps1; тут — дійсний перелік (core.txt мі
   (4) відкладений файл уже є в копії (тож відкласти можна лише перевірку файлу, якого в копії немає);
   (5) відкладений рядок без причини з назвою блоку;
   (6) дійсного об'єкта немає в ChildObjects файлу Configuration.xml копії;
-  (7) перевірок виконано нуль або не стільки, скільки рядків переліку мінус рядків відкладеного.
+  (7) перевірок виконано нуль або не стільки, скільки рядків переліку мінус рядків відкладеного;
+  (8) кореневого об'єкта тестового розширення SMB немає ні в переліку копій, ні в переліку «не копіюється» з причиною.
 (3)–(5) — вада самого переліку відкладеного: поки вона є, решта правил не перевіряється.
 
-Запуск: pwsh -NoProfile -File check-acc-identity.ps1 [-Target <cfe/src ACC>] [-Pending <файл>]
+Запуск: pwsh -NoProfile -File check-acc-identity.ps1 [-Target <cfe/src ACC>] [-Pending <файл>] [-TestsTarget <tests/src ACC>]
+        [-TestsSkip <файл>]
 Код виходу: 0 — зелене; 1 — червоне; 2 — помилка виклику чи збій самої перевірки.
 #>
 param(
     [string]$Target = (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/cfe/src'),
-    [string]$Pending = (Join-Path $PSScriptRoot 'acc-pending.txt')
+    [string]$Pending = (Join-Path $PSScriptRoot 'acc-pending.txt'),
+    [string]$TestsTarget = (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/tests/src'),
+    [string]$TestsSkip = (Join-Path $PSScriptRoot 'acc-tests-skip.txt')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,6 +41,17 @@ function Write-Red([string]$Text) { $script:violations++; Write-Output "ЧЕРВ
 function Read-Lines([string]$Path) {
     [System.IO.File]::ReadAllLines((Resolve-Path -LiteralPath $Path).ProviderPath, $Utf8) |
         ForEach-Object Trim | Where-Object { $_ -and -not $_.StartsWith('#') }
+}
+
+# `<Вид>.<Ім'я>` об'єкта за шляхом із переліку та всіх об'єктів складу з Configuration.xml дерева.
+function Get-ObjectName([string]$Line) {
+    $folder, $name, $null = ($Line -split '\s+')[1] -split '/'
+    "$($folder -creplace 's$').$($name -creplace '\.xml$')"
+}
+function Get-Registered([string]$Root) {
+    $configuration = [System.Xml.XmlDocument]::new()
+    $configuration.Load((Resolve-Path -LiteralPath (Join-Path $Root 'Configuration.xml')).ProviderPath)
+    @($configuration.MetaDataObject.Configuration.ChildObjects.ChildNodes | ForEach-Object { "$($_.LocalName).$($_.InnerText)" })
 }
 
 # Одна пара дерев з її переліком. $PendingList '' — відкладеного немає.
@@ -84,13 +100,8 @@ function Test-Pair([string]$List, [string]$PendingList, [string]$Source, [string
     }
 
     # Об'єкт у складі, лише якщо його названо в Configuration.xml: самого файлу замало.
-    $configuration = [System.Xml.XmlDocument]::new()
-    $configuration.Load((Join-Path $root 'Configuration.xml'))
-    $registered = @($configuration.MetaDataObject.Configuration.ChildObjects.ChildNodes | ForEach-Object { "$($_.LocalName).$($_.InnerText)" })
-    $objects = @($effective | ForEach-Object {
-            $folder, $name, $null = ($_ -split '\s+')[1] -split '/'
-            "$($folder -creplace 's$').$($name -creplace '\.xml$')"
-        } | Sort-Object -Unique -CaseSensitive)
+    $registered = Get-Registered $root
+    $objects = @($effective | ForEach-Object { Get-ObjectName $_ } | Sort-Object -Unique -CaseSensitive)
     foreach ($object in $objects) {
         if ($registered -cnotcontains $object) { Write-Red "(6) об'єкта немає в ChildObjects файлу Configuration.xml: $object" }
     }
@@ -98,6 +109,20 @@ function Test-Pair([string]$List, [string]$PendingList, [string]$Source, [string
 }
 
 Test-Pair (Join-Path $PSScriptRoot 'core.txt') $Pending (Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/cfe/src') $Target
+
+$testsList = Join-Path $PSScriptRoot 'acc-tests.txt'
+$testsSource = Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/tests/src'
+Test-Pair $testsList '' $testsSource $TestsTarget
+
+# (8) Кожен об'єкт тестового розширення SMB або копіюється, або названий із причиною; новий об'єкт не лишиться осторонь.
+$covered = @(Read-Lines $testsList | ForEach-Object { Get-ObjectName $_ }) +
+    @(Read-Lines $TestsSkip | Where-Object { $_ -cmatch '\|\s*\S' } | ForEach-Object { ($_ -split '\|')[0].Trim() })
+$all = @(Get-Registered $testsSource)
+if (-not $all) { Write-Red '(8) у складі тестового розширення SMB немає жодного об''єкта' }
+foreach ($object in $all) {
+    if ($covered -cnotcontains $object) { Write-Red "(8) об'єкта SMB немає ні серед копій тестів, ні в «не копіюється» з причиною: $object" }
+}
+Write-Output "об'єктів тестового розширення SMB: $($all.Count)"
 
 Write-Output "порушень: $script:violations"
 exit ($script:violations ? 1 : 0)
