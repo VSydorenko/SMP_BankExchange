@@ -91,6 +91,7 @@ child Catalogs/СМП_УчетныеЗаписиБанков.xml Токен
 child Catalogs/СМП_УчетныеЗаписиБанков.xml Ответственный
 child Catalogs/СМП_УчетныеЗаписиБанков.xml КонтрагентБанка
 bytes Catalogs/СМП_УчетныеЗаписиБанков/Ext/ManagerModule.bsl
+bytes Catalogs/СМП_УчетныеЗаписиБанков/Ext/ObjectModule.bsl
 
 # ---- Адаптація: вміст свій, UUID спільний.
 uuid CommonModules/СМП_ПланЗагрузкиПовтИсп.xml
