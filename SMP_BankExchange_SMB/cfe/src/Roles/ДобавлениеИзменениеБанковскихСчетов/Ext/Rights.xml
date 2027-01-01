@@ -63,6 +63,13 @@
 		</right>
 	</object>
 	<object>
+		<name>DataProcessor.СМП_ТранспортHTTP</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.СМП_ДанныеАутентификации</name>
 		<right>
 			<name>Read</name>
@@ -274,10 +281,23 @@
 			<value>true</value>
 		</right>
 	</object>
-<object>
-	<name>InformationRegister.СМП_СостояниеОбменаСБанком</name>
-<right><name>Read</name><value>true</value></right><right><name>Update</name><value>true</value></right><right><name>View</name><value>true</value></right><right><name>Edit</name><value>true</value></right></object>
-<object>
-	<name>DataProcessor.СМП_ТранспортHTTP</name>
-<right><name>Use</name><value>true</value></right></object>
+	<object>
+		<name>InformationRegister.СМП_СостояниеОбменаСБанком</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+	</object>
 </Rights>
