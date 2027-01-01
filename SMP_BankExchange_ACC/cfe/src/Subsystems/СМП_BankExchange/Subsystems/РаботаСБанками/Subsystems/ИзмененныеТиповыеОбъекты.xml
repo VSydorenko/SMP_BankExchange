@@ -16,12 +16,9 @@
 			<Explanation/>
 			<Picture/>
 			<Content>
-				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.РегламентныеЗаданияПереопределяемый</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Role.ДобавлениеИзменениеДанныхБухгалтерии</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Role.ПолныеПрава</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ДоговорыКонтрагентов</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DocumentJournal.Деньги</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.КлиентБанк</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

@@ -59,13 +59,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Subsystem.СМП_BankExchange.Subsystem.РаботаСБанками.Subsystem.ПриватБанк</name>
-		<right>
-			<name>View</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>Catalog.СМП_УчетныеЗаписиБанков</name>
 		<right>
 			<name>InteractiveDelete</name>
@@ -108,13 +101,6 @@
 		</right>
 		<right>
 			<name>InteractiveDeleteMarkedPredefinedData</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
-		<name>Subsystem.СМП_BankExchange.Subsystem.РаботаСБанками.Subsystem.МОНОБанк</name>
-		<right>
-			<name>View</name>
 			<value>false</value>
 		</right>
 	</object>

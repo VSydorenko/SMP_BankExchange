@@ -107,11 +107,6 @@
 			<CommonPicture>СМП_РаботаСБанкамиПриватБанк</CommonPicture>
 			<Role>ДобавлениеИзменениеДанныхБухгалтерии</Role>
 			<Role>ПолныеПрава</Role>
-			<CommonModule>КоннекторHTTP_BankExchange</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиПриватБанкAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиПУМБAPIСервер</CommonModule>
-			<CommonModule>СМП_РаботаСБанкамиСервер</CommonModule>
-			<CommonModule>РегламентныеЗаданияПереопределяемый</CommonModule>
 			<CommonModule>СМП_Банки</CommonModule>
 			<CommonModule>СМП_ВыпискаБанка</CommonModule>
 			<CommonModule>СМП_КоннекторБанкаМонобанк</CommonModule>
@@ -124,7 +119,6 @@
 			<CommonModule>СМП_ЧитателиВыписок</CommonModule>
 			<CommonModule>СМП_ЧтениеВыписокОбщее</CommonModule>
 			<XDTOPackage>NovaPay</XDTOPackage>
-			<ScheduledJob>СМП_ОбменСБанкамиAPI</ScheduledJob>
 			<Catalog>Пользователи</Catalog>
 			<Catalog>СМП_СоответствияНазначенийИРеквизитовПлатежа</Catalog>
 			<Catalog>СМП_УчетныеЗаписиБанков</Catalog>
@@ -134,19 +128,13 @@
 			<Catalog>Контрагенты</Catalog>
 			<Catalog>Организации</Catalog>
 			<Catalog>СтатьиДвиженияДенежныхСредств</Catalog>
-			<Document>ПлатежноеПоручение</Document>
-			<Document>ПлатежныйОрдерПоступлениеДенежныхСредств</Document>
-			<Document>ПлатежныйОрдерСписаниеДенежныхСредств</Document>
 			<Document>ПоступлениеНаРасчетныйСчет</Document>
 			<Document>СписаниеСРасчетногоСчета</Document>
-			<DocumentJournal>Деньги</DocumentJournal>
 			<Enum>СМП_РезультатыОбменаСБанком</Enum>
 			<Enum>СМП_ПоддерживаемыеИнтеграцииСБанками</Enum>
 			<Enum>ВедениеВзаиморасчетовПоДоговорам</Enum>
 			<Enum>ВидыОперацийПоступлениеДенежныхСредств</Enum>
 			<Enum>ВидыОперацийСписаниеДенежныхСредств</Enum>
-			<Enum>СтавкиНДС</Enum>
-			<DataProcessor>КлиентБанк</DataProcessor>
 			<DataProcessor>СМП_ТранспортHTTP</DataProcessor>
 			<InformationRegister>СМП_ДанныеАутентификации</InformationRegister>
 			<InformationRegister>СМП_НомерПоследнейТранзакции</InformationRegister>
