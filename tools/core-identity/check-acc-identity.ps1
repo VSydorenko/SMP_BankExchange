@@ -2,8 +2,9 @@
 <#
 Ідентичність спільного ядра пари редакцій: SMB (джерело) і ACC (копія). Саме порівняння робить незмінений
 check-core-identity.ps1; тут — дійсний перелік (core.txt мінус явно відкладене) і правила, що не дають перевірці мовчки
-нічого не перевірити. Той самий порядок стереже копії тестів читання (acc-tests.txt, дерева tests/src), правила (1),
-(2), (6), (7), і перелік «не копіюється» (acc-tests-skip.txt: `<Вид>.<Ім'я> | причина`), правило (8).
+нічого не перевірити. Той самий порядок стереже копії тестів читання (дерева tests/src), правила (1), (2), (6), (7):
+acc-tests.txt називає об'єкти `<Вид>.<Ім'я>`, а їхні файли (uuid кореня й bytes кожного) перелічуються в дереві SMB.
+acc-tests-skip.txt (`<Вид>.<Ім'я> | причина`) називає решту об'єктів SMB, правила (8)–(12).
 
 Рядок відкладеного (-Pending): `<дослівний рядок переліку> | <назва блоку>: <причина>`; порожні рядки й рядки з #
 пропускаються.
@@ -16,17 +17,22 @@ check-core-identity.ps1; тут — дійсний перелік (core.txt мі
   (5) відкладений рядок без причини з назвою блоку;
   (6) дійсного об'єкта немає в ChildObjects файлу Configuration.xml копії;
   (7) перевірок виконано нуль або не стільки, скільки рядків переліку мінус рядків відкладеного;
-  (8) кореневого об'єкта тестового розширення SMB немає ні в переліку копій, ні в переліку «не копіюється» з причиною.
+  (8) кореневого об'єкта тестового розширення SMB немає ні в переліку копій, ні в переліку «не копіюється» з причиною;
+  (9) переліки називають об'єкт, якого в тестовому розширенні SMB немає;
+  (10) об'єкт названо в переліках більше одного разу;
+  (11) у копії є зайвий файл скопійованого об'єкта;
+  (12) об'єкт із «не копіюється» лежить у дереві копії (крім причини з «своя:»).
 (3)–(5) — вада самого переліку відкладеного: поки вона є, решта правил не перевіряється.
 
 Запуск: pwsh -NoProfile -File check-acc-identity.ps1 [-Target <cfe/src ACC>] [-Pending <файл>] [-TestsTarget <tests/src ACC>]
-        [-TestsSkip <файл>]
+        [-TestsList <файл>] [-TestsSkip <файл>]
 Код виходу: 0 — зелене; 1 — червоне; 2 — помилка виклику чи збій самої перевірки.
 #>
 param(
     [string]$Target = (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/cfe/src'),
     [string]$Pending = (Join-Path $PSScriptRoot 'acc-pending.txt'),
     [string]$TestsTarget = (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/tests/src'),
+    [string]$TestsList = (Join-Path $PSScriptRoot 'acc-tests.txt'),
     [string]$TestsSkip = (Join-Path $PSScriptRoot 'acc-tests-skip.txt')
 )
 
@@ -43,7 +49,7 @@ function Read-Lines([string]$Path) {
         ForEach-Object Trim | Where-Object { $_ -and -not $_.StartsWith('#') }
 }
 
-# `<Вид>.<Ім'я>` об'єкта за шляхом із переліку та всіх об'єктів складу з Configuration.xml дерева.
+# `<Вид>.<Ім'я>` об'єкта за рядком переліку перевірок та всіх об'єктів складу з Configuration.xml дерева.
 function Get-ObjectName([string]$Line) {
     $folder, $name, $null = ($Line -split '\s+')[1] -split '/'
     "$($folder -creplace 's$').$($name -creplace '\.xml$')"
@@ -54,10 +60,19 @@ function Get-Registered([string]$Root) {
     @($configuration.MetaDataObject.Configuration.ChildObjects.ChildNodes | ForEach-Object { "$($_.LocalName).$($_.InnerText)" })
 }
 
-# Одна пара дерев з її переліком. $PendingList '' — відкладеного немає.
-function Test-Pair([string]$List, [string]$PendingList, [string]$Source, [string]$Copy) {
-    $all = @(Read-Lines $List)
-    $deferred = @(if ($PendingList) { Read-Lines $PendingList })
+# Шлях об'єкта без «.xml»: тека виду — його ім'я з «s» (для видів тестового розширення так і є).
+function Get-ObjectPath([string]$Object) { $kind, $name = $Object -split '\.', 2; "${kind}s/$name" }
+function Get-ObjectFiles([string]$Root, [string]$Object) {
+    $path = Get-ObjectPath $Object
+    "$path.xml"
+    if (Test-Path -LiteralPath (Join-Path $Root $path)) {
+        Get-ChildItem -LiteralPath (Join-Path $Root $path) -Recurse -File |
+            ForEach-Object { [System.IO.Path]::GetRelativePath($Root, $_.FullName).Replace('\', '/') }
+    }
+}
+
+# Одна пара дерев з її переліком перевірок.
+function Test-Pair([string[]]$all, [string[]]$deferred, [string]$Source, [string]$Copy) {
     $origin = (Resolve-Path -LiteralPath $Source).ProviderPath
     $root = (Resolve-Path -LiteralPath $Copy).ProviderPath
 
@@ -108,21 +123,46 @@ function Test-Pair([string]$List, [string]$PendingList, [string]$Source, [string
     Write-Output "перевірок: $checked; відкладено рядків: $($deferred.Count); об'єктів звірено зі складом: $($objects.Count)"
 }
 
-Test-Pair (Join-Path $PSScriptRoot 'core.txt') $Pending (Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/cfe/src') $Target
+$core = @(Read-Lines (Join-Path $PSScriptRoot 'core.txt'))
+Test-Pair $core @(Read-Lines $Pending) (Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/cfe/src') $Target
 
-$testsList = Join-Path $PSScriptRoot 'acc-tests.txt'
-$testsSource = Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/tests/src'
-Test-Pair $testsList '' $testsSource $TestsTarget
-
-# (8) Кожен об'єкт тестового розширення SMB або копіюється, або названий із причиною; новий об'єкт не лишиться осторонь.
-$covered = @(Read-Lines $testsList | ForEach-Object { Get-ObjectName $_ }) +
-    @(Read-Lines $TestsSkip | Where-Object { $_ -cmatch '\|\s*\S' } | ForEach-Object { ($_ -split '\|')[0].Trim() })
-$all = @(Get-Registered $testsSource)
-if (-not $all) { Write-Red '(8) у складі тестового розширення SMB немає жодного об''єкта' }
-foreach ($object in $all) {
-    if ($covered -cnotcontains $object) { Write-Red "(8) об'єкта SMB немає ні серед копій тестів, ні в «не копіюється» з причиною: $object" }
+$source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/tests/src')).ProviderPath
+$copy = (Resolve-Path -LiteralPath $TestsTarget).ProviderPath
+$objects = @(Get-Registered $source)
+$copied = @(Read-Lines $TestsList)
+$skipped = @(Read-Lines $TestsSkip | Where-Object { $_ -cmatch '\|\s*\S' } | ForEach-Object {
+    $name, $reason = $_ -split '\|', 2 | ForEach-Object Trim
+    [pscustomobject]@{ Name = $name; Own = $reason.StartsWith('своя:') }
+})
+$named = @($copied) + @($skipped.Name)
+if (-not $objects) { Write-Red '(8) у складі тестового розширення SMB немає жодного об''єкта' }
+foreach ($object in $objects) {
+    $times = @($named -ceq $object).Count
+    if ($times -eq 0) { Write-Red "(8) об'єкта SMB немає ні серед копій тестів, ні в «не копіюється» з причиною: $object" }
+    if ($times -gt 1) { Write-Red "(10) об'єкт названо в переліках $times рази: $object" }
 }
-Write-Output "об'єктів тестового розширення SMB: $($all.Count)"
+foreach ($object in @($named | Sort-Object -Unique -CaseSensitive)) {
+    if ($objects -cnotcontains $object) { Write-Red "(9) об'єкта немає в тестовому розширенні SMB: $object" }
+}
+$checks = @()
+foreach ($object in $copied | Where-Object { $objects -ccontains $_ }) {
+    $files = @(Get-ObjectFiles $source $object)
+    $checks += "uuid $($files[0])"
+    $checks += $files | ForEach-Object { "bytes $_" }
+    foreach ($file in Get-ObjectFiles $copy $object) {
+        if ($files -cnotcontains $file -and (Test-Path -LiteralPath (Join-Path $copy $file))) { Write-Red "(11) зайвий файл у копії: $file" }
+    }
+}
+Test-Pair $checks @() $source $copy
+$registered = Get-Registered $copy
+foreach ($object in $skipped | Where-Object { -not $_.Own -and $copied -cnotcontains $_.Name }) {
+    $path = Get-ObjectPath $object.Name
+    if ($registered -ccontains $object.Name -or (Test-Path -LiteralPath (Join-Path $copy "$path.xml")) -or
+        (Test-Path -LiteralPath (Join-Path $copy $path))) {
+        Write-Red "(12) об'єкт із «не копіюється» лежить у дереві копії: $($object.Name)"
+    }
+}
+Write-Output "об'єктів тестового розширення SMB: $($objects.Count); скопійовано: $($copied.Count)"
 
 Write-Output "порушень: $script:violations"
 exit ($script:violations ? 1 : 0)

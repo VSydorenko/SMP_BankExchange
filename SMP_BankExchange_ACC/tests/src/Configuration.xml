@@ -84,8 +84,6 @@
 			<DataProcessor>СМП_ТестКоннекторРазмерСтраницыПриват</DataProcessor>
 			<DataProcessor>СМП_ТестКоннекторРазмерСтраницыФОП</DataProcessor>
 			<DataProcessor>СМП_ТестТранспортВоспроизведение</DataProcessor>
-			<DataProcessor>СМП_ТестЧитатель</DataProcessor>
-			<DataProcessor>СМП_ТестЧитательБезОписания</DataProcessor>
 			<DataProcessor>СМП_ТестыМакеты</DataProcessor>
 		</ChildObjects>
 	</Configuration>
