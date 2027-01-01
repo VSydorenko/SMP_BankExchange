@@ -158,6 +158,9 @@ operation=syntax, mode=designer-modules, extension=SMP_BankExchange_SMB, server+
   прибрано, регламентні завдання вимкнено. Нову базу починати з неї: свіже вивантаження з сервера потребує всієї підготовки з журналу.
 - **Кожен запуск клієнта — з `/AllowExecuteScheduledJobs -Off`.** У файловій базі регламентні завдання виконує клієнтський
   сеанс, зокрема прогін тестів. Вендор може сам увімкнути своє завдання при старті, тому ключ потрібен і після вимкнення завдань.
+- **«Пользователь ИБ не идентифицирован» — перевір оболонку, а не користувача.** Git Bash перетворює аргумент, що починається з `/`,
+  на шлях, і `1cv8` дістає зламаний рядок запуску; ключ `-Off` тоді теж не діє. `1cv8` і раннер
+  запускати лише з PowerShell (`v8storagekit:1c-unica`, `references/infobases.md`).
 - **Прогін.** `push` Уніки з `sourceSet`, потім із теки `SMP_BankExchange_ACC`:
   `v8-runner --config v8project.yaml --json-message test --no-push --raw-key "/AllowExecuteScheduledJobs -Off" yaxunit module <Модуль>`.
 - **Безпечний режим** з розширення знімає раннер: `v8-runner extensions --installed-name <ім'я розширення>`. Без цього YAXUNIT
