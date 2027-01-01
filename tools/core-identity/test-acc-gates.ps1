@@ -94,8 +94,8 @@ $roleRows = @(
 # Red - фрагмент кожного червоного рядка після зміни.
 $cases = @(
     foreach ($row in $identityRows) { @{ Name = $row[0]; Red = $row[1]; Mutate = $row[2] } }
-    @{ Name = '(5) відкладене без причини'; Red = "(5) відкладене без причини: $line"
-        Setup = { param($d) Set-Deferred $d }; Mutate = { param($d) Edit-Text "$d/pending.txt" $deferred $line } }
+    @{ Name = '(5) відкладене ядро без блоку в причині'; Red = "(5) відкладене без причини: $line"
+        Setup = { param($d) Set-Deferred $d }; Mutate = { param($d) Edit-Text "$d/pending.txt" $deferred "$line | потім: колись" } }
     # Той самий рядок двічі: фільтр прибирає одну перевірку, а відкладених на два більше.
     @{ Name = '(7) перевірок не стільки'; Red = '(7) виконано перевірок'
         Setup = { param($d) Set-Deferred $d }; Mutate = { param($d) Add-Text "$d/pending.txt" "`n$deferred`n" } }
@@ -105,6 +105,9 @@ $cases = @(
         Mutate = { param($d)
             Add-Text "$d/smb-tests/CommonModules/СМП_Новий.xml" "<MetaDataObject><CommonModule uuid=`"00000000-0000-0000-0000-000000000001`"/></MetaDataObject>"
             Edit-Text "$d/smb-tests/Configuration.xml" '<Language>' '<CommonModule>СМП_Новий</CommonModule><Language>' } }
+    @{ Name = "тести: об'єкта в SMB вже немає, а в копії є"; Red = "(11) зайвий об'єкт у копії тестів: CommonModule.СМП_ТестыВызовПродукта"
+        Setup = { param($d) Copy-Item -LiteralPath "$repo/SMP_BankExchange_SMB/tests/src" -Destination "$d/smb-tests" -Recurse }
+        Mutate = { param($d) Edit-Text "$d/smb-tests/Configuration.xml" '<CommonModule>СМП_ТестыВызовПродукта</CommonModule>' '' } }
     foreach ($row in $attributeRows) {
         $name, $what, $change = $row
         @{ Gate = 'data'; Name = "склад: $name, $what"; Red = "$catalog.${name}: $what"

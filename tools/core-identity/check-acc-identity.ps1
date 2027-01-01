@@ -2,10 +2,12 @@
 <#
 Ідентичність пари редакцій SMB (джерело) і ACC (копія): дійсний перелік = повний мінус явно відкладене, порівнює
 незмінений check-core-identity.ps1. Пари: ядро (core.txt, відкладене acc-pending.txt) і тести (усі файли всіх об'єктів
-складу tests/src SMB, відкладені об'єкти acc-tests-skip.txt). Відкладене: `<що> | <блок або підстава>: <пояснення>`.
+складу tests/src SMB, відкладені об'єкти acc-tests-skip.txt). Відкладене: `<що> | <блок>: <пояснення>`; для тестів замість
+блоку - і підстава.
 Червоне: (1) файлу чи елемента копії немає; (2) байт чи UUID інший; (3) відкладеного немає в повному переліку;
-(4) відкладений файл уже є в копії; (5) відкладене без причини; (6) об'єкта немає в Configuration.xml копії;
-(7) перевірок нуль або не «перелік мінус відкладені»; (11) у копії зайвий файл об'єкта, чий XML звіряється.
+(4) відкладений файл уже є в копії; (5) відкладене без причини (ядро - без блоку E-…); (6) об'єкта немає в Configuration.xml копії;
+(7) перевірок нуль або не «перелік мінус відкладені»; (11) у копії зайвий файл об'єкта, чий XML звіряється, або
+зайвий об'єкт тестів.
 (3)-(5) - вада самого відкладеного: поки вона є, решта правил пари не перевіряється.
 Код виходу: 0 - зелене; 1 - червоне; 2 - помилка виклику чи збій самої перевірки.
 #>
@@ -22,9 +24,8 @@ $ErrorActionPreference = 'Stop'
 $Utf8 = [System.Text.UTF8Encoding]::new($false, $true)
 trap { [Console]::Error.WriteLine("check-acc-identity: ERROR $($_.Exception.Message)"); exit 2 }
 
-# Власні об'єкти тестів бухгалтерії з тими самими іменами, але іншим вмістом (мова й роль під свою конфігурацію, свій
-# контроль харнеса), - поза порівнянням.
-$own = 'Language.Русский', 'Role.СМП_ОсновнаяРоль', 'CommonModule.СМП_ТестыКонтрольХарнеса'
+# Власні об'єкти тестів бухгалтерії (мова й ролі під свою конфігурацію, свій контроль харнеса) - поза порівнянням.
+$own = 'Language.Русский', 'Role.СМП_ОсновнаяРоль', 'Role.ПолныеПрава', 'CommonModule.СМП_ТестыКонтрольХарнеса'
 
 $script:violations = 0
 function Write-Red([string]$Text) { $script:violations++; Write-Output "ЧЕРВОНЕ $Text" }
@@ -48,8 +49,8 @@ function Get-Files([string]$Root, [string]$Folder) {
     }
 }
 
-# Одна пара дерев: повний перелік перевірок і відкладене (`<рядок переліку> | <причина>`).
-function Test-Pair([string[]]$All, [string[]]$Deferred, [string]$Source, [string]$Copy) {
+# Одна пара дерев: повний перелік перевірок і відкладене (`<рядок переліку> | <причина>`; $Ground - чим причина починається).
+function Test-Pair([string[]]$All, [string[]]$Deferred, [string]$Ground, [string]$Source, [string]$Copy) {
     $origin = (Resolve-Path -LiteralPath $Source).ProviderPath
     $root = (Resolve-Path -LiteralPath $Copy).ProviderPath
 
@@ -59,7 +60,7 @@ function Test-Pair([string[]]$All, [string[]]$Deferred, [string]$Source, [string
         $line, $reason = $entry -split '\|', 2 | ForEach-Object Trim
         if (@($All -ceq $line).Count -ne 1) { Write-Red "(3) відкладеного в переліку немає (або він там не один): $line"; continue }
         [void]$skip.Add($line)
-        if ($reason -cnotmatch '^[^:]+:\s*\S') { Write-Red "(5) відкладене без причини: $line" }
+        if ($reason -cnotmatch "^${Ground}:\s*\S") { Write-Red "(5) відкладене без причини: $line" }
         if (Test-Path -LiteralPath (Join-Path $root ($line -split '\s+')[1])) { Write-Red "(4) відкладений файл уже є в копії: $line" }
     }
     if ($script:violations -gt $before) { return }
@@ -107,7 +108,7 @@ function Test-Pair([string[]]$All, [string[]]$Deferred, [string]$Source, [string
     Write-Output "перевірок: $checked; відкладено: $($Deferred.Count); об'єктів звірено зі складом: $($objects.Count)"
 }
 
-Test-Pair @(Read-Lines (Join-Path $PSScriptRoot 'core.txt')) @(Read-Lines $Pending) `
+Test-Pair @(Read-Lines (Join-Path $PSScriptRoot 'core.txt')) @(Read-Lines $Pending) 'E-\d\S*' `
     (Join-Path $PSScriptRoot '../../SMP_BankExchange_SMB/cfe/src') $Target
 
 # Повний перелік тестів - з дерева SMB; відкладений об'єкт розгортається в його рядки (невідомий лишається собою: (3)).
@@ -121,7 +122,10 @@ $deferred = foreach ($entry in Read-Lines $TestsSkip) {
     $object, $reason = $entry -split '\|', 2 | ForEach-Object Trim
     foreach ($line in $(if ($checks.Contains($object)) { $checks[$object] } else { $object })) { "$line | $reason" }
 }
-Test-Pair @($checks.Values | ForEach-Object { $_ }) @($deferred) $TestsSource $TestsTarget
+Test-Pair @($checks.Values | ForEach-Object { $_ }) @($deferred) '[^:]+' $TestsSource $TestsTarget
+foreach ($object in Get-Registered $TestsTarget) {
+    if (@($own) + @($checks.Keys) -cnotcontains $object) { Write-Red "(11) зайвий об'єкт у копії тестів: $object" }
+}
 
 Write-Output "порушень: $script:violations"
 exit ($script:violations ? 1 : 0)
