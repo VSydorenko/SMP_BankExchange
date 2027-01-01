@@ -27,6 +27,22 @@
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.СМП_НомерПоследнейТранзакции</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.СМП_СоответствияНазначенийИРеквизитовПлатежа</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.СМП_BankExchange</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_Банки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_ВыпискаБанка</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_ЧитателиВыписок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_ЧтениеВыписокОбщее</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_ФорматыФайлов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_КоннекторыБанковОбщее</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_КоннекторБанкаМонобанк</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_КоннекторБанкаМонобанкЮр</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_КоннекторБанкаПриватБанк</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_КоннекторБанкаПУМБ</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.СМП_ТранспортHTTPСервер</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.СМП_ТранспортHTTP</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">XDTOPackage.NovaPay</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.СМП_РезультатыОбменаСБанком</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.СМП_ДанныеАутентификации</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.СМП_СостояниеОбменаСБанком</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
