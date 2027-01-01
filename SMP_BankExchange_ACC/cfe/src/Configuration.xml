@@ -125,6 +125,7 @@
 			<CommonModule>СМП_ЧтениеВыписокОбщее</CommonModule>
 			<XDTOPackage>NovaPay</XDTOPackage>
 			<ScheduledJob>СМП_ОбменСБанкамиAPI</ScheduledJob>
+			<Catalog>Пользователи</Catalog>
 			<Catalog>СМП_СоответствияНазначенийИРеквизитовПлатежа</Catalog>
 			<Catalog>СМП_УчетныеЗаписиБанков</Catalog>
 			<Catalog>БанковскиеСчета</Catalog>
