@@ -18,6 +18,7 @@ $pendingList = Join-Path $PSScriptRoot 'acc-pending.txt'
 $origin = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/cfe/src')).ProviderPath
 $module = 'CommonModules/СМП_Банки/Ext/Module.bsl'
 $line = "bytes $module"
+$deferred = "$line | E-0: контроль"
 $catalog = 'Catalog.СМП_УчетныеЗаписиБанков'
 $work = Join-Path ([System.IO.Path]::GetTempPath()) "acc-gates-$PID-$([System.Guid]::NewGuid().ToString('N'))"
 
@@ -36,6 +37,9 @@ function Add-Pending([string]$Dir, [string[]]$Lines) {
     $path = "$Dir/pending.txt"
     [System.IO.File]::WriteAllLines($path, [string[]](@([System.IO.File]::ReadAllLines($path, $Utf8)) + $Lines), $Utf8)
 }
+
+# Законно відкладений рядок: файлу в копії немає, причина є. Свій, бо перелік відкладеного з часом спорожніє.
+function Set-Deferred([string]$Dir) { Remove-CoreModule $Dir; Add-Pending $Dir $deferred }
 
 function Edit-Attribute([string]$Dir, [string]$Name, [scriptblock]$Change) {
     $path = "$Dir/src/Catalogs/СМП_УчетныеЗаписиБанков.xml"
@@ -58,7 +62,10 @@ $cases = @(
     @{ Name = '(4) відкладений файл уже є'; Red = "(4) відкладений файл уже є в копії: $line"
         Mutate = { param($d) Add-Pending $d "$line | E-0: контроль" } }
     @{ Name = '(5) відкладений рядок без причини'; Red = "(5) відкладений рядок без причини з назвою блоку: $line"
-        Mutate = { param($d) Remove-CoreModule $d; Add-Pending $d $line } }
+        Setup = { param($d) Set-Deferred $d }
+        Mutate = { param($d)
+            $path = "$d/pending.txt"
+            [System.IO.File]::WriteAllText($path, [System.IO.File]::ReadAllText($path, $Utf8).Replace($deferred, $line), $Utf8) } }
     @{ Name = '(6) об''єкта немає в ChildObjects'; Red = "(6) об'єкта немає в ChildObjects файлу Configuration.xml: CommonModule.СМП_Банки"
         Mutate = { param($d)
             $path = "$d/src/Configuration.xml"
@@ -66,7 +73,8 @@ $cases = @(
             [System.IO.File]::WriteAllText($path, $text, $Utf8) } }
     # Той самий рядок двічі: фільтр прибирає одну перевірку, а відкладених рядків на два більше.
     @{ Name = '(7) перевірок не стільки'; Red = '(7) виконано перевірок'
-        Mutate = { param($d) Remove-CoreModule $d; Add-Pending $d "$line | E-0: контроль", "$line | E-0: контроль" } }
+        Setup = { param($d) Set-Deferred $d }
+        Mutate = { param($d) Add-Pending $d $deferred } }
 
     @{ Gate = 'data'; Name = 'склад: інший UUID'; Red = "$catalog.Логин: інший UUID"
         Mutate = { param($d) Edit-Attribute $d 'Логин' { param($a) $a.uuid = '00000000-0000-0000-0000-000000000000' } } }
@@ -93,6 +101,7 @@ try {
         [void][System.IO.Directory]::CreateDirectory("$dir/src")
         Copy-Item -Path (Join-Path $origin '*') -Destination "$dir/src" -Recurse
         Copy-Item -LiteralPath $pendingList -Destination "$dir/pending.txt"
+        if ($case.Setup) { & $case.Setup $dir }
         $before = Invoke-Gate $case.Gate $dir
         & $case.Mutate $dir
         $after = Invoke-Gate $case.Gate $dir
