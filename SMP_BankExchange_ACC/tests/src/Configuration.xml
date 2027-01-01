@@ -63,9 +63,29 @@
 			<Language>Русский</Language>
 			<Role>ПолныеПрава</Role>
 			<Role>СМП_ОсновнаяРоль</Role>
+			<CommonModule>СМП_ТестЗаписиAPI</CommonModule>
 			<CommonModule>СМП_ТестыВызовПродукта</CommonModule>
+			<CommonModule>СМП_ТестыКоннектораМонобанк</CommonModule>
+			<CommonModule>СМП_ТестыКоннектораМонобанкЮр</CommonModule>
+			<CommonModule>СМП_ТестыКоннектораПриватБанк</CommonModule>
+			<CommonModule>СМП_ТестыКоннектораПУМБ</CommonModule>
+			<CommonModule>СМП_ТестыКонтрактаВыписки</CommonModule>
 			<CommonModule>СМП_ТестыКонтрольХарнеса</CommonModule>
+			<CommonModule>СМП_ТестыМатрицыРаспознавания</CommonModule>
+			<CommonModule>СМП_ТестыПозднееСвязывание</CommonModule>
+			<CommonModule>СМП_ТестыФорматаiFOBS_CSV</CommonModule>
+			<CommonModule>СМП_ТестыФорматаiFOBS_XML</CommonModule>
+			<CommonModule>СМП_ТестыФорматаОТП_DAT</CommonModule>
+			<CommonModule>СМП_ТестыФорматаОщадБанк_DBF</CommonModule>
+			<CommonModule>СМП_ТестыФорматаСенсБанк_CSV</CommonModule>
 			<CommonModule>СМП_ТестыФорматаУкрГазБанк_CSV</CommonModule>
+			<CommonModule>СМП_ТестыЧитателейВыписок</CommonModule>
+			<DataProcessor>СМП_ТестКоннекторРазмерСтраницы</DataProcessor>
+			<DataProcessor>СМП_ТестКоннекторРазмерСтраницыПриват</DataProcessor>
+			<DataProcessor>СМП_ТестКоннекторРазмерСтраницыФОП</DataProcessor>
+			<DataProcessor>СМП_ТестТранспортВоспроизведение</DataProcessor>
+			<DataProcessor>СМП_ТестЧитатель</DataProcessor>
+			<DataProcessor>СМП_ТестЧитательБезОписания</DataProcessor>
 			<DataProcessor>СМП_ТестыМакеты</DataProcessor>
 		</ChildObjects>
 	</Configuration>
