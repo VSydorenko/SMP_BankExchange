@@ -5,6 +5,7 @@
 Зелене: UUID і тип ті самі; нове ім'я й довший рядок дозволено, їх надруковано.
 Червоне: зник, інший UUID, інший тип, коротший рядок. Перехід між обмеженим і необмеженим (0) рядком — інший тип.
 Реквізити облікового запису Токен і Пароль ще мусять мати режим пароля й не входити в повнотекстовий пошук.
+Рядова роль має на довідник облікових записів рівно Read, а на регістр токенів — нічого, і не дає прав на нові об'єкти.
 Код виходу: 0 — зелене, 1 — червоне.
 baseline.json — склад, який стоїть у клієнтів. З дерева його не перегенеровувати: перевірка втратить зміст.
 #>
@@ -128,6 +129,22 @@ foreach ($o in $base.objects) {
         if ($verdict.StartsWith('longer: ')) { $notes.Add("${path}: довший рядок $($verdict.Substring(8))") }
         elseif ($verdict) { $red.Add("${path}: $verdict") }
     }
+}
+
+# Права вкладених елементів (реквізит, ресурс) теж рахуються: вони дали б перегляд окремого поля.
+$role = 'ДобавлениеИзменениеДанныхБухгалтерии'
+$rights = (Read-Xml ([IO.Path]::Combine($root, 'Roles', $role, 'Ext', 'Rights.xml'))).DocumentElement
+if ((Get-Text $rights 'setForNewObjects') -cne 'false') { $red.Add("роль ${role}: дає права на нові об'єкти") }
+$allowed = [ordered]@{ 'Catalog.СМП_УчетныеЗаписиБанков' = 'Read'; 'InformationRegister.СМП_ДанныеАутентификации' = '' }
+foreach ($name in $allowed.Keys) {
+    if (-not $byName.ContainsKey($name)) { $red.Add("${name}: об'єкта немає в складі, права ролі $role не перевірено"); continue }
+    $granted = foreach ($o in $rights.ChildNodes) {
+        if ($o.LocalName -cne 'object' -or -not "$(Get-Text $o 'name').".StartsWith("$name.")) { continue }
+        $nested = (Get-Text $o 'name').Substring($name.Length)
+        foreach ($r in $o.ChildNodes) { if ($r.LocalName -ceq 'right' -and (Get-Text $r 'value') -cne 'false') { (Get-Text $r 'name') + $nested } }
+    }
+    $granted = @($granted | Sort-Object) -join ', '
+    if ($granted -cne $allowed[$name]) { $red.Add("${name}: права ролі $role [$granted] замість [$($allowed[$name])]") }
 }
 
 if ($checked -eq 0) { $red.Add('базовий перелік порожній') }
