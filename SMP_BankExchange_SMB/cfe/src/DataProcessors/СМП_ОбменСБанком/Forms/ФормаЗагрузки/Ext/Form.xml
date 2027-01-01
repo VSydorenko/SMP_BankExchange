@@ -285,6 +285,11 @@
 										<CommandName>Form.Command.ЗаполнитьТиповыеПравила</CommandName>
 										<ExtendedTooltip name="ПланПроекцияЗаполнитьТиповыеПравилаРасширеннаяПодсказка" id="472"/>
 									</Button>
+									<Button name="ПланПроекцияСчетИФормат" id="481">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СчетИФормат</CommandName>
+										<ExtendedTooltip name="ПланПроекцияСчетИФорматРасширеннаяПодсказка" id="482"/>
+									</Button>
 								</ChildItems>
 							</Popup>
 						</ChildItems>
@@ -1282,6 +1287,11 @@
 				</dcsset:appearance>
 			</dcsset:item>
 		</ConditionalAppearance>
+		<Attribute name="ПоляИсточникаПоказаны" id="37">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПрочитатьВыписку" id="1">
@@ -1547,6 +1557,29 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ПрочитатьОстаток</Action>
+		</Command>
+		<Command name="СчетИФормат" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Счет и формат выписки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Рахунок і формат виписки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать или скрыть поля банковского счета и формата файла.</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Показати або приховати поля банківського рахунку та формату файлу.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СчетИФормат</Action>
 		</Command>
 	</Commands>
 	<Parameters>
