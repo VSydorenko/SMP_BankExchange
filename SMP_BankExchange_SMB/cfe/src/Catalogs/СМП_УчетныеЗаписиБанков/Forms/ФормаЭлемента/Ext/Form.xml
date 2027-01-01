@@ -118,7 +118,7 @@
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
-							<Representation>GroupBox</Representation>
+							<Representation>StrongSeparation</Representation>
 							<ExtendedTooltip name="ГруппаНастройкиЗагрузкиСчетаРасширеннаяПодсказка" id="193"/>
 							<ChildItems>
 								<UsualGroup name="ГруппаСозданиеНовыхКонтрагентов" id="63">
@@ -230,7 +230,7 @@
 								</v8:item>
 							</Title>
 							<Group>Vertical</Group>
-							<Representation>GroupBox</Representation>
+							<Representation>StrongSeparation</Representation>
 							<ExtendedTooltip name="ГруппаПодключениеAPIРасширеннаяПодсказка" id="195"/>
 							<ChildItems>
 								<InputField name="Банк" id="13">
@@ -297,7 +297,6 @@
 									<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="116"/>
 								</InputField>
 								<LabelDecoration name="ДекорацияПодсказкаУчетныхДанных" id="196">
-									<Hyperlink>true</Hyperlink>
 									<Title formatted="false">
 										<v8:item>
 											<v8:lang>ru</v8:lang>
@@ -308,6 +307,7 @@
 											<v8:content>Де взяти облікові дані</v8:content>
 										</v8:item>
 									</Title>
+									<Hyperlink>true</Hyperlink>
 									<ContextMenu name="ДекорацияПодсказкаУчетныхДанныхКонтекстноеМеню" id="197"/>
 									<ExtendedTooltip name="ДекорацияПодсказкаУчетныхДанныхРасширеннаяПодсказка" id="198"/>
 									<Events>
@@ -326,27 +326,27 @@
 										</v8:item>
 									</Title>
 									<Group>Vertical</Group>
-									<Representation>WeakSeparation</Representation>
 									<ExtendedTooltip name="ГруппаОбменНовойПлатформойРасширеннаяПодсказка" id="165"/>
 									<ChildItems>
 										<InputField name="СостояниеОбмена" id="166">
 											<DataPath>СостояниеОбмена</DataPath>
 											<ReadOnly>true</ReadOnly>
 											<TitleLocation>None</TitleLocation>
-											<MultiLine>true</MultiLine>
 											<Height>3</Height>
+											<MultiLine>true</MultiLine>
 											<ContextMenu name="СостояниеОбменаКонтекстноеМеню" id="167"/>
 											<ExtendedTooltip name="СостояниеОбменаРасширеннаяПодсказка" id="168"/>
 										</InputField>
 										<Button name="ОбменНовойПлатформойСейчас" id="169">
+											<Type>UsualButton</Type>
 											<CommandName>Form.Command.ОбменНовойПлатформойСейчас</CommandName>
 											<ExtendedTooltip name="ОбменНовойПлатформойСейчасРасширеннаяПодсказка" id="170"/>
 										</Button>
 										<Table name="НедочитанныеДни" id="171">
 											<Representation>List</Representation>
-											<DataPath>НедочитанныеДни</DataPath>
-											<ReadOnly>true</ReadOnly>
 											<CommandBarLocation>None</CommandBarLocation>
+											<ReadOnly>true</ReadOnly>
+											<DataPath>НедочитанныеДни</DataPath>
 											<RowFilter xsi:nil="true"/>
 											<ContextMenu name="НедочитанныеДниКонтекстноеМеню" id="172"/>
 											<AutoCommandBar name="НедочитанныеДниКоманднаяПанель" id="173"/>
@@ -389,6 +389,7 @@
 											</ChildItems>
 										</Table>
 										<Button name="ДобаДовантажена" id="184">
+											<Type>UsualButton</Type>
 											<CommandName>Form.Command.ДобаДовантажена</CommandName>
 											<ExtendedTooltip name="ДобаДовантаженаРасширеннаяПодсказка" id="185"/>
 										</Button>

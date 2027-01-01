@@ -37,10 +37,10 @@
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
-		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -528,7 +528,6 @@
 									<v8:content>Контрагента, рахунок і договір - усім рядкам з тим самим кодом</v8:content>
 								</v8:item>
 							</Title>
-							<TitleLocation>Auto</TitleLocation>
 							<CheckBoxType>Auto</CheckBoxType>
 							<ContextMenu name="ДляВсехКонтекстноеМеню" id="1062"/>
 							<ExtendedTooltip name="ДляВсехРасширеннаяПодсказка" id="1063"/>
