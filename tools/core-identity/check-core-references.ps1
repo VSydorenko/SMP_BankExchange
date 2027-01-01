@@ -9,19 +9,27 @@
              «адаптація», «E-5» чи «ділить задача N»;
   правило1 — об'єкт метаданих поза власними й дозволеними (`Справочники.Х`, `Метаданные.Документы.Х`);
   правило2 — рядковий літерал з `<вид>[Ссылка|Объект|Менеджер|…].<Ім'я>` поза власними й дозволеними, зокрема Тип("…"),
-             текст запиту й рядки-продовження; літерал, що обривається на `<вид>.`. Дозволений тип — лише з `Ссылка`:
-             таблиця бази в тексті запиту червона, навіть коли ім'я дозволене як тип;
+             текст запиту й рядки-продовження; `<вид>.` без імені після крапки (`Документ.%1`, обрив рядка). Пробіли
+             навколо крапки не ховають імені. Дозволений тип — лише з `Ссылка`: таблиця бази в тексті запиту червона,
+             навіть коли ім'я дозволене як тип;
   правило3 — невідоме ім'я перед крапкою: не змінна, не власний загальний модуль, не платформне ім'я (-Platform) і не
              дозволений метод бази;
-  правило4 — звернення за обчисленим іменем: `Документы[…]`, `Вычислить`, `Выполнить` без власника.
+  правило4 — звернення за обчисленим іменем: `Документы[…]`, `Метаданные[…]`, колекція менеджерів без імені об'єкта
+             (`С = Справочники`), `Вычислить`, `Выполнить` без власника.
 
 Дозволені імена (-Allowed), рядок — `<категорія> <ім'я> <причина>`:
   тип   <Вид>.<Ім'я>          — тип посилання в рядку: Тип("СправочникСсылка.Організації");
   член  <Вид>.<Ім'я>.<Член>   — звернення в коді: Справочники.Пользователи.ПустаяСсылка;
   метод <Модуль>.<Метод>      — метод загального модуля бази.
 
-Чого гейт не бачить: реквізитів через крапку й у рядку імен полів, глобальних викликів без префікса, імені, складеного з
-кількох частин, імен у параметрі платформного методу (РольДоступна("…") тощо).
+Чого гейт не бачить:
+  - реквізитів через крапку й у рядку імен полів, глобальних викликів без префікса;
+  - імені, складеного з кількох частин, і виду з крапкою на різних рядках літерала;
+  - імен у параметрі платформного методу: РольДоступна("…"), Метаданные.НайтиПоПолномуИмени("…");
+  - аргументів дозволеного методу бази;
+  - псевдоніма: звернення через змінну, якій присвоєно Метаданные;
+  - обходу колекції метаданих (`Из Метаданные.Документы`) з читанням імен далі;
+  - затінення: ім'я модуля бази, яке в методі є ще й змінною, вважається змінною.
 
 Запуск:
   pwsh -NoProfile -File check-core-references.ps1 [-Root <cfe/src>] [-List …] [-NotCore …] [-Allowed …] [-Platform …]
@@ -125,8 +133,9 @@ foreach ($row in $metadataOnly) {
     foreach ($c in $p[1], $p[2]) { $metaColl[$c] = $p[0] }
     $folderKind[$p[0]] = $p[1]
 }
-# Імена загальних форм і макетів пишуть рядком з видом в однині: ОткрытьФорму("ОбщаяФорма.Х").
-foreach ($row in 'CommonForms|ОбщаяФорма|CommonForm', 'CommonTemplates|ОбщийМакет|CommonTemplate') {
+# Імена загальних форм, макетів і визначуваних типів пишуть рядком з видом в однині: ОткрытьФорму("ОбщаяФорма.Х"),
+# Тип("ОпределяемыйТип.Х").
+foreach ($row in 'CommonForms|ОбщаяФорма|CommonForm', 'CommonTemplates|ОбщийМакет|CommonTemplate', 'DefinedTypes|ОпределяемыйТип|DefinedType') {
     $p = $row.Split('|')
     foreach ($s in $p[1], $p[2]) { $singular[$s] = $p[0]; $canon[$s] = $p[1] }
 }
@@ -134,11 +143,15 @@ $collection['ПараметрыСеанса'] = 'SessionParameters'
 $collection['SessionParameters'] = 'SessionParameters'
 
 $suffix = 'Ссылка|Ref|Объект|Object|МенеджерЗаписи|RecordManager|МенеджерЗначения|ValueManager|Менеджер|Manager|' +
-    'НаборЗаписей|RecordSet|КлючЗаписи|RecordKey|Выборка|Selection|Список|List'
+    'НаборЗаписей|RecordSet|КлючЗаписи|RecordKey|Выборка|Selection|Список|List|' +
+    'ТабличнаяЧастьСтрока|TabularSectionRow|ТабличнаяЧасть|TabularSection'
 $kindAlt = ($singular.Keys | Sort-Object Length -Descending) -join '|'
 $rxOpt = [System.Text.RegularExpressions.RegexOptions]'IgnoreCase, CultureInvariant'
-$rxName = [regex]::new('(?<![\p{L}\p{N}_.])(' + $kindAlt + ')(' + $suffix + ')?\.([\p{L}_][\p{L}\p{N}_]*)', $rxOpt)
-$rxBroken = [regex]::new('(?<![\p{L}\p{N}_.])(' + $kindAlt + ')(' + $suffix + ')?\.\s*$', $rxOpt)
+# Пробіли навколо крапки мова запитів дозволяє. «Без імені» — за крапкою не літера й не «_»: `Документ.%1`,
+# `Документ.#Х#`, кінець рядка літерала.
+$rxHead = '(?<![\p{L}\p{N}_.])(' + $kindAlt + ')(' + $suffix + ')?\s*\.'
+$rxName = [regex]::new($rxHead + '\s*([\p{L}_][\p{L}\p{N}_]*)', $rxOpt)
+$rxBroken = [regex]::new($rxHead + '(?!\s*[\p{L}_])', $rxOpt)
 
 # ---- Власні об'єкти ------------------------------------------------------------------------------------------------
 function Test-Adopted([string]$Xml) {
@@ -332,12 +345,14 @@ function Test-Module([string]$Rel) {
         }
         if ($t.T -ne 'id') { continue }
         $w = $t.V
-        if ($kwNStr.Contains($w) -and (V ($i + 1)) -eq '(') { [void]$skipLiteral.Add($i + 2) }
         if ((V ($i - 1)) -eq '.') { continue }
+        # Не скануються лише літерал, що є першим аргументом глобальної НСтр.
+        if ($kwNStr.Contains($w) -and (V ($i + 1)) -eq '(') { [void]$skipLiteral.Add($i + 2) }
         $where = "${Rel}:$($t.L)$($methodOf[$i])"
         if ($kwEval.Contains($w) -and -not $declName.Contains($i)) { Add-Finding 'правило4' $where "$w без власника"; continue }
 
-        if ($collection.ContainsKey($w) -and (V ($i + 1)) -eq '[') { Add-Finding 'правило4' $where "$w[…]"; continue }
+        if (($collection.ContainsKey($w) -or $kwMeta.Contains($w)) -and (V ($i + 1)) -eq '[') { Add-Finding 'правило4' $where "$w[…]"; continue }
+        if ($collection.ContainsKey($w) -and (V ($i + 1)) -notin '.', '(') { Add-Finding 'правило4' $where "$w без імені об'єкта"; continue }
         if ((V ($i + 1)) -ne '.') { continue }
 
         if ($kwMeta.Contains($w)) {
@@ -347,6 +362,9 @@ function Test-Module([string]$Rel) {
                 elseif ((V ($i + 3)) -eq '.' -and (IsId ($i + 4)) -and -not (Test-Own $metaColl[$coll] (V ($i + 4)))) {
                     Add-Finding 'правило1' $where "$w.$coll.$(V ($i + 4))"
                 }
+            } elseif ((V ($i + 3)) -ne '(') {
+                # Не метод і не відома колекція: властивість конфігурації чи колекція, якої гейт не знає.
+                Add-Finding 'правило1' $where "$w.$coll"
             }
             continue
         }
@@ -368,6 +386,9 @@ function Test-Module([string]$Rel) {
 
 function Test-Literal($Token, [string]$Rel, [string]$Method) {
     foreach ($part in $Token.Parts) {
+        foreach ($m in $rxBroken.Matches($part.V)) {
+            Add-Finding 'правило2' "${Rel}:$($part.L)$Method" "літерал без імені після $($m.Value.Trim())"
+        }
         foreach ($m in $rxName.Matches($part.V)) {
             $kind = $m.Groups[1].Value
             $name = $m.Groups[3].Value
@@ -375,11 +396,6 @@ function Test-Literal($Token, [string]$Rel, [string]$Method) {
             if ($m.Groups[2].Value -in 'Ссылка', 'Ref' -and $allowedType.Contains("$($canon[$kind]).$name")) { continue }
             Add-Finding 'правило2' "${Rel}:$($part.L)$Method" $m.Value
         }
-    }
-    if ($Token.Parts.Count -gt 0) {
-        $last = $Token.Parts[$Token.Parts.Count - 1]
-        $m = $rxBroken.Match($last.V)
-        if ($m.Success) { Add-Finding 'правило2' "${Rel}:$($last.L)$Method" "літерал обривається на $($m.Value.Trim())" }
     }
 }
 

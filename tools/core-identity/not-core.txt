@@ -8,6 +8,7 @@ DataProcessors/СМП_ОбменСБанком/Commands/ЗагрузкаВыпи
 
 # ---- Форми й модуль менеджера обробки: їх ділить E-5 (Р-E1-12)
 DataProcessors/СМП_ОбменСБанком/Ext/ManagerModule.bsl E-5
+InformationRegisters/ИсторияРаботыСКлиентомБанка/Ext/ManagerModule.bsl E-5: регістр поза ядром (Р-E1-17)
 Catalogs/СМП_УчетныеЗаписиБанков/Forms/ФормаЭлемента/Ext/Form/Module.bsl E-5
 DataProcessors/СМП_ОбменСБанком/Forms/ФормаЗавершения/Ext/Form/Module.bsl E-5
 DataProcessors/СМП_ОбменСБанком/Forms/ФормаЗагрузки/Ext/Form/Module.bsl E-5
