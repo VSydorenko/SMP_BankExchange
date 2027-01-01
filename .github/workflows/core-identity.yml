@@ -1,0 +1,49 @@
+name: core-identity
+
+# Межа спільного ядра редакцій: перелік ідентичності, гейт імен бази й контролі гейтів. Лише текст вихідників, без
+# платформи 1С і секретів.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Доки редакція одна, SMB порівнюється з SMB: це доводить лише справність переліку. Скрипт на порожньому переліку
+      # дає 0, тож крок вимагає ненульової кількості перевірок.
+      - name: Ідентичність ядра
+        shell: pwsh
+        run: |
+          [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $editions ='SMP_BankExchange_SMB/cfe/src,SMP_BankExchange_SMB/cfe/src'
+          $output = & pwsh -NoProfile -File tools/core-identity/check-core-identity.ps1 -List tools/core-identity/core.txt -Editions $editions
+          $code = $LASTEXITCODE
+          $output | Write-Output
+          if ($code -ne 0) { exit $code }
+          if (@($output | Where-Object { $_ -match '^перевірок: [1-9]\d*,' }).Count -ne 1) {
+              Write-Output 'жодної перевірки ідентичності'
+              exit 1
+          }
+
+      - name: Імена бази в модулях ядра
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File tools/core-identity/check-core-references.ps1
+          exit $LASTEXITCODE
+
+      - name: Контролі гейтів
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File tools/core-identity/test-core-gates.ps1
+          exit $LASTEXITCODE

@@ -1,0 +1,25 @@
+# Власні модулі поза ядром: шлях відносно cfe/src і причина — «адаптація», «E-5» чи «ділить задача N».
+# Після поділу модуля його рядок звідси прибирають, а в core.txt додають `bytes`.
+
+# ---- Адаптація й входи
+CommonModules/СМП_ПланЗагрузкиПовтИсп/Ext/Module.bsl адаптація: сталі факти редакції
+CommonModules/СМПВБ_MuninMCP/Ext/Module.bsl адаптація: вхід агента munin (спека, §3 «Входи»)
+DataProcessors/СМП_ОбменСБанком/Commands/ЗагрузкаВыписки/Ext/CommandModule.bsl адаптація: вхід (спека, §3 «Входи»)
+
+# ---- Форми й модуль менеджера обробки: їх ділить E-5 (Р-E1-12)
+DataProcessors/СМП_ОбменСБанком/Ext/ManagerModule.bsl E-5
+InformationRegisters/ИсторияРаботыСКлиентомБанка/Ext/ManagerModule.bsl E-5: регістр поза ядром (Р-E1-17)
+Catalogs/СМП_УчетныеЗаписиБанков/Forms/ФормаЭлемента/Ext/Form/Module.bsl E-5
+DataProcessors/СМП_ОбменСБанком/Forms/ФормаЗавершения/Ext/Form/Module.bsl E-5
+DataProcessors/СМП_ОбменСБанком/Forms/ФормаЗагрузки/Ext/Form/Module.bsl E-5
+DataProcessors/СМП_ОбменСБанком/Forms/ФормаИзмененияРеквизитов/Ext/Form/Module.bsl E-5
+DataProcessors/СМП_ОбменСБанком/Forms/ФормаСтрокиПлана/Ext/Form/Module.bsl E-5
+InformationRegisters/ИсторияРаботыСКлиентомБанка/Forms/ФормаПротокола/Ext/Form/Module.bsl E-5
+InformationRegisters/ИсторияРаботыСКлиентомБанка/Forms/ФормаСписка/Ext/Form/Module.bsl E-5
+InformationRegisters/ИсторияРаботыСКлиентомБанка/Forms/ФормаФайла/Ext/Form/Module.bsl E-5
+
+# ---- Модулі ядра, що ще звертаються до бази
+CommonModules/СМП_ПланЗагрузки/Ext/Module.bsl ділить задача 4
+CommonModules/СМП_РаспознаваниеОпераций/Ext/Module.bsl ділить задача 7 (разом із задачами 5 і 6)
+CommonModules/СМП_ВыпискиБанков/Ext/Module.bsl ділить задача 7
+CommonModules/СМП_ЗаписьДокументовБанка/Ext/Module.bsl ділить задача 9 (разом із задачею 8)
