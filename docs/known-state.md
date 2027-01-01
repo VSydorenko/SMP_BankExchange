@@ -155,8 +155,8 @@ operation=syntax, mode=designer-modules, extension=SMP_BankExchange_SMB, server+
 - **Склад.** Бухгалтерія 2.1.35.3, `CompatibilityMode` 8.3.12, платформа 8.3.27.1644; YAXUNIT 25.12, продуктове розширення
   `SMP_BankExchange_ACC` (`cfe/src`) і тестове `SMP_BankExchange_ACC_Tests` (`tests/src`). Права на власні об'єкти тестового
   розширення дає запозичена ним роль `ПолныеПрава` (права на нові об'єкти): `DefaultRoles` у цьому режимі сумісності немає.
-- **Перелік тестів** — загальні модулі `СМП_Тесты*` у `SMP_BankExchange_ACC/tests/src/CommonModules`. Копії тестів SMB названо
-  в `tools/core-identity/acc-tests.txt` (решту — з причиною в `acc-tests-skip.txt`), свій лише контроль харнеса. У прогін
+- **Перелік тестів** — загальні модулі `СМП_Тесты*` у `SMP_BankExchange_ACC/tests/src/CommonModules`. Копіюються всі об'єкти
+  тестового розширення SMB, крім названих із причиною в `tools/core-identity/acc-tests-skip.txt`; свій — контроль харнеса. У прогін
   ідуть модулі з методом `ИсполняемыеСценарии` (пошук Унікою по набору); решта — помічники.
 - **Запасна копія** — `SMP_BankExchange_ACC/build/ib0-clean`: та сама база з YAXUNIT, без тестового розширення. Секрети
   прибрано, регламентні завдання вимкнено. Нову базу починати з неї: свіже вивантаження з сервера потребує всієї підготовки з журналу.
