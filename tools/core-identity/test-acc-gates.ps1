@@ -1,0 +1,113 @@
+#Requires -Version 7
+<#
+Контролі гейтів редакції бухгалтерії (check-acc-identity.ps1 і Test-DataComposition.ps1): кожен мусить уміти впасти.
+Кожен випадок бере свіжу копію вихідників ACC і переліку відкладеного в тимчасовій теці, дістає на ній 0, робить одну
+зміну й мусить дістати 1 з єдиним червоним рядком, що називає саме це порушення.
+
+Запуск: pwsh -NoProfile -File test-acc-gates.ps1
+Код виходу: 0 — усі контролі пройшли; 1 — якийсь не пройшов; 2 — збій самого прогону.
+#>
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$Utf8 = [System.Text.UTF8Encoding]::new($false)
+trap { [Console]::Error.WriteLine("test-acc-gates: ERROR $($_.Exception.Message)"); exit 2 }
+
+$identity = Join-Path $PSScriptRoot 'check-acc-identity.ps1'
+$data = Join-Path $PSScriptRoot '../acc-data-composition/Test-DataComposition.ps1'
+$pendingList = Join-Path $PSScriptRoot 'acc-pending.txt'
+$origin = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../SMP_BankExchange_ACC/cfe/src')).ProviderPath
+$module = 'CommonModules/СМП_Банки/Ext/Module.bsl'
+$line = "bytes $module"
+$catalog = 'Catalog.СМП_УчетныеЗаписиБанков'
+$work = Join-Path ([System.IO.Path]::GetTempPath()) "acc-gates-$PID-$([System.Guid]::NewGuid().ToString('N'))"
+
+function Invoke-Gate([string]$Gate, [string]$Dir) {
+    $out = if ($Gate -eq 'data') {
+        & pwsh -NoProfile -File $data -Tree "$Dir/src" 2>&1
+    } else {
+        & pwsh -NoProfile -File $identity -Target "$Dir/src" -Pending "$Dir/pending.txt" 2>&1
+    }
+    @{ Code = $LASTEXITCODE; Lines = @($out | ForEach-Object { "$_" }) }
+}
+
+function Remove-CoreModule([string]$Dir) { Remove-Item -LiteralPath "$Dir/src/$module" }
+
+function Add-Pending([string]$Dir, [string[]]$Lines) {
+    $path = "$Dir/pending.txt"
+    [System.IO.File]::WriteAllLines($path, [string[]](@([System.IO.File]::ReadAllLines($path, $Utf8)) + $Lines), $Utf8)
+}
+
+function Edit-Attribute([string]$Dir, [string]$Name, [scriptblock]$Change) {
+    $path = "$Dir/src/Catalogs/СМП_УчетныеЗаписиБанков.xml"
+    $xml = [System.Xml.XmlDocument]::new()
+    $xml.Load($path)
+    $found = @($xml.MetaDataObject.Catalog.ChildObjects.Attribute | Where-Object { $_.Properties.Name -ceq $Name })
+    if ($found.Count -ne 1) { throw "реквізит $Name знайдено $($found.Count) раз" }
+    & $Change $found[0]
+    $xml.Save($path)
+}
+
+# Red — фрагмент єдиного червоного рядка після зміни.
+$cases = @(
+    @{ Name = "(1) обов'язкового файлу немає"; Red = "(1) файлу чи елемента немає: DIFF bytes     $module"
+        Mutate = { param($d) Remove-CoreModule $d } }
+    @{ Name = '(2) інший байт'; Red = "(2) байт чи UUID інший: DIFF bytes     $module"
+        Mutate = { param($d) [System.IO.File]::AppendAllText("$d/src/$module", ' ', $Utf8) } }
+    @{ Name = '(3) відкладеного рядка немає в переліку (лише префікс наявного)'; Red = '(3) відкладеного рядка в переліку немає'
+        Mutate = { param($d) Add-Pending $d 'uuid CommonModules/СМП_Банки | E-0: контроль' } }
+    @{ Name = '(4) відкладений файл уже є'; Red = "(4) відкладений файл уже є в копії: $line"
+        Mutate = { param($d) Add-Pending $d "$line | E-0: контроль" } }
+    @{ Name = '(5) відкладений рядок без причини'; Red = "(5) відкладений рядок без причини з назвою блоку: $line"
+        Mutate = { param($d) Remove-CoreModule $d; Add-Pending $d $line } }
+    @{ Name = '(6) об''єкта немає в ChildObjects'; Red = "(6) об'єкта немає в ChildObjects файлу Configuration.xml: CommonModule.СМП_Банки"
+        Mutate = { param($d)
+            $path = "$d/src/Configuration.xml"
+            $text = [System.IO.File]::ReadAllText($path).Replace('<CommonModule>СМП_Банки</CommonModule>', '')
+            [System.IO.File]::WriteAllText($path, $text, $Utf8) } }
+    # Той самий рядок двічі: фільтр прибирає одну перевірку, а відкладених рядків на два більше.
+    @{ Name = '(7) перевірок не стільки'; Red = '(7) виконано перевірок'
+        Mutate = { param($d) Remove-CoreModule $d; Add-Pending $d "$line | E-0: контроль", "$line | E-0: контроль" } }
+
+    @{ Gate = 'data'; Name = 'склад: інший UUID'; Red = "$catalog.Логин: інший UUID"
+        Mutate = { param($d) Edit-Attribute $d 'Логин' { param($a) $a.uuid = '00000000-0000-0000-0000-000000000000' } } }
+    @{ Gate = 'data'; Name = 'склад: інший тип'; Red = "$catalog.Логин: інший тип"
+        Mutate = { param($d) Edit-Attribute $d 'Логин' { param($a) $a.Properties.Type.FirstChild.InnerText = 'xs:boolean' } } }
+    @{ Gate = 'data'; Name = 'склад: реквізит зник'; Red = "$catalog.Логин: реквізит зник"
+        Mutate = { param($d) Edit-Attribute $d 'Логин' { param($a) [void]$a.ParentNode.RemoveChild($a) } } }
+    @{ Gate = 'data'; Name = 'склад: Токен без режиму пароля'; Red = "$catalog.Токен: без режиму пароля"
+        Mutate = { param($d) Edit-Attribute $d 'Токен' { param($a) $a.Properties.PasswordMode = 'false' } } }
+    @{ Gate = 'data'; Name = 'склад: Пароль без режиму пароля'; Red = "$catalog.Пароль: без режиму пароля"
+        Mutate = { param($d) Edit-Attribute $d 'Пароль' { param($a) $a.Properties.PasswordMode = 'false' } } }
+    @{ Gate = 'data'; Name = 'склад: Токен у повнотекстовому пошуку'; Red = "$catalog.Токен: в повнотекстовому пошуку"
+        Mutate = { param($d) Edit-Attribute $d 'Токен' { param($a) $a.Properties.FullTextSearch = 'Use' } } }
+    @{ Gate = 'data'; Name = 'склад: Пароль у повнотекстовому пошуку'; Red = "$catalog.Пароль: в повнотекстовому пошуку"
+        Mutate = { param($d) Edit-Attribute $d 'Пароль' { param($a) $a.Properties.FullTextSearch = 'Use' } } }
+)
+
+$failed = 0
+$n = 0
+try {
+    foreach ($case in $cases) {
+        $n++
+        $dir = Join-Path $work "$n"
+        [void][System.IO.Directory]::CreateDirectory("$dir/src")
+        Copy-Item -Path (Join-Path $origin '*') -Destination "$dir/src" -Recurse
+        Copy-Item -LiteralPath $pendingList -Destination "$dir/pending.txt"
+        $before = Invoke-Gate $case.Gate $dir
+        & $case.Mutate $dir
+        $after = Invoke-Gate $case.Gate $dir
+        $red = @($after.Lines | Where-Object { $_.StartsWith('ЧЕРВОНЕ ') })
+
+        if ($before.Code -eq 0 -and $after.Code -eq 1 -and $red.Count -eq 1 -and $red[0].Contains($case.Red)) {
+            Write-Output "OK    $($case.Name): 0 → 1  $($red[0])"
+        } else {
+            $failed++
+            Write-Output "FAIL  $($case.Name): коди $($before.Code) → $($after.Code), червоних $($red.Count), очікувано «$($case.Red)»"
+            ($before.Lines + $after.Lines) | Select-Object -Last 15 | ForEach-Object { Write-Output "      $_" }
+        }
+    }
+} finally {
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+}
+Write-Output "контролів: $($cases.Count), не пройшли: $failed"
+if ($failed -gt 0) { exit 1 } else { exit 0 }

@@ -4,6 +4,7 @@
 Дані тримаються на UUID і типі, а не на імені; втрату платформа не показує (спека ACC, розділ 6).
 Зелене: UUID і тип ті самі; нове ім'я й довший рядок дозволено, їх надруковано.
 Червоне: зник, інший UUID, інший тип, коротший рядок. Перехід між обмеженим і необмеженим (0) рядком — інший тип.
+Реквізити облікового запису Токен і Пароль ще мусять мати режим пароля й не входити в повнотекстовий пошук.
 Код виходу: 0 — зелене, 1 — червоне.
 baseline.json — склад, який стоїть у клієнтів. З дерева його не перегенеровувати: перевірка втратить зміст.
 #>
@@ -75,6 +76,7 @@ foreach ($c in $registered.ChildNodes) {
 }
 
 $checked = 0
+$secrets = 0
 foreach ($o in $base.objects) {
     $label = "$($o.kind).$($o.name)"
     $checked++
@@ -116,6 +118,11 @@ foreach ($o in $base.objects) {
         $name = Get-Text $mp 'Name'
         if ($name -cne $m.name) { $notes.Add("${path}: нове ім'я $name") }
         if ($found[0].LocalName -cne $m.kind) { $red.Add("${path}: інший вид: було $($m.kind), стало $($found[0].LocalName)"); continue }
+        if ($o.name -ceq 'СМП_УчетныеЗаписиБанков' -and $m.name -cin 'Токен', 'Пароль') {
+            if ((Get-Text $mp 'PasswordMode') -cne 'true') { $red.Add("${path}: без режиму пароля") }
+            if ((Get-Text $mp 'FullTextSearch') -cne 'DontUse') { $red.Add("${path}: в повнотекстовому пошуку") }
+            $secrets += 2
+        }
         if (-not $m.ContainsKey('type')) { continue }
         $verdict = Compare-TypeSet $m.type (Get-TypeSet (Get-Child $mp 'Type') $ownRefs)
         if ($verdict.StartsWith('longer: ')) { $notes.Add("${path}: довший рядок $($verdict.Substring(8))") }
@@ -124,7 +131,8 @@ foreach ($o in $base.objects) {
 }
 
 if ($checked -eq 0) { $red.Add('базовий перелік порожній') }
+if ($secrets -ne 4) { $red.Add("перевірок властивостей Токен і Пароль $secrets замість 4") }
 $notes | ForEach-Object { "дозволено  $_" }
 $red | ForEach-Object { "ЧЕРВОНЕ    $_" }
-"Перевірено: $checked; дозволених змін: $($notes.Count); порушень: $($red.Count)"
+"Перевірено: $checked; властивостей секретів: $secrets; дозволених змін: $($notes.Count); порушень: $($red.Count)"
 exit ($red.Count ? 1 : 0)

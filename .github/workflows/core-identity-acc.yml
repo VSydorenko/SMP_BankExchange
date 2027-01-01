@@ -1,0 +1,39 @@
+name: core-identity-acc
+
+# Редакція бухгалтерії: ідентичність спільного ядра з SMB, склад даних клієнта й контролі обох гейтів. Лише текст
+# вихідників, без платформи 1С і секретів. Без фільтра шляхів: зміна файлу SMB теж робить редакції різними.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Ідентичність ядра SMB і ACC
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File tools/core-identity/check-acc-identity.ps1
+          exit $LASTEXITCODE
+
+      - name: Склад даних
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File tools/acc-data-composition/Test-DataComposition.ps1
+          exit $LASTEXITCODE
+
+      - name: Контролі гейтів
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File tools/core-identity/test-acc-gates.ps1
+          exit $LASTEXITCODE
