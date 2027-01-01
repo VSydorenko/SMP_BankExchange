@@ -5,7 +5,7 @@
 Зелене: UUID і тип ті самі; нове ім'я й довший рядок дозволено, їх надруковано.
 Червоне: зник, інший UUID, інший тип, коротший рядок. Перехід між обмеженим і необмеженим (0) рядком — інший тип.
 Реквізити облікового запису Токен і Пароль ще мусять мати режим пароля й не входити в повнотекстовий пошук.
-Рядова роль має на довідник облікових записів рівно Read, а на регістр токенів — нічого, і не дає прав на нові об'єкти.
+Жодна роль, крім ПолныеПрава, не має прав ні на довідник облікових записів, ні на регістр токенів, ні на нові об'єкти.
 Код виходу: 0 — зелене, 1 — червоне.
 baseline.json — склад, який стоїть у клієнтів. З дерева його не перегенеровувати: перевірка втратить зміст.
 #>
@@ -131,25 +131,34 @@ foreach ($o in $base.objects) {
     }
 }
 
-# Права вкладених елементів (реквізит, ресурс) теж рахуються: вони дали б перегляд окремого поля.
-$role = 'ДобавлениеИзменениеДанныхБухгалтерии'
-$rights = (Read-Xml ([IO.Path]::Combine($root, 'Roles', $role, 'Ext', 'Rights.xml'))).DocumentElement
-if ((Get-Text $rights 'setForNewObjects') -cne 'false') { $red.Add("роль ${role}: дає права на нові об'єкти") }
-$allowed = [ordered]@{ 'Catalog.СМП_УчетныеЗаписиБанков' = 'Read'; 'InformationRegister.СМП_ДанныеАутентификации' = '' }
-foreach ($name in $allowed.Keys) {
-    if (-not $byName.ContainsKey($name)) { $red.Add("${name}: об'єкта немає в складі, права ролі $role не перевірено"); continue }
-    $granted = foreach ($o in $rights.ChildNodes) {
-        if ($o.LocalName -cne 'object' -or -not "$(Get-Text $o 'name').".StartsWith("$name.")) { continue }
-        $nested = (Get-Text $o 'name').Substring($name.Length)
+# Режим пароля ховає значення лише на картці: запит під правом Read його повертає. Тому жодна роль складу, крім повних прав,
+# не має прав на ці об'єкти та їх вкладені елементи. Прочитане право на курсор доводить, що права взагалі читаються.
+function Get-Granted($Rights, [string]$Object) {
+    foreach ($o in $Rights.ChildNodes) {
+        if ($o.LocalName -cne 'object' -or -not "$(Get-Text $o 'name').".StartsWith("$Object.", 'Ordinal')) { continue }
+        $nested = (Get-Text $o 'name').Substring($Object.Length)
         foreach ($r in $o.ChildNodes) { if ($r.LocalName -ceq 'right' -and (Get-Text $r 'value') -cne 'false') { (Get-Text $r 'name') + $nested } }
     }
-    $granted = @($granted | Sort-Object) -join ', '
-    if ($granted -cne $allowed[$name]) { $red.Add("${name}: права ролі $role [$granted] замість [$($allowed[$name])]") }
+}
+$ordinary = 'ДобавлениеИзменениеДанныхБухгалтерии'
+$cursor = 'InformationRegister.СМП_НомерПоследнейТранзакции'
+$closed = 'Catalog.СМП_УчетныеЗаписиБанков', 'InformationRegister.СМП_ДанныеАутентификации'
+foreach ($name in $closed) { if (-not $byName.ContainsKey($name)) { $red.Add("${name}: об'єкта немає в складі, права ролей на нього не перевірено") } }
+$roles = @($registered.ChildNodes | Where-Object { $_.LocalName -ceq 'Role' -and $_.InnerText -cne 'ПолныеПрава' } | ForEach-Object InnerText)
+if ($roles -cnotcontains $ordinary) { $red.Add("роль ${ordinary}: немає в складі") }
+foreach ($role in $roles) {
+    $rights = (Read-Xml ([IO.Path]::Combine($root, 'Roles', $role, 'Ext', 'Rights.xml'))).DocumentElement
+    if ((Get-Text $rights 'setForNewObjects') -cne 'false') { $red.Add("роль ${role}: дає права на нові об'єкти") }
+    foreach ($name in $closed) {
+        $granted = @(Get-Granted $rights $name)
+        if ($granted.Count) { $red.Add("роль ${role}: має права на $name [$($granted -join ', ')], а не мусить жодного") }
+    }
+    if ($role -ceq $ordinary -and @(Get-Granted $rights $cursor) -cnotcontains 'Read') { $red.Add("роль ${role}: не прочитано Read на $cursor") }
 }
 
 if ($checked -eq 0) { $red.Add('базовий перелік порожній') }
 if ($secrets -ne 4) { $red.Add("перевірок властивостей Токен і Пароль $secrets замість 4") }
 $notes | ForEach-Object { "дозволено  $_" }
 $red | ForEach-Object { "ЧЕРВОНЕ    $_" }
-"Перевірено: $checked; властивостей секретів: $secrets; дозволених змін: $($notes.Count); порушень: $($red.Count)"
+"Перевірено: $checked; властивостей секретів: $secrets; дозволених змін: $($notes.Count); ролей: $($roles.Count); порушень: $($red.Count)"
 exit ($red.Count ? 1 : 0)

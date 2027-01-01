@@ -20,6 +20,7 @@ $module = 'CommonModules/СМП_Банки/Ext/Module.bsl'
 $line = "bytes $module"
 $deferred = "$line | E-0: контроль"
 $catalog = 'Catalog.СМП_УчетныеЗаписиБанков'
+$role = 'ДобавлениеИзменениеДанныхБухгалтерии'
 $tokens = 'InformationRegister.СМП_ДанныеАутентификации'
 $work = Join-Path ([System.IO.Path]::GetTempPath()) "acc-gates-$PID-$([System.Guid]::NewGuid().ToString('N'))"
 
@@ -52,18 +53,24 @@ function Edit-Attribute([string]$Dir, [string]$Name, [scriptblock]$Change) {
     $xml.Save($path)
 }
 
-# Дає рядовій ролі право на об'єкт; запис об'єкта, якого в ролі немає, створює.
-function Add-Right([string]$Dir, [string]$Object, [string]$Right) {
-    $path = "$Dir/src/Roles/ДобавлениеИзменениеДанныхБухгалтерии/Ext/Rights.xml"
+# Міняє Rights.xml ролі: нова ознака прав на нові об'єкти або запис із правом Read на об'єкт, якого в ролі ще немає.
+function Edit-Role([string]$Dir, [string]$Role, [string]$Object, [string]$ForNew = 'false') {
+    $path = "$Dir/src/Roles/$Role/Ext/Rights.xml"
     $xml = [System.Xml.XmlDocument]::new()
     $xml.Load($path)
-    $node = $xml.Rights.object | Where-Object { $_.name -ceq $Object }
-    if (-not $node) {
+    $xml.Rights.setForNewObjects = $ForNew
+    if ($Object) {
         $node = $xml.DocumentElement.AppendChild($xml.CreateElement('object', $xml.DocumentElement.NamespaceURI))
-        $node.InnerXml = "<name>$Object</name>"
+        $node.InnerXml = "<name>$Object</name><right><name>Read</name><value>true</value></right>"
     }
-    $node.InnerXml += "<right><name>$Right</name><value>true</value></right>"
     $xml.Save($path)
+}
+
+function Edit-Registration([string]$Dir, [string]$Old, [string]$New) {
+    $path = "$Dir/src/Configuration.xml"
+    $text = [System.IO.File]::ReadAllText($path)
+    if (-not $text.Contains($Old)) { throw "у складі немає $Old" }
+    [System.IO.File]::WriteAllText($path, $text.Replace($Old, $New), $Utf8)
 }
 
 # Red — фрагмент єдиного червоного рядка після зміни.
@@ -105,19 +112,28 @@ $cases = @(
         Mutate = { param($d) Edit-Attribute $d 'Токен' { param($a) $a.Properties.FullTextSearch = 'Use' } } }
     @{ Gate = 'data'; Name = 'склад: Пароль у повнотекстовому пошуку'; Red = "$catalog.Пароль: в повнотекстовому пошуку"
         Mutate = { param($d) Edit-Attribute $d 'Пароль' { param($a) $a.Properties.FullTextSearch = 'Use' } } }
-    @{ Gate = 'data'; Name = 'роль: View на довідник'; Red = "${catalog}: права ролі ДобавлениеИзменениеДанныхБухгалтерии [Read, View]"
-        Mutate = { param($d) Add-Right $d $catalog 'View' } }
-    @{ Gate = 'data'; Name = 'роль: Update на довідник'; Red = "${catalog}: права ролі ДобавлениеИзменениеДанныхБухгалтерии [Read, Update]"
-        Mutate = { param($d) Add-Right $d $catalog 'Update' } }
-    @{ Gate = 'data'; Name = 'роль: Read на регістр токенів'; Red = "${tokens}: права ролі ДобавлениеИзменениеДанныхБухгалтерии [Read]"
-        Mutate = { param($d) Add-Right $d $tokens 'Read' } }
+    @{ Gate = 'data'; Name = 'роль: Read на довідник'; Red = "роль ${role}: має права на $catalog [Read]"
+        Mutate = { param($d) Edit-Role $d $role $catalog } }
+    @{ Gate = 'data'; Name = 'роль: Read на регістр токенів'; Red = "роль ${role}: має права на $tokens [Read]"
+        Mutate = { param($d) Edit-Role $d $role $tokens } }
+    @{ Gate = 'data'; Name = 'роль: інша роль складу з Read на регістр токенів'; Red = "роль Третя: має права на $tokens [Read]"
+        Mutate = { param($d)
+            Copy-Item -LiteralPath "$d/src/Roles/$role" -Destination "$d/src/Roles/Третя" -Recurse
+            Edit-Role $d 'Третя' $tokens
+            Edit-Registration $d "<Role>$role</Role>" "<Role>$role</Role><Role>Третя</Role>" } }
+    @{ Gate = 'data'; Name = 'роль: прибрано зі складу, файли лишились'; Red = "роль ${role}: немає в складі"
+        Mutate = { param($d) Edit-Registration $d "<Role>$role</Role>" '' } }
+    @{ Gate = 'data'; Name = 'роль: права на нові об''єкти'; Red = "роль ${role}: дає права на нові об'єкти"
+        Mutate = { param($d) Edit-Role $d $role '' 'true' } }
+    @{ Gate = 'data'; Name = 'роль: курсор не прочитано'; Red = "роль ${role}: не прочитано Read на InformationRegister.СМП_НомерПоследнейТранзакции"
+        Mutate = { param($d)
+            $path = "$d/src/Roles/$role/Ext/Rights.xml"
+            $text = [System.IO.File]::ReadAllText($path).Replace('InformationRegister.СМП_НомерПоследнейТранзакции<', 'InformationRegister.Інший<')
+            [System.IO.File]::WriteAllText($path, $text, $Utf8) } }
     @{ Gate = 'data'; Name = 'роль: регістр токенів перейменовано'; Red = "${tokens}: об'єкта немає в складі"
         Mutate = { param($d)
             $old = 'СМП_ДанныеАутентификации'
-            foreach ($path in "$d/src/Configuration.xml", "$d/src/InformationRegisters/$old.xml") {
-                $text = [System.IO.File]::ReadAllText($path).Replace("<InformationRegister>$old<", "<InformationRegister>${old}2<").Replace("<Name>$old<", "<Name>${old}2<")
-                [System.IO.File]::WriteAllText($path, $text, $Utf8)
-            }
+            Edit-Registration $d "<InformationRegister>$old<" "<InformationRegister>${old}2<"
             Rename-Item -LiteralPath "$d/src/InformationRegisters/$old.xml" -NewName "${old}2.xml" } }
 )
 
