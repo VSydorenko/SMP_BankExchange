@@ -743,6 +743,10 @@
 							<CommandName>Form.Command.ЗагрузитьВыбранные</CommandName>
 							<ExtendedTooltip name="ЗагрузитьВыбранныеРасширеннаяПодсказка" id="433"/>
 						</Button>
+						<Button name="ОткрытьПротокол" id="483">
+							<CommandName>Form.Command.ОткрытьПротокол</CommandName>
+							<ExtendedTooltip name="ОткрытьПротоколРасширеннаяПодсказка" id="484"/>
+						</Button>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -1353,6 +1357,20 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="АдресПротокола" id="41">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СообщенияФонаЗаписи" id="42">
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПрочитатьВыписку" id="1">
@@ -1641,6 +1659,29 @@
 				</v8:item>
 			</ToolTip>
 			<Action>СчетИФормат</Action>
+		</Command>
+		<Command name="ОткрытьПротокол" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Протокол загрузки</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Протокол завантаження</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать протокол последней записи.</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>uk</v8:lang>
+					<v8:content>Показати протокол останнього запису.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьПротокол</Action>
 		</Command>
 	</Commands>
 	<Parameters>
