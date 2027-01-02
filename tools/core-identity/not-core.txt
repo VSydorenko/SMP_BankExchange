@@ -4,6 +4,7 @@
 # ---- Адаптація й входи
 CommonModules/СМП_ПланЗагрузкиПовтИсп/Ext/Module.bsl адаптація: сталі факти редакції
 CommonModules/СМП_АдаптацияРаспознавания/Ext/Module.bsl адаптація: читання бази в розпізнаванні
+CommonModules/СМП_АдаптацияЗаписи/Ext/Module.bsl адаптація: запис документів
 CommonModules/СМПВБ_MuninMCP/Ext/Module.bsl адаптація: вхід агента munin (спека, §3 «Входи»)
 DataProcessors/СМП_ОбменСБанком/Commands/ЗагрузкаВыписки/Ext/CommandModule.bsl адаптація: вхід (спека, §3 «Входи»)
 

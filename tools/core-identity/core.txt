@@ -96,4 +96,5 @@ bytes Catalogs/СМП_УчетныеЗаписиБанков/Ext/ObjectModule.bs
 
 # ---- Адаптація: вміст свій, UUID спільний.
 uuid CommonModules/СМП_АдаптацияРаспознавания.xml
+uuid CommonModules/СМП_АдаптацияЗаписи.xml
 uuid CommonModules/СМП_ПланЗагрузкиПовтИсп.xml
