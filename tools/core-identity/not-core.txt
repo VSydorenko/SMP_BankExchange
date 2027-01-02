@@ -19,7 +19,6 @@ InformationRegisters/ИсторияРаботыСКлиентомБанка/Form
 InformationRegisters/ИсторияРаботыСКлиентомБанка/Forms/ФормаФайла/Ext/Form/Module.bsl E-5
 
 # ---- Модулі ядра, що ще звертаються до бази
-CommonModules/СМП_ПланЗагрузки/Ext/Module.bsl ділить задача 4
 CommonModules/СМП_РаспознаваниеОпераций/Ext/Module.bsl ділить задача 7 (разом із задачами 5 і 6)
 CommonModules/СМП_ВыпискиБанков/Ext/Module.bsl ділить задача 7
 CommonModules/СМП_ЗаписьДокументовБанка/Ext/Module.bsl ділить задача 9 (разом із задачею 8)

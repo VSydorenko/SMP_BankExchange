@@ -31,6 +31,7 @@ bytes CommonModules/СМП_КоннекторыБанковОбщее.xml
 bytes CommonModules/СМП_КоннекторыБанковОбщее/Ext/Module.bsl
 uuid CommonModules/СМП_ПланЗагрузки.xml
 bytes CommonModules/СМП_ПланЗагрузки.xml
+bytes CommonModules/СМП_ПланЗагрузки/Ext/Module.bsl
 uuid CommonModules/СМП_РаспознаваниеОпераций.xml
 bytes CommonModules/СМП_РаспознаваниеОпераций.xml
 uuid CommonModules/СМП_РегламентВыписок.xml
