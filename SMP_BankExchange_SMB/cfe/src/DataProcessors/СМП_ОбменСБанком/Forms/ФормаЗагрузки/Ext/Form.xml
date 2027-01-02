@@ -744,6 +744,7 @@
 							<ExtendedTooltip name="ЗагрузитьВыбранныеРасширеннаяПодсказка" id="433"/>
 						</Button>
 						<Button name="ОткрытьПротокол" id="483">
+							<Type>UsualButton</Type>
 							<CommandName>Form.Command.ОткрытьПротокол</CommandName>
 							<ExtendedTooltip name="ОткрытьПротоколРасширеннаяПодсказка" id="484"/>
 						</Button>
@@ -1185,25 +1186,26 @@
 						<v8:Type>xs:boolean</v8:Type>
 					</Type>
 				</Column>
-			<Column xmlns="http://v8.1c.ru/8.3/xcf/logform" name="ИзмененныеПоля" id="41" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-	<Title>
-		<v8:item>
-			<v8:lang>ru</v8:lang>
-			<v8:content>Измененные поля</v8:content>
-		</v8:item>
-		<v8:item>
-			<v8:lang>uk</v8:lang>
-			<v8:content>Змінені поля</v8:content>
-		</v8:item>
-	</Title>
-	<Type>
-		<v8:Type>xs:string</v8:Type>
-		<v8:StringQualifiers>
-			<v8:Length>0</v8:Length>
-			<v8:AllowedLength>Variable</v8:AllowedLength>
-		</v8:StringQualifiers>
-	</Type>
-</Column></Columns>
+				<Column name="ИзмененныеПоля" id="41">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Измененные поля</v8:content>
+						</v8:item>
+						<v8:item>
+							<v8:lang>uk</v8:lang>
+							<v8:content>Змінені поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
 		</Attribute>
 		<Attribute name="ОстатокНаСчете" id="28">
 			<Title>
@@ -1278,6 +1280,39 @@
 			</Type>
 		</Attribute>
 		<Attribute name="ЗамечанияСтроки" id="36">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоляИсточникаПоказаны" id="37">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказыватьСчетаУчета" id="40">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресПротокола" id="41">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СообщенияФонаЗаписи" id="42">
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресЗамечанийЗаписи" id="43">
 			<Type>
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
@@ -1365,39 +1400,6 @@
 				</dcsset:appearance>
 			</dcsset:item>
 		</ConditionalAppearance>
-		<Attribute name="ПоляИсточникаПоказаны" id="37">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ПоказыватьСчетаУчета" id="40">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="АдресПротокола" id="41">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="СообщенияФонаЗаписи" id="42">
-			<Type>
-				<v8:Type>v8:ValueListType</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="АдресЗамечанийЗаписи" id="43">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПрочитатьВыписку" id="1">
