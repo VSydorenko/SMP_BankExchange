@@ -232,6 +232,98 @@
 							<ContextMenu name="СостояниеКонтекстноеМеню" id="1026"/>
 							<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="1027"/>
 						</LabelDecoration>
+						<InputField name="ДругойСчет" id="1075">
+							<DataPath>ДругойСчет</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Другой наш счет</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>Інший наш рахунок</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДругойСчетКонтекстноеМеню" id="1076"/>
+							<ExtendedTooltip name="ДругойСчетРасширеннаяПодсказка" id="1077"/>
+							<Events>
+								<Event name="OnChange">РеквизитПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Касса" id="1078">
+							<DataPath>Касса</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Касса</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>Каса</v8:content>
+								</v8:item>
+							</Title>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>подставит программа</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>підставить програма</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="КассаКонтекстноеМеню" id="1079"/>
+							<ExtendedTooltip name="КассаРасширеннаяПодсказка" id="1080"/>
+							<Events>
+								<Event name="OnChange">РеквизитПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Сотрудник" id="1081">
+							<DataPath>Сотрудник</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сотрудник</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>Працівник</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СотрудникКонтекстноеМеню" id="1082"/>
+							<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="1083"/>
+							<Events>
+								<Event name="OnChange">РеквизитПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПериодРегистрации" id="1084">
+							<DataPath>ПериодРегистрации</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период регистрации</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>Період реєстрації</v8:content>
+								</v8:item>
+							</Title>
+							<InputHint>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>определится по правилам</v8:content>
+								</v8:item>
+								<v8:item>
+									<v8:lang>uk</v8:lang>
+									<v8:content>визначиться за правилами</v8:content>
+								</v8:item>
+							</InputHint>
+							<ContextMenu name="ПериодРегистрацииКонтекстноеМеню" id="1085"/>
+							<ExtendedTooltip name="ПериодРегистрацииРасширеннаяПодсказка" id="1086"/>
+							<Events>
+								<Event name="OnChange">РеквизитПриИзменении</Event>
+							</Events>
+						</InputField>
 						<UsualGroup name="ГруппаКонтрагент" id="1028">
 							<Title>
 								<v8:item>
@@ -1074,6 +1166,38 @@
 			</Type>
 		</Attribute>
 		<Attribute name="ПояснениеСтроки" id="25">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДругойСчет" id="26">
+			<Type>
+				<v8:Type>cfg:CatalogRef.БанковскиеСчета</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Касса" id="27">
+			<Type>
+				<v8:Type>cfg:CatalogRef.Кассы</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Сотрудник" id="28">
+			<Type>
+				<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодРегистрации" id="29">
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоляВида" id="30">
 			<Type>
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
