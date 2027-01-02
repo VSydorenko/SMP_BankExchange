@@ -12,6 +12,7 @@ bytes CommonModules/СМП_ВыпискаБанка.xml
 bytes CommonModules/СМП_ВыпискаБанка/Ext/Module.bsl
 uuid CommonModules/СМП_ВыпискиБанков.xml
 bytes CommonModules/СМП_ВыпискиБанков.xml
+bytes CommonModules/СМП_ВыпискиБанков/Ext/Module.bsl
 uuid CommonModules/СМП_ЗаписьДокументовБанка.xml
 bytes CommonModules/СМП_ЗаписьДокументовБанка.xml
 uuid CommonModules/СМП_КоннекторБанкаМонобанк.xml
@@ -34,6 +35,7 @@ bytes CommonModules/СМП_ПланЗагрузки.xml
 bytes CommonModules/СМП_ПланЗагрузки/Ext/Module.bsl
 uuid CommonModules/СМП_РаспознаваниеОпераций.xml
 bytes CommonModules/СМП_РаспознаваниеОпераций.xml
+bytes CommonModules/СМП_РаспознаваниеОпераций/Ext/Module.bsl
 uuid CommonModules/СМП_РегламентВыписок.xml
 bytes CommonModules/СМП_РегламентВыписок.xml
 bytes CommonModules/СМП_РегламентВыписок/Ext/Module.bsl
