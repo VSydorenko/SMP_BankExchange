@@ -113,6 +113,7 @@
 			<Role>ИспользованиеБанкаИКассы</Role>
 			<Role>ПолныеПрава</Role>
 			<CommonModule>ЗапретРедактированияРеквизитовОбъектовПереопределяемый</CommonModule>
+			<CommonModule>СМП_АдаптацияРаспознавания</CommonModule>
 			<CommonModule>СМП_Банки</CommonModule>
 			<CommonModule>СМП_ВыпискаБанка</CommonModule>
 			<CommonModule>СМП_ВыпискиБанков</CommonModule>
