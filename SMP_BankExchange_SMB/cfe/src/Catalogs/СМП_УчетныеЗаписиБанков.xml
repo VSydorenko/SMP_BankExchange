@@ -837,15 +837,15 @@
 			</Attribute>
 			<Attribute uuid="24fb48e7-d143-4920-86ce-b99c7ffbb47f">
 				<Properties>
-					<Name>Пароль</Name>
+					<Name>УдалитьПароль</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Пароль</v8:content>
+							<v8:content>(не используется) Пароль</v8:content>
 						</v8:item>
 						<v8:item>
 							<v8:lang>uk</v8:lang>
-							<v8:content>Пароль</v8:content>
+							<v8:content>(не використовується) Пароль</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -982,15 +982,15 @@
 			</Attribute>
 			<Attribute uuid="8f22c6ab-07ab-4c38-b4e4-ed42ef2945e4">
 				<Properties>
-					<Name>Токен</Name>
+					<Name>УдалитьТокен</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Токен</v8:content>
+							<v8:content>(не используется) Токен</v8:content>
 						</v8:item>
 						<v8:item>
 							<v8:lang>uk</v8:lang>
-							<v8:content>Токен</v8:content>
+							<v8:content>(не використовується) Токен</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
